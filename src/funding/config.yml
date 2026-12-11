@@ -1,5 +1,58 @@
-# Paths are relative to this file. No changes to crawlstr are necessary.
-crawlstr_config: ../crawlstr/config.yml
+crawlstr:
+  logging:
+    level: DEBUG
+
+  llm:
+    base_url: http://localhost:11434/v1
+    model: crawlstr-d1:16k
+    timeout: 60
+    history_token_budget: 512
+    # For Liquid's hosted SystemOne API, set base_url to
+    # https://api.liquid.ai/decisions/v1, model to d1.2, and:
+    # api_key_env: LIQUID_API_KEY
+
+  agent:
+    #start_url: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals
+    start_url: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals
+    max_steps: 20
+    description: funding opportunities
+    record_definition: >
+      An individual opportunity to apply for funding, such as a grant, fellowship
+      or call for proposals. The record must describe an opportunity to apply,
+      not a project that has already received funding.
+    record_exclusions:
+      - Already funded projects, ongoing or completed
+      - Grant awards and funding results
+      - Directories and collections of opportunities
+      - Funding organisations
+      - News articles and funding announcements
+      - Application guidance
+    extraction:
+      - Eligibility criteria
+    search_queries:
+      - funding opportunities
+    max_navigation_steps: 20
+    max_pagination_pages: 20
+
+  browser:
+    action_interval_seconds: 3.0
+    max_retry_after_seconds: 60.0
+    global_timeout: 30000
+
+  postgres:
+    dsn: postgresql://postgres@127.0.0.1:5432/grants
+
+  embedding:
+    base_url: http://localhost:11434
+    model: embeddinggemma
+    dimensions: 768
+    timeout: 60
+
+  chunking:
+    size: 1500
+    overlap: 200
+
+
 eligibility_field: Eligibility criteria
 
 generation_model: lfm3

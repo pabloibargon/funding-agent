@@ -1,44 +1,27 @@
 # Funding application
 
-A domain-specific application on top of the existing `crawlstr` generic extraction
-system. This archive is an **additive overlay** for the supplied repository
-(commit `e43b7f8f39f41049b2df6fd6eb3b04e7c0fc4488`). It does not contain a modified
-copy of `crawlstr`, `pyproject.toml`, `uv.lock`, or the generic schema.
+A domain-specific funding recommendation application built on crawlstr. It reads
+crawlstr records and stores its generated questionnaire in the funding schema.
 
 ## Run
 
-Extract this archive into the existing repository root. Start the same PostgreSQL,
-Ollama embedding, and SystemOne DecisionClient services used by crawlstr. The
-existing crawl/extraction pipeline must already have populated `records.metadata`.
-The application uses the `Eligibility criteria` field configured in the supplied
-crawlstr config; set `eligibility_field` in `src/funding/config.yml` if yours differs.
-
-From the repository root:
+Start the PostgreSQL, Ollama embedding, and SystemOne DecisionClient services used
+by crawlstr, and populate `records.metadata` using the crawler. From this directory,
+with the `crawlstr` repository alongside it:
 
 ```bash
 uv sync
-uv pip install -r requirements-funding.txt
-
-# One-off offline preprocessing; rerun after material corpus changes.
-PYTHONPATH=src uv run --no-sync python -m funding questionnaire
-
-# Complete matching/refinement + opportunity-specific Q&A frontend.
-PYTHONPATH=src uv run --no-sync python -m funding app
-
-# Optional interactive terminal workflow (one refinement round).
-PYTHONPATH=src uv run --no-sync python -m funding match
-
-# Optional direct grounded Q&A for a stored record ID.
-PYTHONPATH=src uv run --no-sync python -m funding qa 123 'Who can apply?'
+uv run python -m funding questionnaire
+uv run python -m funding app
+# Optional terminal workflow or direct Q&A:
+uv run python -m funding match
+uv run python -m funding qa 123 'Who can apply?'
 ```
 
-`--no-sync` preserves the extra dependencies installed in the existing uv
-environment without requiring a change to the original lockfile. Install `lfm3`
-in your Ollama instance if it is not already available. Configuration defaults
-inherit the original `crawlstr/config.yml`; `CRAWLSTR_POSTGRES_DSN` is honored.
-The Ollama generation endpoint defaults to `OLLAMA_HOST` or the crawlstr embedding
-base URL. Change the funding configuration without modifying crawlstr. To use a
-custom funding config, put `--config /path/to/config.yml` before the subcommand.
+Configure both crawlstr and funding settings in `src/funding/config.yml`.
+`CRAWLSTR_POSTGRES_DSN` overrides the configured database. The generation endpoint
+defaults to `OLLAMA_HOST` or the crawlstr embedding base URL. Put
+`--config /path/to/config.yml` before the subcommand to use another config.
 
 For non-interactive matching, supply `--description '...' --answers answers.json
 --no-refine`. `answers.json` is a JSON object mapping question IDs printed by the
@@ -52,9 +35,8 @@ keeps them in the current session.
 ```text
 crawlstr (unchanged)                  funding (new)
 ────────────────────                  ──────────────
-records.metadata ────────────────────> conditions.py
-                                       clustering.py
-                                       questionnaire.py ──> funding.questionnaire
+records.metadata ────────────────────> eligibility.py
+                                       questionnaire.py ──> funding tables
 summary embeddings ──────────────────> matching.py
 original evidence ───────────────────> eligibility.py (DecisionClient)
 linked HTML/PDF/DOCX chunks ─────────> qa.py (grounded answer)
@@ -81,37 +63,21 @@ uses every record; it does not automatically distinguish unrelated domains).
 - Generate free-text questions with configurable Ollama (`lfm3` by default).
   Large clusters are processed in bounded batches to avoid oversized prompts.
   Each question maps to the original conditions it helps evaluate; multiple
-  questions may map to a single condition. Exact normalized question duplicates
+  questions may map to a single condition. Case-insensitive question duplicates
   are merged, not semantically similar questions that might ask different facts.
   The model can identify non-askable conditions. Unmapped conditions are recorded
-  and logged, never marked satisfied. Invalid model-produced reference indices
-  fail preprocessing instead of saving incorrect links.
-- Persist an atomically replaced JSONB artifact in the dedicated PostgreSQL
-  `funding.questionnaire` table, including clusters, questions, condition-to-record
-  associations, coverage, non-askable and unmapped conditions. A single snapshot
-  is deliberately simpler than several join tables or new migrations.
+  and logged, never marked satisfied. Invalid model-produced questions and reference
+  indices are logged and skipped.
+- Atomically replace the relational funding questionnaire tables, including
+  clusters, questions, associations, coverage and condition dispositions.
 - Rank initial questions by the number of distinct records they cover divided by
   the number of stored records. Ask at most 12 initially (configurable).
 
-Inspect the artifact using SQL:
-
-```sql
-SELECT field, generated_at,
-       jsonb_array_length(payload->'clusters') AS clusters,
-       jsonb_array_length(payload->'questions') AS questions
-FROM funding.questionnaire;
-
-SELECT q->>'id' AS id, q->>'question' AS question,
-       q->>'coverage' AS coverage
-FROM funding.questionnaire,
-     LATERAL jsonb_array_elements(payload->'questions') AS q;
-```
-
-Condition IDs are content-addressed from the record ID and complete evidence
-group, so changed extraction output cannot silently reuse stale associations.
-Question IDs are derived from normalized question text. If the crawler changes
-its records, regenerate the artifact; an already-open Streamlit session should
-be reloaded. If question generation fails, the previous artifact remains intact.
+Inspect the generated questions using `SELECT * FROM funding.question;`.
+Condition IDs identify the record and evidence. Question IDs are generated by the
+database and change when the questionnaire is regenerated, so regenerate saved
+answers and reload any open Streamlit session after rebuilding. A failed save leaves
+the previous questionnaire intact. Older JSON questionnaires must be regenerated.
 
 ### Online: retrieval and decisions
 

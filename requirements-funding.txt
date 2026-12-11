@@ -1,3 +1,0 @@
-# Additional dependencies, on top of the original crawlstr environment.
-scikit-learn>=1.4,<2
-streamlit>=1.40,<2

@@ -10,7 +10,7 @@ from funding.generation import Generator
 from funding.matching import evaluate, recommendations, refine, retrieve
 from funding.qa import answer
 from funding.questionnaire import followup_questions, general_questions, profile_answers
-from funding.services import search_services, store_open
+from funding.store import search_services, store_open
 
 
 def main():

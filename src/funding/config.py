@@ -4,7 +4,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
-
 from crawlstr.config import Config
 
 DEFAULT_CONFIG = Path(__file__).with_name("config.yml")
@@ -33,5 +32,5 @@ class Settings:
     @classmethod
     def load(cls, path: Path = DEFAULT_CONFIG) -> "Settings":
         data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-        core_path = path.parent / data.pop("crawlstr_config", "../crawlstr/config.yml")
-        return cls(crawlstr=Config.load(core_path), **data)
+        core = Config.from_mapping(data.pop("crawlstr"))
+        return cls(crawlstr=core, **data)

@@ -2,9 +2,8 @@
 
 from concurrent.futures import ThreadPoolExecutor
 
-from .conditions import conditions
 from .config import Settings
-from .eligibility import aggregate, assess
+from .eligibility import aggregate, assess, conditions
 
 
 def retrieve(store, embedder, description: str, top_k: int) -> list[dict]:
@@ -18,7 +17,7 @@ def evaluate(records: list[dict], profile: dict, client, settings: Settings) -> 
 
     def evaluate_one(task):
         i, condition = task
-        return i, assess(condition, records[i], groups[i], profile, client, settings.decision_threshold)
+        return i, assess(condition, groups[i], profile, client, settings.decision_threshold)
 
     decisions = [[] for _ in records]
     with ThreadPoolExecutor(max_workers=settings.workers) as pool:

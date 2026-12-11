@@ -32,9 +32,10 @@ def main():
                        env={**os.environ, "FUNDING_CONFIG": str(args.config.resolve())}, check=True)
         return
 
-    from crawlstr.records.embedding import EmbeddingModel
+    from crawlstr.ai.embedding import EmbeddingModel
+
     from .generation import Generator
-    from .services import search_services, store_open
+    from .store import search_services, store_open
 
     if args.command == "questionnaire":
         from .questionnaire import generate_questionnaire
@@ -55,7 +56,11 @@ def main():
             print(json.dumps(answer(store, embedder, generator, decision, settings, args.record_id, args.question), ensure_ascii=False, indent=2))
     else:
         from .matching import evaluate, recommendations, refine, retrieve
-        from .questionnaire import followup_questions, general_questions, profile_answers
+        from .questionnaire import (
+            followup_questions,
+            general_questions,
+            profile_answers,
+        )
 
         with search_services(settings) as (store, embedder, decision):
             questionnaire = store.questionnaire()
