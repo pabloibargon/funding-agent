@@ -4,12 +4,13 @@ import os
 from pathlib import Path
 
 import streamlit as st
+from crawlstr.ai.decision import DecisionClient
 
 from funding.config import DEFAULT_CONFIG, Settings
 from funding.generation import Generator
-from funding.matching import evaluate, refine
+from funding.matching import evaluate
 from funding.qa import ABSTENTION, answer
-from funding.questionnaire import followup_questions, general_questions, profile_answers
+from funding.questionnaire import followup_questions, profile_answers
 from funding.store import search_services, store_open
 
 
@@ -27,7 +28,7 @@ def main():
         description = st.text_area("Describe your organization, current work, past projects and funding interests", height=140)
         st.subheader("Organization and project questions")
         st.caption("Answer in your own words. Leave unknown or inapplicable answers blank.")
-        answers = {q["id"]: st.text_input(q["question"], key=f"general_{q['id']}") for q in general_questions(questionnaire, settings)}
+        answers = {q["id"]: st.text_input(q["question"], key=f"general_{q['id']}") for q in questionnaire[:settings.general_questions]}
         submitted = st.form_submit_button("Find funding opportunities")
     if submitted:
         if not description.strip():
@@ -35,8 +36,9 @@ def main():
         else:
             profile = {"description": description, "answers": profile_answers(questionnaire, answers)}
             with st.spinner("Retrieving opportunities and checking eligibility…"), search_services(settings) as (store, embedder, decision):
-                results = evaluate(store.search(embedder.embed([description])[0], settings.top_k), profile, decision, settings)
-            st.session_state.update(results=results, description=description, answers=answers,
+                candidates = store.search(embedder.embed([description])[0], settings.top_k)
+                results = evaluate(candidates, profile, decision, settings)
+            st.session_state.update(results=results, candidates=candidates, description=description, answers=answers,
                                     attempted=set(answers), round=0, qa_history={})
 
     if "results" not in st.session_state:
@@ -51,12 +53,11 @@ def main():
                                                   key=f"refine_{st.session_state.round}_{q['id']}") for q in questions}
             if st.form_submit_button("Apply answers / skip blanks"):
                 combined = {**st.session_state.answers, **additional}
-                answered = [q for q in questions if additional[q["id"]].strip()]
-                if answered:
+                if any(value.strip() for value in additional.values()):
                     profile = {"description": st.session_state.description,
                                "answers": profile_answers(questionnaire, combined)}
-                    with st.spinner("Reassessing affected opportunities…"), search_services(settings) as (_, _, decision):
-                        st.session_state.results = refine(results, answered, profile, decision, settings)
+                    with st.spinner("Reassessing opportunities…"), DecisionClient.open(settings.crawlstr.model) as decision:
+                        st.session_state.results = evaluate(st.session_state.candidates, profile, decision, settings)
                 st.session_state.answers = combined
                 st.session_state.attempted.update(additional)
                 st.session_state.round += 1
@@ -82,8 +83,19 @@ def main():
         for check in record["conditions"]:
             st.write(f"**{check['status'].replace('_', ' ').capitalize()}**")
             st.text(check["evidence"]["span"])
-            st.json({"source": check["evidence"]["source"],
-                     "covered": check["evidence"].get("covered", [])}, expanded=False)
+            evidence = check["evidence"]
+            for item in [evidence, *evidence.get("covered", [])]:
+                source = item["source"]
+                label = source["kind"].capitalize()
+                if source.get("heading") or source.get("title"):
+                    label += f": {source.get('heading') or source.get('title')}"
+                if source.get("page_start") is not None:
+                    label += f", page {source['page_start']}"
+                st.caption(label)
+                if item is not evidence:
+                    st.text(item["span"])
+                if source.get("url"):
+                    st.write(source["url"])
 
     st.subheader("Ask about this opportunity")
     history = st.session_state.qa_history.setdefault(selected, [])

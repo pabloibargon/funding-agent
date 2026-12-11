@@ -27,8 +27,6 @@ class Settings:
     workers: int
     qa_chunks: int
 
-    # TODO: i think it should be the other way around, this config under funding key
-    # and crawlstr config at root
     @classmethod
     def load(cls, path: Path = DEFAULT_CONFIG) -> "Settings":
         data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}

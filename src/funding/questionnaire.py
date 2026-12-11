@@ -6,7 +6,7 @@ from collections.abc import Iterator
 from typing import Any
 
 from crawlstr.ai.embedding import EmbeddingModel
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import BaseModel, ConfigDict
 from sklearn.cluster import AgglomerativeClustering
 
 from .config import Settings
@@ -29,16 +29,14 @@ def cluster_conditions(items: list[Condition], embedder, distance: float) -> lis
     ).fit_predict(vectors)
     groups = defaultdict(list)
     for text, label in zip(texts, labels, strict=True):
-        groups[int(label)].extend(by_text[text])
+        groups[label].extend(by_text[text])
     return sorted(groups.values(), key=lambda group: (-len({c.record_id for c in group}), group[0].id))
-
 
 
 class GeneratedQuestion(BaseModel):
     model_config = ConfigDict(extra="forbid")
     question: str
     condition_indices: list[int]
-
 
 class GeneratedQuestions(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -66,7 +64,6 @@ def batches(texts: list[str], max_items: int, max_chars: int) -> Iterator[list[s
 
 def generate_questionnaire(items: list[Condition], embedder: EmbeddingModel, generator: Generator, settings: Settings) -> list[dict[str, Any]]:
     groups = cluster_conditions(items, embedder, settings.cluster_distance)
-    by_id = {c.id: c for c in items}
     questions: dict[str, tuple[str, set[str]]] = {}
     for number, group in enumerate(groups, 1):
         # Group identical statements without changing source evidence.
@@ -81,31 +78,17 @@ def generate_questionnaire(items: list[Condition], embedder: EmbeddingModel, gen
                 {"conditions": [{"index": i, "statement": text} for i, text in enumerate(batch)]},
                 QUESTION_SCHEMA,
             )
-            try:
-                generated = GeneratedQuestions.model_validate(response)
-            except ValidationError as exc:
-                logger.warning("Ignoring malformed response in cluster %d: %s", number, exc)
-                continue
-            indices = set(range(len(batch)))
+            generated = GeneratedQuestions.model_validate(response)
             for question in generated.questions:
                 refs = set(question.condition_indices)
                 text = question.question.strip()
-                if not refs or not refs <= indices or not text:
-                    logger.warning("Ignoring invalid question or condition indices in cluster %d", number)
-                    continue
+                if not refs or any(i < 0 or i >= len(batch) for i in refs) or not text:
+                    raise ValueError(f"Invalid question or condition indices in cluster {number}")
                 key = text.casefold().rstrip("?")
                 _, condition_ids = questions.setdefault(key, (text, set()))
                 condition_ids.update(cid for i in refs for cid in by_text[batch[i]])
 
-    return [
-        {"question": text, "condition_ids": sorted(ids),
-         "coverage": len({by_id[cid].record_id for cid in ids})}
-        for text, ids in questions.values()
-    ]
-
-
-def general_questions(questionnaire: list[dict], settings: Settings) -> list[dict]:
-    return questionnaire[:settings.general_questions]
+    return [{"question": text, "condition_ids": list(ids)} for text, ids in questions.values()]
 
 
 def followup_questions(questionnaire: list[dict[str, Any]], results: list[dict[str, Any]], answered: set[int], limit: int) -> list[dict[str, Any]]:
@@ -121,8 +104,9 @@ def followup_questions(questionnaire: list[dict[str, Any]], results: list[dict[s
             continue
         affected = {unresolved[cid] for cid in question["condition_ids"] if cid in unresolved}
         if affected:
-            candidates.append({**question, "affected_count": len(affected)})
-    return sorted(candidates, key=lambda q: (-q["affected_count"], -q["coverage"], q["id"]))[:limit]
+            candidates.append((question, len(affected)))
+    candidates.sort(key=lambda item: (-item[1], -item[0]["coverage"], item[0]["id"]))
+    return [question for question, _ in candidates[:limit]]
 
 
 def profile_answers(questionnaire: list[dict], answers: dict[int, str]) -> dict[str, str]:

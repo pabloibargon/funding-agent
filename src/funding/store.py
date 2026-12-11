@@ -48,13 +48,13 @@ class FundingStore:
             self.connection.execute("DELETE FROM funding.condition")
             for condition in items:
                 self.connection.execute(
-                    "INSERT INTO funding.condition (id, record_id, text) VALUES (%s, %s, %s)",
-                    (condition.id, condition.record_id, condition.text),
+                    "INSERT INTO funding.condition (id, record_id) VALUES (%s, %s)",
+                    (condition.id, condition.record_id),
                 )
             for question in questions:
                 row = self.connection.execute(
-                    "INSERT INTO funding.question (text, coverage) VALUES (%s, %s) RETURNING id",
-                    (question["question"], question["coverage"]),
+                    "INSERT INTO funding.question (text) VALUES (%s) RETURNING id",
+                    (question["question"],),
                 ).fetchone()
                 for cid in question["condition_ids"]:
                     self.connection.execute("INSERT INTO funding.question_condition VALUES (%s, %s)", (row["id"], cid))
@@ -62,12 +62,12 @@ class FundingStore:
     def questionnaire(self) -> list[dict]:
         try:
             return self.connection.execute(
-                """SELECT q.id, q.text AS question, q.coverage,
-                          COALESCE(array_agg(qc.condition_id ORDER BY qc.condition_id)
-                                   FILTER (WHERE qc.condition_id IS NOT NULL), ARRAY[]::text[]) AS condition_ids
+                """SELECT q.id, q.text AS question, COUNT(DISTINCT c.record_id) AS coverage,
+                          array_agg(qc.condition_id) AS condition_ids
                    FROM funding.question q
-                   LEFT JOIN funding.question_condition qc ON qc.question_id = q.id
-                   GROUP BY q.id ORDER BY q.coverage DESC, lower(q.text), q.id"""
+                   JOIN funding.question_condition qc ON qc.question_id = q.id
+                   JOIN funding.condition c ON c.id = qc.condition_id
+                   GROUP BY q.id ORDER BY coverage DESC, lower(q.text), q.id"""
             ).fetchall()
         except psycopg.errors.UndefinedTable as exc:
             raise RuntimeError("Run `python -m funding questionnaire` first") from exc
@@ -91,13 +91,13 @@ class FundingStore:
                 SELECT 'summary' AS citation_id, r.summary AS text,
                     r.source_url AS url,
                     NULL::text AS heading, NULL::text AS anchor,
-                    NULL::integer AS page_start, NULL::integer AS page_end,
+                    NULL::integer AS page_start,
                     r.summary_embedding AS embedding
                 FROM records r WHERE r.id = %(id)s
                 UNION ALL
                 SELECT 'html:' || s.id || ':' || c.id, c.text,
                     COALESCE(r.detail_page_url, r.source_url), s.heading, s.anchor,
-                    NULL::integer, NULL::integer, c.embedding
+                    NULL::integer, c.embedding
                 FROM detail_sections s
                 JOIN records r ON r.id = s.record_id
                 JOIN section_chunk sc ON sc.section_id = s.id
@@ -105,7 +105,7 @@ class FundingStore:
                 WHERE s.record_id = %(id)s
                 UNION ALL
                 SELECT 'document:' || d.id || ':' || dc.ordinal, c.text,
-                    d.url, d.title, NULL::text, dc.page_start, dc.page_end, c.embedding
+                    d.url, d.title, NULL::text, dc.page_start, c.embedding
                 FROM (SELECT DISTINCT sd.document_id FROM detail_sections s
                       JOIN section_document sd ON sd.section_id = s.id
                       WHERE s.record_id = %(id)s) linked

@@ -23,15 +23,6 @@ def evaluate(records: list[dict], profile: dict, client, settings: Settings) -> 
         status, confidence = aggregate(checks)
         semantic = max(0.0, min(1.0, 1 - record["distance"] / 2))
         score = (1 - settings.eligibility_weight) * semantic + settings.eligibility_weight * confidence
-        results.append({**record, "conditions": [{k: v for k, v in check.items() if k != "probabilities"} for check in checks],
+        results.append({**{k: v for k, v in record.items() if k not in {"metadata", "distance"}}, "conditions": [{k: v for k, v in check.items() if k != "probabilities"} for check in checks],
                         "status": status, "score": score})
     return sorted(results, key=lambda r: (-r["score"], r["id"]))
-
-
-def refine(results: list[dict], questions: list[dict], profile: dict, client, settings: Settings) -> list[dict]:
-    affected = {cid for q in questions for cid in q["condition_ids"]}
-    # Reassess all conditions of records touched by newly answered questions;
-    # their applicability can change together. Keep the original retrieval scores.
-    selected = [r for r in results if any(c["id"] in affected for c in r["conditions"])]
-    updated = {r["id"]: r for r in evaluate(selected, profile, client, settings)}
-    return sorted([updated.get(r["id"], r) for r in results], key=lambda r: (-r["score"], r["id"]))

@@ -20,7 +20,7 @@ Regenerate the questionnaire after changing the extracted records or eligibility
 
 Offline generation groups similar extracted eligibility conditions using embeddings and generates reusable questions with Ollama. Questions link to their source conditions and are ordered by the number of distinct records they cover. Conditions that cannot be clarified by applicant information may be omitted.
 
-The app embeds the applicant's description to retrieve relevant opportunities, then assesses each extracted condition using the decision model. A conclusive violation excludes a candidate; missing or ambiguous evidence remains uncertain. Results are ranked using semantic relevance and an eligibility score. Optional follow-up questions target unresolved conditions and trigger reassessment of affected records.
+The app embeds the applicant's description to retrieve relevant opportunities, then assesses each extracted condition using the decision model. A conclusive violation excludes a candidate; missing or ambiguous evidence remains uncertain. Results are ranked using semantic relevance and an eligibility score. Optional follow-up questions target unresolved conditions and trigger reassessment of all originally retrieved candidates.
 
 For questions about an opportunity, the app retrieves its summary and associated HTML and document excerpts. Each generated claim must include an exact quotation and pass a support check before it is displayed with its source. Questions are answered independently.
 

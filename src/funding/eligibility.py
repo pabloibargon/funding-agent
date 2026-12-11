@@ -33,7 +33,6 @@ def conditions(record: dict, field: str) -> list[Condition]:
     return list(result.values())
 
 
-
 class Decision(TypedDict):
     id: str
     evidence: dict[str, Any]
