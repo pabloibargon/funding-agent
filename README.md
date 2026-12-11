@@ -1,186 +1,27 @@
 # Funding application
 
-A domain-specific funding recommendation application built on crawlstr. It reads
-crawlstr records and stores its generated questionnaire in the funding schema.
+A funding recommendation application built on crawlstr. It reads crawlstr records and stores a generated questionnaire in the `funding` database schema.
 
 ## Run
 
-Start the PostgreSQL, Ollama embedding, and SystemOne DecisionClient services used
-by crawlstr, and populate `records.metadata` using the crawler. From this directory,
-with the `crawlstr` repository alongside it:
+Start the PostgreSQL, Ollama embedding and generation, and SystemOne DecisionClient services used by crawlstr. Populate the database with funding opportunities using the crawler. With the `crawlstr` repository alongside this repository, run:
 
 ```bash
 uv sync
 uv run python -m funding questionnaire
 uv run python -m funding app
-# Optional terminal workflow or direct Q&A:
-uv run python -m funding match
-uv run python -m funding qa 123 'Who can apply?'
 ```
 
-Configure both crawlstr and funding settings in `src/funding/config.yml`.
-`CRAWLSTR_POSTGRES_DSN` overrides the configured database. The generation endpoint
-defaults to `OLLAMA_HOST` or the crawlstr embedding base URL. Put
-`--config /path/to/config.yml` before the subcommand to use another config.
+Configure crawlstr and funding settings in `src/funding/config.yml`. Generation uses the configured Ollama embedding endpoint. `CRAWLSTR_POSTGRES_DSN` overrides the configured database. Put `--config /path/to/config.yml` before the subcommand to use another config.
 
-For non-interactive matching, supply `--description '...' --answers answers.json
---no-refine`. `answers.json` is a JSON object mapping question IDs printed by the
-questionnaire command to free-text answers. The CLI writes ranked non-excluded
-results with evidence and model scores. Log messages go to stderr. Applicant
-answers and recommendations are not persisted by the application; Streamlit
-keeps them in the current session.
+Regenerate the questionnaire after changing the extracted records or eligibility field. Regeneration replaces the existing questionnaire atomically and changes question IDs; reload open Streamlit sessions afterwards. Applicant answers and recommendations are kept only in the current Streamlit session.
 
-## Architecture
+## How it works
 
-```text
-crawlstr (unchanged)                  funding (new)
-────────────────────                  ──────────────
-records.metadata ────────────────────> eligibility.py
-                                       questionnaire.py ──> funding tables
-summary embeddings ──────────────────> matching.py
-original evidence ───────────────────> eligibility.py (DecisionClient)
-linked HTML/PDF/DOCX chunks ─────────> qa.py (grounded answer)
-                                       app.py / __main__.py
-```
+Offline generation groups similar extracted eligibility conditions using embeddings and generates reusable questions with Ollama. Questions link to their source conditions and are ordered by the number of distinct records they cover. Conditions that cannot be clarified by applicant information may be omitted.
 
-The dependency is one-directional. `FundingStore` reads the generic tables directly
-because `PostgresStore.open()` initializes/migrates the generic schema, and its
-summary search does not return metadata. The new store does not call that method
-or change generic data. It requires the same search path and vector extension as
-crawlstr. The database must contain funding opportunities (the current prototype
-uses every record; it does not automatically distinguish unrelated domains).
+The app embeds the applicant's description to retrieve relevant opportunities, then assesses each extracted condition using the decision model. A conclusive violation excludes a candidate; missing or ambiguous evidence remains uncertain. Results are ranked using semantic relevance and an eligibility score. Optional follow-up questions target unresolved conditions and trigger reassessment of affected records.
 
-### Offline: questionnaire
+For questions about an opportunity, the app retrieves its summary and associated HTML and document excerpts. Each generated claim must include an exact quotation and pass a support check before it is displayed with its source. Questions are answered independently.
 
-- Consume existing extracted evidence groups verbatim. Each top-level group is an
-  assessment unit; its `covered` statements are retained as evidence context.
-  No re-extraction, funding ontology, or alteration of crawlstr's output.
-- Embed unique representative spans using the existing `EmbeddingModel`. Cluster
-  using average-linkage agglomerative clustering with cosine distance (default
-  threshold 0.35). No LLM or DecisionClient is used to decide cluster membership.
-  Singleton clusters and exact duplicate spans across different records retain
-  all of their condition-to-record links.
-- Generate free-text questions with configurable Ollama (`lfm3` by default).
-  Large clusters are processed in bounded batches to avoid oversized prompts.
-  Each question maps to the original conditions it helps evaluate; multiple
-  questions may map to a single condition. Case-insensitive question duplicates
-  are merged, not semantically similar questions that might ask different facts.
-  The model can identify non-askable conditions. Unmapped conditions are recorded
-  and logged, never marked satisfied. Invalid model-produced questions and reference
-  indices are logged and skipped.
-- Atomically replace the relational funding questionnaire tables, including
-  clusters, questions, associations, coverage and condition dispositions.
-- Rank initial questions by the number of distinct records they cover divided by
-  the number of stored records. Ask at most 12 initially (configurable).
-
-Inspect the generated questions using `SELECT * FROM funding.question;`.
-Condition IDs identify the record and evidence. Question IDs are generated by the
-database and change when the questionnaire is regenerated, so regenerate saved
-answers and reload any open Streamlit session after rebuilding. A failed save leaves
-the previous questionnaire intact. Older JSON questionnaires must be regenerated.
-
-### Online: retrieval and decisions
-
-One free-text organization/interest description is embedded using the same
-embedding format as the stored summaries. The top 100 candidates by pgvector
-cosine distance are retrieved (configurable). Each original extracted condition
-is assessed separately using `DecisionClient.probabilities()`, with all other
-representative conditions and the summary provided as context for exceptions
-and alternatives. The target's covered evidence is included. This is a
-probabilistic assessment of the available evidence, not a formal legal rules
-engine. The model is instructed to reject only conclusively violated mandatory
-requirements and never infer missing facts.
-
-A decision is accepted when the highest class probability is at least 0.70
-(configurable); otherwise it becomes undetermined. The four condition labels
-are `satisfied`, `not_satisfied`, `not_applicable`, and `undetermined`.
-
-Record aggregation:
-
-- `ineligible`: any accepted `not_satisfied` decision; exclude from results.
-- `uncertain`: any undetermined decision, no extracted evidence, or exclusively
-  non-applicable conditions; retain and penalize.
-- `eligible`: all assessed conditions satisfied or non-applicable, with at least
-  one satisfied condition. Display as **apparently eligible**.
-
-Ranking, with `d` = cosine distance and `w` = eligibility_weight (default 0.25):
-
-```text
-semantic = clamp(1 - d / 2, 0, 1)
-confidence = min(P(satisfied) + P(not_applicable)) over original conditions
-confidence = 0 if no evidence
-confidence = min(confidence, 0.5) if uncertain
-score = (1 - w) * semantic + w * confidence
-```
-
-The eligibility component is a heuristic model score, **not a calibrated
-probability that a grant is eligible**. An uncertain but very relevant result may
-still outrank an apparently eligible but irrelevant one, as intended. A
-high-confidence rejection is filtered regardless of relevance. Eight concurrent
-condition requests by default reuse the existing DecisionClient.
-
-### Optional refinement
-
-From the uncertain recommendations, find their actual undetermined condition IDs.
-Select unanswered preprocessed questions linked to those IDs and prioritize by
-number of distinct affected candidates, then corpus coverage. Ask up to five per
-round. Append answers to the profile and reassess all original conditions of
-records linked to the newly answered questions, keeping original semantic scores.
-The frontend supports repeated rounds, with blank answers skippable. A new search
-reassesses all candidates. Question-to-condition links are an approximation; new
-facts might also affect records not linked to the question. No runtime question
-generation or new crawling takes place.
-
-### Grounded Q&A
-
-Select a recommendation, then ask a question. Retrieve only its summary, HTML
-chunks and linked document chunks. Ollama returns factual claims with citation
-IDs and exact quotations. Each claim must reference a retrieved ID, contain a
-literal quote from the chunk, and pass a DecisionClient support check. Otherwise
-abstain; no unverified model answer is displayed. The source URL, section or
-PDF page and quote are shown. The last question in the selected opportunity's
-chat helps interpret follow-ups. No claims are grounded solely in conversation.
-
-## Tests
-
-```bash
-PYTHONPATH=src uv run --no-sync python -m pytest -q tests/funding --confcutdir=tests/funding
-```
-
-The deterministic tests use mock model services and in-memory records, including
-actual DecisionClient and Ollama HTTP payloads via httpx MockTransport. There is
-also an opt-in SQL integration test. Run it against a **disposable** PostgreSQL
-with pgvector available and extension creation privileges:
-
-```bash
-FUNDING_TEST_DSN='postgresql://postgres@localhost:5432/funding_test' \
-PYTHONPATH=src uv run --no-sync python -m pytest -q tests/funding/test_postgres.py --confcutdir=tests/funding
-```
-
-The SQL test creates temporary generic tables, exercises the funding snapshot,
-search and record-scoped retrieval, and rolls its writes back. It does not start
-a crawler. Before using on your corpus, smoke-test the CLI and frontend with
-actual services. The live database/model/frontend path was not available in the
-archive-generation environment.
-
-## Known limits / choices for review
-
-- Cluster thresholds, batch sizes, question budgets and ranking/decision weights
-  are initial heuristics, not tuned parameters. Average-linkage clustering is
-  quadratic in the number of distinct condition texts; large corpora may need a
-  scalable alternative. Inspect actual clusters first.
-- Pure cosine clustering can mix distinct fact requirements or split paraphrases.
-  The generated questions may be incomplete, especially with a small LLM. Exact
-  deduplication is conservative; unmapped/stale conditions remain assessable but
-  may not receive follow-up questions.
-- Extraction completeness, alternative pathways, the decision model and the
-  evidence verifier can be wrong. Eligibility and source grounding are not
-  guaranteed. Long record contexts may hit model limits; no silent truncation
-  or blanket exception suppression is added by funding.
-- No date/status filtering is implemented: the generic metadata schema is dynamic,
-  and the current application does not assume a universal deadline field. Verify
-  call status and full official rules. No applicant authentication or persistence.
-- Dependencies are additive (scikit-learn and Streamlit); the existing clients and
-  all generic source files remain unchanged. The application stores derived
-  questionnaire data only, and sends applicant data to the configured model
-  endpoints when matching. Use trusted endpoints, especially for sensitive data.
+Eligibility assessments and source verification can be wrong. Check the official source for complete rules and current deadlines. The application does not filter closed calls or automatically distinguish unrelated record types. It sends applicant information to the configured model endpoints.

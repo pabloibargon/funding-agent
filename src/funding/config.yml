@@ -12,7 +12,6 @@ crawlstr:
     # api_key_env: LIQUID_API_KEY
 
   agent:
-    #start_url: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals
     start_url: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals
     max_steps: 20
     description: funding opportunities
@@ -56,8 +55,6 @@ crawlstr:
 eligibility_field: Eligibility criteria
 
 generation_model: lfm3
-# Defaults to OLLAMA_HOST or crawlstr's embedding base URL.
-generation_base_url: null
 generation_timeout: 600
 generation_context: 8192
 
@@ -68,7 +65,6 @@ cluster_batch_chars: 6000
 
 # Up to 12 initial questions, ordered by distinct-record coverage.
 general_questions: 12
-general_min_coverage: 0.0
 followup_questions: 5
 
 top_k: 100

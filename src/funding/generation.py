@@ -2,7 +2,6 @@
 
 import json
 from contextlib import contextmanager
-from os import getenv
 
 import httpx
 
@@ -17,7 +16,7 @@ class Generator:
     @classmethod
     @contextmanager
     def open(cls, settings: Settings):
-        url = settings.generation_base_url or getenv("OLLAMA_HOST") or settings.crawlstr.embedding.base_url
+        url = settings.crawlstr.embedding.base_url
         with httpx.Client(base_url=url, timeout=settings.generation_timeout) as client:
             yield cls(client, settings)
 

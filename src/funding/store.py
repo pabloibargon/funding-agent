@@ -4,6 +4,7 @@ import json
 from contextlib import contextmanager
 from os import getenv
 from pathlib import Path
+from typing import TypedDict
 
 import psycopg
 from crawlstr.ai.decision import DecisionClient
@@ -12,6 +13,15 @@ from psycopg.rows import dict_row
 
 from .config import Settings
 from .eligibility import conditions
+
+
+class SourceChunk(TypedDict):
+    citation_id: str
+    text: str
+    url: str
+    heading: str | None
+    anchor: str | None
+    page_start: int | None
 
 
 class FundingStore:
@@ -28,73 +38,39 @@ class FundingStore:
 
     def all_conditions(self):
         rows = self.connection.execute("SELECT id, metadata FROM records ORDER BY id").fetchall()
-        return [c for row in rows for c in conditions(row, self.field)], len(rows)
+        return [c for row in rows for c in conditions(row, self.field)]
 
-    def save_questionnaire(self, payload: dict) -> None:
+    def save_questionnaire(self, items, questions: list[dict]) -> None:
         # Replacement is atomic: readers see either the old or the new artifact.
         with self.connection.transaction():
             self.connection.execute(Path(__file__).with_name("schema.sql").read_text())
             self.connection.execute("DELETE FROM funding.question")
-            self.connection.execute("DELETE FROM funding.cluster")
             self.connection.execute("DELETE FROM funding.condition")
-            self.connection.execute(
-                """INSERT INTO funding.questionnaire_version (id, field, record_count)
-                   VALUES (1, %s, %s) ON CONFLICT (id) DO UPDATE
-                   SET field = EXCLUDED.field, record_count = EXCLUDED.record_count, generated_at = now()""",
-                (self.field, payload["record_count"]),
-            )
-            excluded, unmapped = set(payload["not_askable"]), set(payload["unmapped"])
-            for cid, condition in payload["conditions"].items():
-                disposition = "not_askable" if cid in excluded else "unmapped" if cid in unmapped else "covered"
+            for condition in items:
                 self.connection.execute(
-                    "INSERT INTO funding.condition (id, record_id, text, disposition) VALUES (%s, %s, %s, %s)",
-                    (cid, condition["record_id"], condition["text"], disposition),
+                    "INSERT INTO funding.condition (id, record_id, text) VALUES (%s, %s, %s)",
+                    (condition.id, condition.record_id, condition.text),
                 )
-            for cluster in payload["clusters"]:
-                self.connection.execute("INSERT INTO funding.cluster (id) VALUES (%s)", (cluster["id"],))
-                for cid in cluster["condition_ids"]:
-                    self.connection.execute("INSERT INTO funding.cluster_condition VALUES (%s, %s)", (cluster["id"], cid))
-            for question in payload["questions"]:
+            for question in questions:
                 row = self.connection.execute(
                     "INSERT INTO funding.question (text, coverage) VALUES (%s, %s) RETURNING id",
                     (question["question"], question["coverage"]),
                 ).fetchone()
-                question["id"] = f"q_{row['id']}"
                 for cid in question["condition_ids"]:
                     self.connection.execute("INSERT INTO funding.question_condition VALUES (%s, %s)", (row["id"], cid))
 
-    def questionnaire(self) -> dict:
-        if self.connection.execute("SELECT to_regclass('funding.questionnaire_version') AS name").fetchone()["name"] is None:
-            raise RuntimeError("Run `python -m funding questionnaire` first")
-        # A repeatable snapshot keeps all relational reads on the same version.
-        with self.connection.transaction():
-            self.connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
-            version = self.connection.execute(
-                "SELECT record_count FROM funding.questionnaire_version WHERE id = 1 AND field = %s", (self.field,)
-            ).fetchone()
-            if version is None:
-                raise RuntimeError("Run `python -m funding questionnaire` for the configured field first")
-            conditions = self.connection.execute("SELECT * FROM funding.condition ORDER BY id").fetchall()
-            clusters = self.connection.execute("SELECT cluster_id, condition_id FROM funding.cluster_condition ORDER BY cluster_id, condition_id").fetchall()
-            questions = self.connection.execute("SELECT * FROM funding.question ORDER BY coverage DESC, lower(text), id").fetchall()
-            links = self.connection.execute("SELECT question_id, condition_id FROM funding.question_condition ORDER BY question_id, condition_id").fetchall()
-            by_id = {c["id"]: {"record_id": c["record_id"], "text": c["text"]} for c in conditions}
-            cluster_map = {}
-            for link in clusters:
-                cluster_map.setdefault(link["cluster_id"], []).append(link["condition_id"])
-            question_map = {}
-            for link in links:
-                question_map.setdefault(link["question_id"], []).append(link["condition_id"])
-            return {
-                "record_count": version["record_count"], "conditions": by_id,
-                "clusters": [{"id": k, "condition_ids": v} for k, v in cluster_map.items()],
-                "questions": [{"id": f"q_{q['id']}", "question": q["text"], "coverage": q["coverage"],
-                               "condition_ids": question_map.get(q["id"], []),
-                               "record_ids": sorted({by_id[cid]["record_id"] for cid in question_map.get(q["id"], [])})}
-                              for q in questions],
-                "not_askable": [c["id"] for c in conditions if c["disposition"] == "not_askable"],
-                "unmapped": [c["id"] for c in conditions if c["disposition"] == "unmapped"],
-            }
+    def questionnaire(self) -> list[dict]:
+        try:
+            return self.connection.execute(
+                """SELECT q.id, q.text AS question, q.coverage,
+                          COALESCE(array_agg(qc.condition_id ORDER BY qc.condition_id)
+                                   FILTER (WHERE qc.condition_id IS NOT NULL), ARRAY[]::text[]) AS condition_ids
+                   FROM funding.question q
+                   LEFT JOIN funding.question_condition qc ON qc.question_id = q.id
+                   GROUP BY q.id ORDER BY q.coverage DESC, lower(q.text), q.id"""
+            ).fetchall()
+        except psycopg.errors.UndefinedTable as exc:
+            raise RuntimeError("Run `python -m funding questionnaire` first") from exc
 
     def search(self, embedding: list[float], limit: int) -> list[dict]:
         return self.connection.execute(
@@ -106,7 +82,7 @@ class FundingStore:
             (json.dumps(embedding), limit),
         ).fetchall()
 
-    def search_chunks(self, record_id: int, embedding: list[float], limit: int) -> list[dict]:
+    def search_chunks(self, record_id: int, embedding: list[float], limit: int) -> list[SourceChunk]:
         # Only the selected record's summary, HTML chunks and linked documents.
         # Deduplicate linked document IDs before reading their chunks.
         return self.connection.execute(
@@ -137,9 +113,8 @@ class FundingStore:
                 JOIN document_chunk dc ON dc.document_id = d.id
                 JOIN content_chunk c ON c.id = dc.chunk_id
             )
-            SELECT citation_id, text, url, heading, anchor, page_start, page_end,
-                   embedding <=> %(embedding)s::vector AS distance
-            FROM sources ORDER BY distance, citation_id LIMIT %(limit)s
+            SELECT citation_id, text, url, heading, anchor, page_start
+            FROM sources ORDER BY embedding <=> %(embedding)s::vector, citation_id LIMIT %(limit)s
             """,
             {"id": record_id, "embedding": json.dumps(embedding), "limit": limit},
         ).fetchall()

@@ -7,8 +7,8 @@ import streamlit as st
 
 from funding.config import DEFAULT_CONFIG, Settings
 from funding.generation import Generator
-from funding.matching import evaluate, recommendations, refine, retrieve
-from funding.qa import answer
+from funding.matching import evaluate, refine
+from funding.qa import ABSTENTION, answer
 from funding.questionnaire import followup_questions, general_questions, profile_answers
 from funding.store import search_services, store_open
 
@@ -22,8 +22,6 @@ def main():
         with store_open(settings) as store:
             st.session_state.questionnaire = store.questionnaire()
     questionnaire = st.session_state.questionnaire
-    if questionnaire["unmapped"]:
-        st.caption(f"{len(questionnaire['unmapped'])} extracted conditions have no generated question; those may remain unresolved.")
 
     with st.form("profile"):
         description = st.text_area("Describe your organization, current work, past projects and funding interests", height=140)
@@ -37,7 +35,7 @@ def main():
         else:
             profile = {"description": description, "answers": profile_answers(questionnaire, answers)}
             with st.spinner("Retrieving opportunities and checking eligibility…"), search_services(settings) as (store, embedder, decision):
-                results = evaluate(retrieve(store, embedder, description, settings.top_k), profile, decision, settings)
+                results = evaluate(store.search(embedder.embed([description])[0], settings.top_k), profile, decision, settings)
             st.session_state.update(results=results, description=description, answers=answers,
                                     attempted=set(answers), round=0, qa_history={})
 
@@ -49,7 +47,7 @@ def main():
     questions = followup_questions(questionnaire, results, st.session_state.attempted, settings.followup_questions)
     if questions:
         with st.form(f"refine_{st.session_state.round}"):
-            additional = {q["id"]: st.text_input(f"{q['question']} ({len(q['affected_records'])} unresolved candidates)",
+            additional = {q["id"]: st.text_input(q["question"],
                                                   key=f"refine_{st.session_state.round}_{q['id']}") for q in questions}
             if st.form_submit_button("Apply answers / skip blanks"):
                 combined = {**st.session_state.answers, **additional}
@@ -65,23 +63,14 @@ def main():
                 st.rerun()
     else:
         st.caption("No further preprocessed questions are linked to the remaining unresolved conditions.")
-    unmatched = {c["id"] for r in results for c in r["conditions"]} - set(questionnaire["conditions"])
-    if unmatched:
-        st.warning("Some candidate conditions changed or were added since preprocessing. Regenerate the questionnaire to restore their question links.")
-
-    ranked = recommendations(results)
-    eligible, uncertain, excluded = st.columns(3)
-    eligible.metric("Apparently eligible", sum(r["status"] == "eligible" for r in ranked))
-    uncertain.metric("Uncertain", sum(r["status"] == "uncertain" for r in ranked))
-    excluded.metric("Excluded", len(results) - len(ranked))
+    ranked = [r for r in results if r["status"] != "ineligible"]
     st.caption("Eligibility is inferred from available evidence, not an official determination. Calls may be closed; verify dates and full rules at the source.")
     if not ranked:
         st.info("No recommendations survived the current eligibility assessment.")
         return
     st.subheader("Ranked opportunities")
     st.dataframe([{"Record": r["id"], "Summary": r["summary"], "Eligibility": "Apparently eligible" if r["status"] == "eligible" else "Uncertain",
-                   "Score": round(r["score"], 3), "Semantic": round(r["semantic_score"], 3),
-                   "Eligibility score": round(r["eligibility_confidence"], 3)} for r in ranked], hide_index=True)
+                   "Score": round(r["score"], 3)} for r in ranked], hide_index=True)
     by_id = {r["id"]: r for r in ranked}
     selected = st.selectbox("Inspect a recommendation", list(by_id), format_func=lambda i: f"{i}: {by_id[i]['summary'][:100]}")
     record = by_id[selected]
@@ -91,9 +80,9 @@ def main():
         if not record["conditions"]:
             st.write("No extracted eligibility evidence is available.")
         for check in record["conditions"]:
-            st.write(f"**{check['status'].replace('_', ' ').capitalize()}** — {max(check['probabilities'].values()):.0%} highest model probability")
+            st.write(f"**{check['status'].replace('_', ' ').capitalize()}**")
             st.text(check["evidence"]["span"])
-            st.json({"probabilities": check["probabilities"], "source": check["evidence"]["source"],
+            st.json({"source": check["evidence"]["source"],
                      "covered": check["evidence"].get("covered", [])}, expanded=False)
 
     st.subheader("Ask about this opportunity")
@@ -105,15 +94,16 @@ def main():
             render_answer(response)
     if question := st.chat_input("Ask about eligibility, deadlines, funding, or requirements"):
         with st.spinner("Retrieving and verifying source evidence…"), search_services(settings) as (store, embedder, decision), Generator.open(settings) as generator:
-            response = answer(store, embedder, generator, decision, settings, selected, question,
-                              previous_question=history[-1][0] if history else "")
+            response = answer(store, embedder, generator, decision, settings, selected, question)
         history.append((question, response))
         st.rerun()
 
 
-def render_answer(response: dict):
-    st.text(response["answer"])
-    for i, claim in enumerate(response["claims"], 1):
+def render_answer(response: list[dict]):
+    if not response:
+        st.text(ABSTENTION)
+    for i, claim in enumerate(response, 1):
+        st.write(f"{claim['claim']} [{i}]")
         with st.expander(f"[{i}] {claim['heading'] or 'Source excerpt'}"):
             st.text(claim["quote"])
             if claim["page_start"] is not None:
