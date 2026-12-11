@@ -1,0 +1,25 @@
+# Paths are relative to this file. No changes to crawlstr are necessary.
+crawlstr_config: ../crawlstr/config.yml
+eligibility_field: Eligibility criteria
+
+generation_model: lfm3
+# Defaults to OLLAMA_HOST or crawlstr's embedding base URL.
+generation_base_url: null
+generation_timeout: 600
+generation_context: 8192
+
+# Average-linkage cosine distance; smaller means tighter clusters.
+cluster_distance: 0.35
+cluster_batch_size: 16
+cluster_batch_chars: 6000
+
+# Up to 12 initial questions, ordered by distinct-record coverage.
+general_questions: 12
+general_min_coverage: 0.0
+followup_questions: 5
+
+top_k: 100
+decision_threshold: 0.70
+eligibility_weight: 0.25
+workers: 8
+qa_chunks: 6
