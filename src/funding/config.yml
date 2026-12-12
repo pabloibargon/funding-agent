@@ -54,7 +54,7 @@ crawlstr:
 
   chunking:
     size: 1500
-    overlap: 200
+    hard_limit: 2000
 
 
 eligibility_field: Eligibility criteria
