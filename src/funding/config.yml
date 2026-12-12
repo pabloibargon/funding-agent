@@ -47,16 +47,17 @@ crawlstr:
     dimensions: 768
     timeout: 60
 
+  generation:
+    model: lfm3
+    timeout: 600
+    context: 8192
+
   chunking:
     size: 1500
     overlap: 200
 
 
 eligibility_field: Eligibility criteria
-
-generation_model: lfm3
-generation_timeout: 600
-generation_context: 8192
 
 # Average-linkage cosine distance; smaller means tighter clusters.
 cluster_distance: 0.35

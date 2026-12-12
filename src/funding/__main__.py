@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .config import DEFAULT_CONFIG, Settings
+from .config import DEFAULT_CONFIG, Config
 
 
 def main():
@@ -24,17 +24,19 @@ def main():
         return
 
     from crawlstr.ai.embedding import EmbeddingModel
+    from crawlstr.ai.generation import GenerationClient
 
-    from .generation import Generator
     from .questionnaire import generate_questionnaire
     from .store import store_open
 
-    settings = Settings.load(args.config)
-    with (store_open(settings) as store,
-          EmbeddingModel.open(settings.crawlstr.embedding) as embedder,
-          Generator.open(settings) as generator):
+    config = Config.load(args.config)
+    with (
+        store_open(config) as store,
+        EmbeddingModel.open(config.crawlstr.embedding) as embedder,
+        GenerationClient.open(config.crawlstr.generation) as generator,
+    ):
         items = store.all_conditions()
-        questions = generate_questionnaire(items, embedder, generator, settings)
+        questions = generate_questionnaire(items, embedder, generator, config)
         store.save_questionnaire(items, questions)
     print(f"Saved {len(questions)} questions.")
 

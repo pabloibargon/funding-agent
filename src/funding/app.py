@@ -5,9 +5,9 @@ from pathlib import Path
 
 import streamlit as st
 from crawlstr.ai.decision import DecisionClient
+from crawlstr.ai.generation import GenerationClient
 
-from funding.config import DEFAULT_CONFIG, Settings
-from funding.generation import Generator
+from funding.config import DEFAULT_CONFIG, Config
 from funding.matching import evaluate
 from funding.qa import ABSTENTION, answer
 from funding.questionnaire import followup_questions, profile_answers
@@ -18,9 +18,9 @@ def main():
     st.set_page_config(page_title="Funding discovery", layout="wide")
     st.title("Funding discovery")
     st.caption("Semantic recommendations and provisional eligibility assessments from extracted official sources.")
-    settings = Settings.load(Path(os.getenv("FUNDING_CONFIG", str(DEFAULT_CONFIG))))
+    config = Config.load(Path(os.getenv("FUNDING_CONFIG", str(DEFAULT_CONFIG))))
     if "questionnaire" not in st.session_state:
-        with store_open(settings) as store:
+        with store_open(config) as store:
             st.session_state.questionnaire = store.questionnaire()
     questionnaire = st.session_state.questionnaire
 
@@ -28,16 +28,16 @@ def main():
         description = st.text_area("Describe your organization, current work, past projects and funding interests", height=140)
         st.subheader("Organization and project questions")
         st.caption("Answer in your own words. Leave unknown or inapplicable answers blank.")
-        answers = {q["id"]: st.text_input(q["question"], key=f"general_{q['id']}") for q in questionnaire[:settings.general_questions]}
+        answers = {q["id"]: st.text_input(q["question"], key=f"general_{q['id']}") for q in questionnaire[:config.general_questions]}
         submitted = st.form_submit_button("Find funding opportunities")
     if submitted:
         if not description.strip():
             st.warning("Enter a description to search for relevant opportunities.")
         else:
             profile = {"description": description, "answers": profile_answers(questionnaire, answers)}
-            with st.spinner("Retrieving opportunities and checking eligibility…"), search_services(settings) as (store, embedder, decision):
-                candidates = store.search(embedder.embed([description])[0], settings.top_k)
-                results = evaluate(candidates, profile, decision, settings)
+            with st.spinner("Retrieving opportunities and checking eligibility…"), search_services(config) as (store, embedder, decision):
+                candidates = store.search(embedder.embed([description])[0], config.top_k)
+                results = evaluate(candidates, profile, decision, config)
             st.session_state.update(results=results, candidates=candidates, description=description, answers=answers,
                                     attempted=set(answers), round=0, qa_history={})
 
@@ -46,7 +46,7 @@ def main():
     results = st.session_state.results
     st.caption("Results reflect the last submitted profile. Submit again to apply changes above.")
     st.subheader("Refine eligibility (optional)")
-    questions = followup_questions(questionnaire, results, st.session_state.attempted, settings.followup_questions)
+    questions = followup_questions(questionnaire, results, st.session_state.attempted, config.followup_questions)
     if questions:
         with st.form(f"refine_{st.session_state.round}"):
             additional = {q["id"]: st.text_input(q["question"],
@@ -56,8 +56,8 @@ def main():
                 if any(value.strip() for value in additional.values()):
                     profile = {"description": st.session_state.description,
                                "answers": profile_answers(questionnaire, combined)}
-                    with st.spinner("Reassessing opportunities…"), DecisionClient.open(settings.crawlstr.model) as decision:
-                        st.session_state.results = evaluate(st.session_state.candidates, profile, decision, settings)
+                    with st.spinner("Reassessing opportunities…"), DecisionClient.open(config.crawlstr.model) as decision:
+                        st.session_state.results = evaluate(st.session_state.candidates, profile, decision, config)
                 st.session_state.answers = combined
                 st.session_state.attempted.update(additional)
                 st.session_state.round += 1
@@ -105,8 +105,14 @@ def main():
         with st.chat_message("assistant"):
             render_answer(response)
     if question := st.chat_input("Ask about eligibility, deadlines, funding, or requirements"):
-        with st.spinner("Retrieving and verifying source evidence…"), search_services(settings) as (store, embedder, decision), Generator.open(settings) as generator:
-            response = answer(store, embedder, generator, decision, settings, selected, question)
+        with (
+            st.spinner("Retrieving and verifying source evidence…"),
+            search_services(config) as (store, embedder, decision),
+            GenerationClient.open(config.crawlstr.generation) as generator,
+        ):
+            response = answer(
+                store, embedder, generator, decision, config, selected, question
+            )
         history.append((question, response))
         st.rerun()
 

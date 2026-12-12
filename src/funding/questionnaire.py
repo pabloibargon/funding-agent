@@ -6,12 +6,12 @@ from collections.abc import Iterator
 from typing import Any
 
 from crawlstr.ai.embedding import EmbeddingModel
+from crawlstr.ai.generation import GenerationClient
 from pydantic import BaseModel, ConfigDict
 from sklearn.cluster import AgglomerativeClustering
 
-from .config import Settings
+from .config import Config
 from .eligibility import Condition
-from .generation import Generator
 
 logger = logging.getLogger(__name__)
 
@@ -62,8 +62,13 @@ def batches(texts: list[str], max_items: int, max_chars: int) -> Iterator[list[s
         yield batch
 
 
-def generate_questionnaire(items: list[Condition], embedder: EmbeddingModel, generator: Generator, settings: Settings) -> list[dict[str, Any]]:
-    groups = cluster_conditions(items, embedder, settings.cluster_distance)
+def generate_questionnaire(
+    items: list[Condition],
+    embedder: EmbeddingModel,
+    generator: GenerationClient,
+    config: Config,
+) -> list[dict[str, Any]]:
+    groups = cluster_conditions(items, embedder, config.cluster_distance)
     questions: dict[str, tuple[str, set[str]]] = {}
     for number, group in enumerate(groups, 1):
         # Group identical statements without changing source evidence.
@@ -72,11 +77,11 @@ def generate_questionnaire(items: list[Condition], embedder: EmbeddingModel, gen
             by_text[condition.text].append(condition.id)
 
         logger.info("Generating questions for cluster %d/%d (%d conditions)", number, len(groups), len(group))
-        for batch in batches(list(by_text), settings.cluster_batch_size, settings.cluster_batch_chars):
+        for batch in batches(list(by_text), config.cluster_batch_size, config.cluster_batch_chars):
             response = generator.generate(
-                QUESTION_INSTRUCTIONS,
                 {"conditions": [{"index": i, "statement": text} for i, text in enumerate(batch)]},
                 QUESTION_SCHEMA,
+                instructions=QUESTION_INSTRUCTIONS,
             )
             generated = GeneratedQuestions.model_validate(response)
             for question in generated.questions:

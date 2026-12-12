@@ -5,7 +5,6 @@ description = "Funding recommendation application"
 requires-python = ">=3.11"
 dependencies = [
     "crawlstr",
-    "httpx>=0.28.1",
     "psycopg[binary]>=3.2,<4",
     "pydantic>=2,<3",
     "pyyaml>=6,<7",

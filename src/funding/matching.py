@@ -2,27 +2,27 @@
 
 from concurrent.futures import ThreadPoolExecutor
 
-from .config import Settings
+from .config import Config
 from .eligibility import aggregate, assess, conditions
 
 
-def evaluate(records: list[dict], profile: dict, client, settings: Settings) -> list[dict]:
-    groups = [conditions(record, settings.eligibility_field) for record in records]
+def evaluate(records: list[dict], profile: dict, client, config: Config) -> list[dict]:
+    groups = [conditions(record, config.eligibility_field) for record in records]
     tasks = [(i, c) for i, group in enumerate(groups) for c in group]
 
     def evaluate_one(task):
         i, condition = task
-        return i, assess(condition, groups[i], profile, client, settings.decision_threshold)
+        return i, assess(condition, groups[i], profile, client, config.decision_threshold)
 
     decisions = [[] for _ in records]
-    with ThreadPoolExecutor(max_workers=settings.workers) as pool:
+    with ThreadPoolExecutor(max_workers=config.workers) as pool:
         for i, result in pool.map(evaluate_one, tasks):
             decisions[i].append(result)
     results = []
     for record, checks in zip(records, decisions, strict=True):
         status, confidence = aggregate(checks)
         semantic = max(0.0, min(1.0, 1 - record["distance"] / 2))
-        score = (1 - settings.eligibility_weight) * semantic + settings.eligibility_weight * confidence
+        score = (1 - config.eligibility_weight) * semantic + config.eligibility_weight * confidence
         results.append({**{k: v for k, v in record.items() if k not in {"metadata", "distance"}}, "conditions": [{k: v for k, v in check.items() if k != "probabilities"} for check in checks],
                         "status": status, "score": score})
     return sorted(results, key=lambda r: (-r["score"], r["id"]))

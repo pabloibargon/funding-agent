@@ -12,7 +12,9 @@ uv run python -m funding questionnaire
 uv run python -m funding app
 ```
 
-Configure crawlstr and funding settings in `src/funding/config.yml`. Generation uses the configured Ollama embedding endpoint. `CRAWLSTR_POSTGRES_DSN` overrides the configured database. Put `--config /path/to/config.yml` before the subcommand to use another config.
+Configure Crawlstr and Funding in `src/funding/config.yml`. Questionnaire generation and Q&A use Crawlstr’s `GenerationClient`. Set `model`, `timeout` (seconds) and `context` (tokens) under `crawlstr.generation`. Its optional `base_url` defaults to `crawlstr.embedding.base_url`. Older files with top-level `generation_model`, `generation_timeout` and `generation_context` still load. Nested keys take precedence.
+
+`CRAWLSTR_POSTGRES_DSN` overrides the configured database. Put `--config /path/to/config.yml` before the subcommand to use another config.
 
 Regenerate the questionnaire after changing the extracted records or eligibility field. Regeneration replaces the existing questionnaire atomically and changes question IDs; reload open Streamlit sessions afterwards. Applicant answers and recommendations are kept only in the current Streamlit session.
 

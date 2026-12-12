@@ -1,21 +1,18 @@
-"""Funding settings; connection and embedding settings are inherited from crawlstr."""
+"""Funding configuration with shared Crawlstr services."""
 
 from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
-from crawlstr.config import Config
+from crawlstr.config import Config as CrawlstrConfig
 
 DEFAULT_CONFIG = Path(__file__).with_name("config.yml")
 
 
 @dataclass(frozen=True)
-class Settings:
-    crawlstr: Config
+class Config:
+    crawlstr: CrawlstrConfig
     eligibility_field: str
-    generation_model: str
-    generation_timeout: float
-    generation_context: int
     cluster_distance: float
     cluster_batch_size: int
     cluster_batch_chars: int
@@ -28,7 +25,11 @@ class Settings:
     qa_chunks: int
 
     @classmethod
-    def load(cls, path: Path = DEFAULT_CONFIG) -> "Settings":
+    def load(cls, path: Path = DEFAULT_CONFIG) -> "Config":
         data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-        core = Config.from_mapping(data.pop("crawlstr"))
-        return cls(crawlstr=core, **data)
+        core = data.pop("crawlstr")
+        # Accept the previous flat generation keys in custom YAML files.
+        for key in ("model", "timeout", "context"):
+            if (legacy := f"generation_{key}") in data:
+                core.setdefault("generation", {}).setdefault(key, data.pop(legacy))
+        return cls(crawlstr=CrawlstrConfig.from_mapping(core), **data)

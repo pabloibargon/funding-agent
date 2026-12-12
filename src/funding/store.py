@@ -11,7 +11,7 @@ from crawlstr.ai.decision import DecisionClient
 from crawlstr.ai.embedding import EmbeddingModel
 from psycopg.rows import dict_row
 
-from .config import Settings
+from .config import Config
 from .eligibility import conditions
 
 
@@ -121,17 +121,17 @@ class FundingStore:
 
 
 @contextmanager
-def store_open(settings: Settings):
-    dsn = getenv("CRAWLSTR_POSTGRES_DSN") or settings.crawlstr.postgres.dsn
-    with FundingStore.open(dsn, settings.eligibility_field) as store:
+def store_open(config: Config):
+    dsn = getenv("CRAWLSTR_POSTGRES_DSN") or config.crawlstr.postgres.dsn
+    with FundingStore.open(dsn, config.eligibility_field) as store:
         yield store
 
 
 @contextmanager
-def search_services(settings: Settings):
+def search_services(config: Config):
     with (
-        store_open(settings) as store,
-        EmbeddingModel.open(settings.crawlstr.embedding) as embedder,
-        DecisionClient.open(settings.crawlstr.model) as decision,
+        store_open(config) as store,
+        EmbeddingModel.open(config.crawlstr.embedding) as embedder,
+        DecisionClient.open(config.crawlstr.model) as decision,
     ):
         yield store, embedder, decision
