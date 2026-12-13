@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS funding.question (
     text text NOT NULL,
     is_general boolean NOT NULL DEFAULT false
 );
+ALTER TABLE funding.question ADD COLUMN IF NOT EXISTS is_general boolean NOT NULL DEFAULT false;
+
 CREATE TABLE IF NOT EXISTS funding.question_condition (
     question_id bigint NOT NULL REFERENCES funding.question(id) ON DELETE CASCADE,
     condition_id text NOT NULL REFERENCES funding.condition(id) ON DELETE CASCADE,

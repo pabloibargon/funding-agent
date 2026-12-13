@@ -9,7 +9,5 @@ wheels/
 # Virtual environments
 .venv
 
-# Local questionnaire drafts and generated documents
-funding-agent/questionnaire.json
-funding-agent/.questionnaire-cache/
+# Generated documents
 docs/main.pdf

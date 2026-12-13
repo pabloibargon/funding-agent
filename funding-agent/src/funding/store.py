@@ -75,8 +75,8 @@ class FundingStore:
                    GROUP BY q.id ORDER BY q.is_general DESC,
                        CASE WHEN q.is_general THEN q.id END, coverage DESC, lower(q.text), q.id"""
             ).fetchall()
-        except psycopg.errors.UndefinedTable as exc:
-            raise RuntimeError("Generate and publish a reviewed questionnaire with `python -m funding questionnaire` and `python -m funding questionnaire --publish questionnaire.json` first") from exc
+        except (psycopg.errors.UndefinedTable, psycopg.errors.UndefinedColumn) as exc:
+            raise RuntimeError("Generate the questionnaire with `python -m funding questionnaire` first") from exc
 
     def search(self, embedding: list[float], limit: int) -> list[dict]:
         return self.connection.execute(
