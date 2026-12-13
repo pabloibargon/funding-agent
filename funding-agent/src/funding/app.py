@@ -1,5 +1,6 @@
 """Minimal Streamlit UI: profile, ranked results, refinement and grounded Q&A."""
 
+import logging
 import os
 from pathlib import Path
 
@@ -9,12 +10,13 @@ from crawlstr.ai.generation import GenerationClient
 
 from funding.config import DEFAULT_CONFIG, Config
 from funding.matching import evaluate
-from funding.qa import ABSTENTION, answer
+from funding.qa import ABSTENTION, PARTIAL, Answer, OpportunityQA
 from funding.questionnaire import followup_questions, profile_answers
 from funding.store import search_services, store_open
 
 
 def main():
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     st.set_page_config(page_title="Funding discovery", layout="wide")
     st.title("Funding discovery")
     st.caption("Semantic recommendations and provisional eligibility assessments from extracted official sources.")
@@ -112,23 +114,26 @@ def main():
             search_services(config) as (store, embedder, decision),
             GenerationClient.open(config.crawlstr.generation) as generator,
         ):
-            response = answer(
-                store, embedder, generator, decision, config, selected, question
-            )
+            response = OpportunityQA(
+                store, embedder, generator, decision, config, selected
+            ).answer(question, history)
         history.append((question, response))
         st.rerun()
 
 
-def render_answer(response: list[dict]):
-    if not response:
+def render_answer(response: Answer):
+    if not response.claims:
         st.text(ABSTENTION)
-    for i, claim in enumerate(response, 1):
+        return
+    for i, claim in enumerate(response.claims, 1):
         st.write(f"{claim['claim']} [{i}]")
         with st.expander(f"[{i}] {claim['heading'] or 'Source excerpt'}"):
             st.text(claim["quote"])
             if claim["page_start"] is not None:
                 st.caption(f"Page {claim['page_start']}")
             st.write(claim["url"])
+    if not response.complete:
+        st.caption(PARTIAL)
 
 
 if __name__ == "__main__":
