@@ -106,21 +106,20 @@ def formulate(attributes, generator):
             result = response[key]
             if not isinstance(result, dict) or set(result) != set(QUESTION["required"]):
                 raise ValueError(f"Invalid question result for {key}")
-            quality, broadness = result["quality"], result["broadness"]
-            if any(type(n) is not int or not 0 <= n <= 3 for n in (quality, broadness)):
-                raise ValueError(f"Invalid scores for {key}")
+            quality = result["quality"]
+            if type(quality) is not int or not 0 <= quality <= 3:
+                raise ValueError(f"Invalid quality score for {key}")
+            if quality < 2:
+                logger.debug("Dropped attribute %s (quality=%d): %s", key, quality, result["question"])
+                continue
+            broadness = result["broadness"]
+            if type(broadness) is not int or not 0 <= broadness <= 3:
+                raise ValueError(f"Invalid broadness score for {key}")
             q, label = result["question"], result["field"]
             if not isinstance(q, str) or not isinstance(label, str):
                 raise ValueError(f"Invalid question or field for {key}")
-            if quality == 0:
-                if q.strip() or label.strip() or broadness != 0:
-                    raise ValueError(f"Inconsistent rejected question for {key}")
-                logger.debug("Rejected attribute %s", key)
-                continue
             if not question_key(q) or not label.strip():
-                raise ValueError(f"Empty accepted question for {key}")
-            if quality < 2:
-                logger.debug("Dropped weak question %s: %s", key, q)
+                logger.warning("Skipping empty question or field for %s", key)
                 continue
             accepted += 1
             candidate = Candidate(q.strip(), label.strip(), quality, broadness, set(links[key]))
