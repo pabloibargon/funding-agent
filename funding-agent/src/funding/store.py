@@ -81,13 +81,13 @@ class FundingStore:
         ).fetchall()
 
     def search_chunks(self, record_id: int, embedding: list[float], limit: int) -> list[SourceChunk]:
-        # Only the selected record's summary, HTML chunks and linked documents.
-        # Deduplicate linked document IDs before reading their chunks.
+        # A link to a shared document does not establish which passages apply.
+        # Keep the selected summary as context even when its similarity is low.
         return self.connection.execute(
             """
             WITH sources AS (
                 SELECT 'summary' AS citation_id, r.summary AS text,
-                    r.source_url AS url,
+                    COALESCE(r.detail_page_url, r.source_url) AS url,
                     NULL::text AS heading, NULL::text AS anchor,
                     NULL::integer AS page_start,
                     r.summary_embedding AS embedding
@@ -110,9 +110,15 @@ class FundingStore:
                 JOIN documents d ON d.id = linked.document_id
                 JOIN document_chunk dc ON dc.document_id = d.id
                 JOIN content_chunk c ON c.id = dc.chunk_id
+                WHERE NOT EXISTS (
+                    SELECT 1 FROM section_document sd
+                    JOIN detail_sections s ON s.id = sd.section_id
+                    WHERE sd.document_id = d.id AND s.record_id <> %(id)s
+                )
             )
             SELECT citation_id, text, url, heading, anchor, page_start
-            FROM sources ORDER BY embedding <=> %(embedding)s::vector, citation_id LIMIT %(limit)s
+            FROM sources ORDER BY (citation_id <> 'summary'),
+                embedding <=> %(embedding)s::vector, citation_id LIMIT %(limit)s
             """,
             {"id": record_id, "embedding": json.dumps(embedding), "limit": limit},
         ).fetchall()
