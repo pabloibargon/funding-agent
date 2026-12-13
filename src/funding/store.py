@@ -53,8 +53,8 @@ class FundingStore:
                 )
             for question in questions:
                 row = self.connection.execute(
-                    "INSERT INTO funding.question (text) VALUES (%s) RETURNING id",
-                    (question["question"],),
+                    "INSERT INTO funding.question (text, is_general) VALUES (%s, %s) RETURNING id",
+                    (question["question"], question["is_general"]),
                 ).fetchone()
                 for cid in question["condition_ids"]:
                     self.connection.execute("INSERT INTO funding.question_condition VALUES (%s, %s)", (row["id"], cid))
@@ -62,15 +62,17 @@ class FundingStore:
     def questionnaire(self) -> list[dict]:
         try:
             return self.connection.execute(
-                """SELECT q.id, q.text AS question, COUNT(DISTINCT c.record_id) AS coverage,
-                          array_agg(qc.condition_id) AS condition_ids
+                """SELECT q.id, q.text AS question, q.is_general, COUNT(DISTINCT c.record_id) AS coverage,
+                          COALESCE(array_agg(qc.condition_id ORDER BY qc.condition_id)
+                              FILTER (WHERE qc.condition_id IS NOT NULL), ARRAY[]::text[]) AS condition_ids
                    FROM funding.question q
-                   JOIN funding.question_condition qc ON qc.question_id = q.id
-                   JOIN funding.condition c ON c.id = qc.condition_id
-                   GROUP BY q.id ORDER BY coverage DESC, lower(q.text), q.id"""
+                   LEFT JOIN funding.question_condition qc ON qc.question_id = q.id
+                   LEFT JOIN funding.condition c ON c.id = qc.condition_id
+                   GROUP BY q.id ORDER BY q.is_general DESC,
+                       CASE WHEN q.is_general THEN q.id END, coverage DESC, lower(q.text), q.id"""
             ).fetchall()
         except psycopg.errors.UndefinedTable as exc:
-            raise RuntimeError("Run `python -m funding questionnaire` first") from exc
+            raise RuntimeError("Generate and publish a reviewed questionnaire with `python -m funding questionnaire` and `python -m funding questionnaire --publish questionnaire.json` first") from exc
 
     def search(self, embedding: list[float], limit: int) -> list[dict]:
         return self.connection.execute(

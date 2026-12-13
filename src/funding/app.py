@@ -23,12 +23,14 @@ def main():
         with store_open(config) as store:
             st.session_state.questionnaire = store.questionnaire()
     questionnaire = st.session_state.questionnaire
+    general = [q for q in questionnaire if q["is_general"]][:min(5, max(0, config.general_questions))]
+    specific = [q for q in questionnaire if not q["is_general"]]
 
     with st.form("profile"):
         description = st.text_area("Describe your organization, current work, past projects and funding interests", height=140)
         st.subheader("Organization and project questions")
         st.caption("Answer in your own words. Leave unknown or inapplicable answers blank.")
-        answers = {q["id"]: st.text_input(q["question"], key=f"general_{q['id']}") for q in questionnaire[:config.general_questions]}
+        answers = {q["id"]: st.text_input(q["question"], key=f"general_{q['id']}") for q in general}
         submitted = st.form_submit_button("Find funding opportunities")
     if submitted:
         if not description.strip():
@@ -46,7 +48,7 @@ def main():
     results = st.session_state.results
     st.caption("Results reflect the last submitted profile. Submit again to apply changes above.")
     st.subheader("Refine eligibility (optional)")
-    questions = followup_questions(questionnaire, results, st.session_state.attempted, config.followup_questions)
+    questions = followup_questions(specific, results, st.session_state.attempted, min(3, max(0, config.followup_questions)))
     if questions:
         with st.form(f"refine_{st.session_state.round}"):
             additional = {q["id"]: st.text_input(q["question"],

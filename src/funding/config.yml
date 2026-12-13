@@ -59,14 +59,13 @@ crawlstr:
 
 eligibility_field: Eligibility criteria
 
-# Average-linkage cosine distance; smaller means tighter clusters.
-cluster_distance: 0.35
-cluster_batch_size: 16
-cluster_batch_chars: 6000
+# Offline questionnaire model (Q&A still uses crawlstr.generation).
+questionnaire_model: qwen3.5:4b
+questionnaire_context: 16384
 
-# Up to 12 initial questions, ordered by distinct-record coverage.
-general_questions: 12
-followup_questions: 5
+# Explicit general intake bank and up to three refinement questions.
+general_questions: 5
+followup_questions: 3
 
 top_k: 100
 decision_threshold: 0.70

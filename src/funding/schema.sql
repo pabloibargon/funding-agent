@@ -6,7 +6,8 @@ CREATE TABLE IF NOT EXISTS funding.condition (
 );
 CREATE TABLE IF NOT EXISTS funding.question (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    text text NOT NULL
+    text text NOT NULL,
+    is_general boolean NOT NULL DEFAULT false
 );
 CREATE TABLE IF NOT EXISTS funding.question_condition (
     question_id bigint NOT NULL REFERENCES funding.question(id) ON DELETE CASCADE,
