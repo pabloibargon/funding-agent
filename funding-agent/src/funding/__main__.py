@@ -16,11 +16,14 @@ logger = logging.getLogger(__name__)
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--verbose", action="store_true", help="Log individual questionnaire decisions")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("questionnaire", help="Generate and store the questionnaire")
     commands.add_parser("app", help="Launch the Streamlit frontend")
     args = parser.parse_args()
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    if args.verbose:
+        logging.getLogger("funding.questionnaire").setLevel(logging.DEBUG)
     if args.command == "app":
         subprocess.run([sys.executable, "-m", "streamlit", "run", str(Path(__file__).with_name("app.py"))],
                        env={**os.environ, "FUNDING_CONFIG": str(args.config.resolve())}, check=True)

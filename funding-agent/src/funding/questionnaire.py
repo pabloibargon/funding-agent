@@ -4,6 +4,7 @@ import logging
 import math
 from collections import defaultdict
 from dataclasses import dataclass, field
+from itertools import combinations
 from typing import Any
 
 import numpy as np
@@ -126,8 +127,12 @@ def formulate(attributes, generator):
             normalized = question_key(q)
             if previous := bank.get(normalized):
                 candidate.condition_ids.update(previous.condition_ids)
-                if (previous.quality, previous.broadness) >= (quality, broadness):
+                # Identical wording should not become "general" because of one
+                # optimistic score in a different context.
+                candidate.broadness = min(candidate.broadness, previous.broadness)
+                if previous.quality >= quality:
                     previous.condition_ids.update(candidate.condition_ids)
+                    previous.broadness = candidate.broadness
                     continue
             bank[normalized] = candidate
             logger.debug("Accepted %s (quality=%d, broadness=%d): %s", key, quality, broadness, q)
@@ -145,7 +150,7 @@ def normalized_embeddings(embedder: EmbeddingModel, texts: list[str]) -> np.ndar
     return vectors / norms
 
 
-def answer_relations(candidates, embedder, generator):
+def answer_relations(candidates, embedder, generator, intake=()):
     if len(candidates) < 2:
         return set()
     logger.info("Retrieving related question pairs for %d candidates", len(candidates))
@@ -159,6 +164,11 @@ def answer_relations(candidates, embedder, generator):
                            key=lambda j: (fields[i] == fields[j], float(similarities[j]), -j),
                            reverse=True)[:3]
         pairs.update(tuple(sorted((i, j))) for j in neighbors)
+    # Also compare the likely intake questions directly. Neighbor retrieval
+    # alone can miss pairs among the questions the applicant will actually see.
+    intake_ids = {id(q) for q in intake}
+    shortlist = [i for i, q in enumerate(candidates) if id(q) in intake_ids]
+    pairs.update(combinations(shortlist, 2))
     pairs = sorted(pairs)
     relations = set()
     for offset in range(0, len(pairs), 20):
@@ -241,8 +251,10 @@ def generate_questionnaire(items: list[Condition], embedder: EmbeddingModel,
                            generator: GenerationClient, config: Config) -> list[dict[str, Any]]:
     """Return only the rows needed by FundingStore.save_questionnaire."""
     candidates = formulate(discover(items, generator), generator)
-    candidates = consolidate(candidates, answer_relations(candidates, embedder, generator))
-    general = rank_general(candidates, items, min(5, max(0, config.general_questions)))
+    limit = min(5, max(0, config.general_questions))
+    intake = rank_general(candidates, items, 2 * limit)
+    candidates = consolidate(candidates, answer_relations(candidates, embedder, generator, intake))
+    general = rank_general(candidates, items, limit)
     general_ids = {id(q) for q in general}
     specific = [q for q in candidates if id(q) not in general_ids]
     logger.info("Selected %d general and %d specific questions", len(general), len(specific))
