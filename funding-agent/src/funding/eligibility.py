@@ -23,8 +23,6 @@ def conditions(record: dict, field: str) -> list[Condition]:
     groups = (record.get("metadata") or {}).get(field) or []
     result = {}
     for group in groups:
-        # Content-address the original evidence, so a recrawl cannot silently
-        # map an old question to a different condition at the same ordinal.
         serialized = json.dumps(
             [record["id"], group], sort_keys=True, ensure_ascii=False
         )

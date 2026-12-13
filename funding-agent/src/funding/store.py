@@ -32,7 +32,6 @@ class FundingStore:
     @classmethod
     @contextmanager
     def open(cls, dsn: str, field: str):
-        # Do not call PostgresStore.open(): that initializes/migrates generic tables.
         with psycopg.connect(dsn, autocommit=True, row_factory=dict_row) as connection:
             yield cls(connection, field)
 
@@ -60,19 +59,16 @@ class FundingStore:
                     self.connection.execute("INSERT INTO funding.question_condition VALUES (%s, %s)", (row["id"], cid))
 
     def questionnaire(self) -> list[dict]:
-        try:
-            return self.connection.execute(
-                """SELECT q.id, q.text AS question, q.is_general, COUNT(DISTINCT c.record_id) AS coverage,
-                          COALESCE(array_agg(qc.condition_id ORDER BY qc.condition_id)
-                              FILTER (WHERE qc.condition_id IS NOT NULL), ARRAY[]::text[]) AS condition_ids
-                   FROM funding.question q
-                   LEFT JOIN funding.question_condition qc ON qc.question_id = q.id
-                   LEFT JOIN funding.condition c ON c.id = qc.condition_id
-                   GROUP BY q.id ORDER BY q.is_general DESC,
-                       CASE WHEN q.is_general THEN q.id END, coverage DESC, lower(q.text), q.id"""
-            ).fetchall()
-        except (psycopg.errors.UndefinedTable, psycopg.errors.UndefinedColumn) as exc:
-            raise RuntimeError("Generate the questionnaire with `python -m funding questionnaire` first") from exc
+        return self.connection.execute(
+            """SELECT q.id, q.text AS question, q.is_general, COUNT(DISTINCT c.record_id) AS coverage,
+                      COALESCE(array_agg(qc.condition_id ORDER BY qc.condition_id)
+                          FILTER (WHERE qc.condition_id IS NOT NULL), ARRAY[]::text[]) AS condition_ids
+               FROM funding.question q
+               LEFT JOIN funding.question_condition qc ON qc.question_id = q.id
+               LEFT JOIN funding.condition c ON c.id = qc.condition_id
+               GROUP BY q.id ORDER BY q.is_general DESC,
+                   CASE WHEN q.is_general THEN q.id END, coverage DESC, lower(q.text), q.id"""
+        ).fetchall()
 
     def search(self, embedding: list[float], limit: int) -> list[dict]:
         return self.connection.execute(
