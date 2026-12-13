@@ -40,10 +40,6 @@ class FundingStore:
         rows = self.connection.execute("SELECT id, metadata FROM records ORDER BY id").fetchall()
         return [c for row in rows for c in conditions(row, self.field)]
 
-    def record_summaries(self):
-        rows = self.connection.execute("SELECT id, summary FROM records ORDER BY id").fetchall()
-        return {row["id"]: row["summary"] for row in rows}
-
     def save_questionnaire(self, items, questions: list[dict]) -> None:
         # Replacement is atomic: readers see either the old or the new artifact.
         with self.connection.transaction():

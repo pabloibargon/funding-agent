@@ -26,26 +26,29 @@ def main():
                        env={**os.environ, "FUNDING_CONFIG": str(args.config.resolve())}, check=True)
         return
 
-    from crawlstr.ai.decision import DecisionClient
     from crawlstr.ai.embedding import EmbeddingModel
     from crawlstr.ai.generation import GenerationClient
 
-    from .questionnaire import generate_questionnaire, reviewed_questions
+    from .questionnaire import generate_questionnaire
     from .store import store_open
 
     config = Config.load(args.config)
     with store_open(config) as store:
         items = store.all_conditions()
+        if not items:
+            raise RuntimeError("No extracted eligibility conditions; existing questionnaire unchanged")
+        logger.info("Generating questionnaire from %d conditions", len(items))
         generation = replace(config.crawlstr.generation, model=config.questionnaire_model,
                              context=config.questionnaire_context)
         with (
             EmbeddingModel.open(config.crawlstr.embedding) as embedder,
             GenerationClient.open(generation) as generator,
-            DecisionClient.open(config.crawlstr.model) as decision,
         ):
-            draft = generate_questionnaire(items, embedder, generator, config, decision,
-                                           store.record_summaries())
-        questions = reviewed_questions(draft, store.all_conditions(), config)
+            questions = generate_questionnaire(items, embedder, generator, config)
+        if {c.id for c in items} != {c.id for c in store.all_conditions()}:
+            raise RuntimeError("Eligibility conditions changed during generation; existing questionnaire unchanged")
+        if not questions:
+            logger.warning("No usable questions found; storing an empty questionnaire")
         store.save_questionnaire(items, questions)
         logger.info("Stored %d questions in the database.", len(questions))
 
