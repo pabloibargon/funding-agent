@@ -38,3 +38,24 @@ misclassify facts. Condition links describe inferred relevance, not verified cov
 
 Run deterministic questionnaire regression tests with
 `uv run python -m unittest discover -s tests -v` from `funding-agent`.
+
+## Opportunity Q&A
+
+Chat is restricted to the currently selected opportunity. Retrieval always includes
+its summary and ranks its HTML chunks and exclusively linked documents. Documents
+linked from multiple records are excluded: a document link alone does not establish
+which call-specific provisions apply. This intentionally sacrifices coverage of
+shared guidance. An exclusive link is not proof of applicability either; the
+existing decision model must check applicability to the selected summary as well
+as relevance and factual support. This is a conservative filter, not a guarantee
+of semantic accuracy.
+
+The last three turns of that opportunity's chat may resolve references before
+retrieval. Conversation text is not documentary evidence. Quotes must match a
+contiguous source span, allowing only whitespace differences, and display the
+original span. Supported claims survive rejection of other claims; the UI signals
+partial answers and abstains if none survive. The configured models, database
+schema and questionnaire/matching behaviour are unchanged. Stage timings and
+rejection reasons are logged without logging question or evidence text.
+
+Restart existing Streamlit sessions after updating.

@@ -100,16 +100,15 @@ class OpportunityQA:
             except ValueError:
                 logger.warning("Opportunity %s: invalid conversation rewrite", self.record_id)
                 return Answer([], False)
+        stage = monotonic()
         sources = self.store.search_chunks(
             self.record_id, self.embedder.embed([question])[0], self.config.qa_chunks
         )
         logger.info("Opportunity %s: retrieved %d excerpts in %.2fs",
-                    self.record_id, len(sources), monotonic() - start)
+                    self.record_id, len(sources), monotonic() - stage)
         if not sources:
             return Answer([], False)
-        # The real store always returns the selected summary first. Isolated
-        # evidence tests may supply only a passage instead.
-        opportunity = next((s["text"] for s in sources if s["citation_id"] == "summary"), "")
+        opportunity = sources[0]["text"]  # The store ranks the selected summary first.
         stage = monotonic()
         try:
             generated = GeneratedAnswer.model_validate(self.generator.generate(
@@ -129,9 +128,11 @@ class OpportunityQA:
             return Answer([], False)
         logger.info("Opportunity %s: generated %d claims in %.2fs",
                     self.record_id, len(generated.claims), monotonic() - stage)
+        stage = monotonic()
         result = self._verify(question, opportunity, sources, generated)
-        logger.info("Opportunity %s: accepted %d claims, complete=%s, total %.2fs",
-                    self.record_id, len(result.claims), result.complete, monotonic() - start)
+        logger.info("Opportunity %s: accepted %d claims in %.2fs, complete=%s, total %.2fs",
+                    self.record_id, len(result.claims), monotonic() - stage,
+                    result.complete, monotonic() - start)
         return result
 
     def _rewrite(self, question: str, history: Sequence[tuple[str, Answer]]) -> str:
