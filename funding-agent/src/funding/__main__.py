@@ -22,8 +22,6 @@ def main():
     modes = questionnaire.add_mutually_exclusive_group()
     modes.add_argument("--out", type=Path, default=Path("questionnaire.json"), help="Draft output path")
     modes.add_argument("--publish", type=Path, help="Publish an explicitly reviewed draft")
-    questionnaire.add_argument("--cache-dir", type=Path, default=Path(".questionnaire-cache"),
-                               help="Offline generation response cache")
     commands.add_parser("app", help="Launch the Streamlit frontend")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -32,11 +30,11 @@ def main():
                        env={**os.environ, "FUNDING_CONFIG": str(args.config.resolve())}, check=True)
         return
 
+    from crawlstr.ai.decision import DecisionClient
     from crawlstr.ai.embedding import EmbeddingModel
     from crawlstr.ai.generation import GenerationClient
 
     from .questionnaire import generate_questionnaire, reviewed_questions
-    from .questionnaire_cache import CachedGeneration
     from .store import store_open
 
     config = Config.load(args.config)
@@ -53,8 +51,10 @@ def main():
         with (
             EmbeddingModel.open(config.crawlstr.embedding) as embedder,
             GenerationClient.open(generation) as generator,
+            DecisionClient.open(config.crawlstr.model) as decision,
         ):
-            draft = generate_questionnaire(items, embedder, CachedGeneration(generator, args.cache_dir), config)
+            draft = generate_questionnaire(items, embedder, generator, config, decision,
+                                           store.record_summaries())
     args.out.write_text(json.dumps(draft, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     logger.info("Wrote %d general and %d specific candidates to %s.",
                 len(draft["general_questions"]), len(draft["specific_questions"]), args.out)

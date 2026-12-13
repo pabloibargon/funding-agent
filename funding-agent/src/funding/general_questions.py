@@ -139,8 +139,6 @@ def reject(q):
     words = q.lower().replace("’", "'").strip("?").split()
     if not q.endswith("?") or q.count("?") != 1:
         return "malformed"
-    if len(words) > 16 or "(" in q or "," in q:
-        return "length or multiple clauses"
     if set(words) & {
         "name",
         "names",
