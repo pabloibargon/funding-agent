@@ -112,7 +112,7 @@ class Verification(unittest.TestCase):
         }
 
     def query(self, *claims):
-        self.gen.generate.return_value = {"claims": list(claims)}
+        self.gen.generate.return_value = {"claims": list(claims), "complete": True}
         return answer(
             self.store,
             self.emb,
@@ -135,7 +135,7 @@ class Verification(unittest.TestCase):
         self.client.probabilities.assert_not_called()
 
     def test_partial(self):
-        self.assertEqual(self.query(self.claim, dict(self.claim, quote="")), [])
+        self.assertEqual(len(self.query(self.claim, dict(self.claim, claim="Otra afirmación", quote=""))), 1)
 
     def test_threshold(self):
         self.client.probabilities.return_value = {
