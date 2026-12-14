@@ -1,0 +1,25 @@
+[
+  {
+    "id": 31,
+    "summary": "Industrial innovation grants for Catalan SMEs",
+    "distance": 0.2,
+    "metadata": {"Eligibility criteria": [
+      {"span": "Applicants must be small or medium-sized companies.", "chunk_id": 108},
+      {"span": "Applicants must operate a facility in Catalonia.", "chunk_id": 109}
+    ]}
+  },
+  {
+    "id": 35,
+    "summary": "Grants for exporting companies",
+    "distance": 0.4,
+    "metadata": {"Eligibility criteria": [
+      {"span": "The applicant must have exported goods in the previous year.", "chunk_id": 111}
+    ]}
+  },
+  {
+    "id": 39,
+    "summary": "Ikerketa industrialeko proiektuetarako laguntzak",
+    "distance": 0.2,
+    "metadata": null
+  }
+]

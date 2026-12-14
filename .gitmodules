@@ -1,3 +1,3 @@
 [submodule "crawlstr"]
 	path = crawlstr
-	url = git@github.com:pabloibargon/crawlstr.git
+	url = ../crawlstr.git

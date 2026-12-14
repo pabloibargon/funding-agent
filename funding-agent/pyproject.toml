@@ -22,5 +22,21 @@ package = true
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
+[dependency-groups]
+dev = [
+    "poethepoet>=0.37,<1",
+    "pytest>=9.2,<10",
+    "ruff>=0.17.6",
+    "ty>=1.2.0",
+]
+
+[tool.poe.tasks]
+lint = "ruff check ."
+format = "ruff format ."
+format-check = "ruff format --check ."
+test = "python -m pytest -q -rs"
+typecheck = "ty check"
+check = ["lint", "format-check", "typecheck", "test"]
+
 [tool.setuptools.package-data]
 funding = ["config.yml", "schema.sql"]

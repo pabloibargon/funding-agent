@@ -1,0 +1,9 @@
+{
+  "confirmed": {"satisfied": 0.90, "not_satisfied": 0.05, "not_applicable": 0.02, "undetermined": 0.03},
+  "pending": {"satisfied": 0.05, "not_satisfied": 0.05, "not_applicable": 0.10, "undetermined": 0.80},
+  "missing": {"satisfied": 0.00, "not_satisfied": 0.00, "not_applicable": 0.00, "undetermined": 1.00},
+  "rejected": {"satisfied": 0.00, "not_satisfied": 0.90, "not_applicable": 0.00, "undetermined": 0.10},
+  "borderline": {"satisfied": 0.60, "not_satisfied": 0.10, "not_applicable": 0.20, "undetermined": 0.10},
+  "threshold": {"satisfied": 0.70, "not_satisfied": 0.10, "not_applicable": 0.10, "undetermined": 0.10},
+  "irrelevant": {"satisfied": 0.01, "not_satisfied": 0.01, "not_applicable": 0.95, "undetermined": 0.03}
+}

@@ -5,7 +5,8 @@ crawlstr:
   llm:
     base_url: http://localhost:11434/v1
     model: crawlstr-d1:16k
-    timeout: 60
+    # Local CPU inference can queue eight checks with lengthy eligibility context.
+    timeout: 300
     history_token_budget: 512
     # For Liquid's hosted SystemOne API, set base_url to
     # https://api.liquid.ai/decisions/v1, model to d1.2, and:

@@ -9,7 +9,7 @@ from typing import TypedDict
 import psycopg
 from crawlstr.ai.decision import DecisionClient
 from crawlstr.ai.embedding import EmbeddingModel
-from psycopg.rows import dict_row
+from psycopg.rows import DictRow, dict_row
 
 from .config import Config
 from .eligibility import conditions
@@ -32,11 +32,15 @@ class FundingStore:
     @classmethod
     @contextmanager
     def open(cls, dsn: str, field: str):
-        with psycopg.connect(dsn, autocommit=True, row_factory=dict_row) as connection:
+        with psycopg.Connection[DictRow].connect(
+            dsn, autocommit=True, row_factory=dict_row
+        ) as connection:
             yield cls(connection, field)
 
     def all_conditions(self):
-        rows = self.connection.execute("SELECT id, metadata FROM records ORDER BY id").fetchall()
+        rows = self.connection.execute(
+            "SELECT id, metadata FROM records ORDER BY id"
+        ).fetchall()
         return [c for row in rows for c in conditions(row, self.field)]
 
     def save_questionnaire(self, items, questions: list[dict]) -> None:
@@ -56,7 +60,10 @@ class FundingStore:
                     (question["question"], question["is_general"]),
                 ).fetchone()
                 for cid in question["condition_ids"]:
-                    self.connection.execute("INSERT INTO funding.question_condition VALUES (%s, %s)", (row["id"], cid))
+                    self.connection.execute(
+                        "INSERT INTO funding.question_condition VALUES (%s, %s)",
+                        (row["id"], cid),
+                    )
 
     def questionnaire(self) -> list[dict]:
         return self.connection.execute(
@@ -80,7 +87,9 @@ class FundingStore:
             (json.dumps(embedding), limit),
         ).fetchall()
 
-    def search_chunks(self, record_id: int, embedding: list[float], limit: int) -> list[SourceChunk]:
+    def search_chunks(
+        self, record_id: int, embedding: list[float], limit: int
+    ) -> list[SourceChunk]:
         # A link to a shared document does not establish which passages apply.
         # Keep the selected summary as context even when its similarity is low.
         return self.connection.execute(
