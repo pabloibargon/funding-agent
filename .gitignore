@@ -11,3 +11,8 @@ wheels/
 
 # Generated documents
 docs/main.pdf
+
+# Local configuration and caches
+.env
+.ruff_cache/
+.pytest_cache/

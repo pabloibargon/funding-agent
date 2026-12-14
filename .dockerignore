@@ -1,0 +1,14 @@
+**
+!crawlstr/
+!crawlstr/pyproject.toml
+!crawlstr/src/
+!crawlstr/src/**
+!funding-agent/
+!funding-agent/pyproject.toml
+!funding-agent/uv.lock
+!funding-agent/src/
+!funding-agent/src/**
+!docker/
+!docker/start.py
+**/__pycache__/
+**/*.egg-info/

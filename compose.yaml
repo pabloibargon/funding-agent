@@ -1,0 +1,94 @@
+name: funding-agent
+
+x-client: &client
+  build:
+    context: .
+    target: app
+  environment: &client-env
+    CRAWLSTR_POSTGRES_DSN: postgresql://postgres@db:5432/grants
+    PGPASSWORD: ${POSTGRES_PASSWORD:-funding}
+    OLLAMA_HOST: http://ollama:11434
+  depends_on:
+    db-init:
+      condition: service_completed_successfully
+    ollama:
+      condition: service_healthy
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: grants
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-funding}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "grants"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  db-init:
+    image: pgvector/pgvector:pg17
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGDATABASE: grants
+      PGPASSWORD: ${POSTGRES_PASSWORD:-funding}
+      LOAD_SAMPLE: ${LOAD_SAMPLE:-1}
+    volumes:
+      - ./database:/database:ro
+      - ./docker/init.sh:/init.sh:ro
+      - ./crawlstr/src/crawlstr/records/schema.sql:/crawlstr.sql:ro
+      - ./funding-agent/src/funding/schema.sql:/funding.sql:ro
+    command: ["bash", "/init.sh"]
+
+  ollama:
+    image: ollama/ollama:0.40.16
+    volumes:
+      - models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    <<: *client
+    environment:
+      <<: *client-env
+      FUNDING_TOP_K: ${FUNDING_TOP_K:-10}
+      STREAMLIT_BROWSER_SERVER_ADDRESS: localhost
+      STREAMLIT_BROWSER_SERVER_PORT: ${APP_PORT:-8501}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8501}:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8501/_stcore/health')"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30m
+
+  crawler:
+    <<: *client
+    profiles: [tools]
+    build:
+      context: .
+      target: crawler
+    shm_size: 1gb
+    volumes:
+      - cache:/home/funding/.cache
+      - workflows:/opt/funding-agent/workflows
+
+  questionnaire:
+    <<: *client
+    profiles: [tools]
+    command: ["questionnaire"]
+
+volumes:
+  pgdata:
+  models:
+  cache:
+  workflows:
