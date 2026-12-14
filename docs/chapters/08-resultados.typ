@@ -1,11 +1,11 @@
 #import "../assets/graficos.typ": comparacion
-= Resultados
+= Resultados <resultados>
 
-== Navegación y reconocimiento de oportunidades
+== Navegación y reconocimiento de oportunidades <res-nav>
 
-La validación funcional superó las 23 pruebas de Crawlstr y las 38 de Funding Agent. Las primeras comprueban la interacción con el navegador, el tratamiento de documentos y el almacenamiento. Las segundas cubren la elegibilidad, el cuestionario, la ordenación, las citas y los informes. Se ejecutaron con Chromium, PostgreSQL con pgvector y los modelos locales. Estas pruebas verifican comportamientos concretos del programa. La calidad de las predicciones se mide por separado.
+Las 23 pruebas de Crawlstr y las 38 de Funding Agent pasaron con Chromium, PostgreSQL, pgvector y los modelos locales. Se comprobó el proceso desde la navegación hasta la presentación de recomendaciones y citas.
 
-En la prueba de pertenencia se rechazan tres alternativas que podrían parecer razonables si solo se comprobara el tamaño del resultado. Una invierte el orden, otra incluye una promoción y la última mezcla una convocatoria con un elemento de una sección complementaria. Al recargar, el mismo localizador pasa de identificar dos registros a recuperar tres diferentes. En la prueba de paginación el agente llega a una segunda página, reproduce el avance hasta la tercera y detecta allí el final.
+La prueba del #link(<reutilizar>)[localizador reutilizable] rechazó tres selecciones del tamaño correcto. Una invertía el orden, otra incluía una promoción y la tercera mezclaba resultados de secciones distintas. Tras recargar la página, el mismo localizador pasó de identificar dos registros a recuperar tres nuevos. En la prueba de paginación, el agente avanzó dos veces y detectó el final en la tercera página.
 
 #figure(table(
   columns: (1fr, auto, auto, auto, auto, auto, auto),
@@ -22,7 +22,7 @@ El clasificador acertó en *30 de 36 casos* y conservó 17 de las 18 oportunidad
 El único rechazo incorrecto corresponde a Wellcome Accelerator Awards. La ficha indicaba que el plazo estaba cerrado. El criterio de anotación identifica el tipo de registro con independencia de su vigencia. Por tanto, reconocer una convocatoria y comprobar si aún admite solicitudes son decisiones separadas.
 
 #pagebreak(weak: true)
-== Extracción de atributos
+== Extracción de atributos <res-atributos>
 
 Se anotaron 50 valores en 21 resúmenes reservados para la prueba. Con las cinco etiquetas fijas, el extractor identificó correctamente 18 valores y produjo 66 intervalos sobrantes. La precisión fue del 21,4 %, la exhaustividad del 36,0 % y la F1 del 26,9 %. El presupuesto destaca por encima de los demás campos.
 
@@ -45,7 +45,7 @@ La recuperación de los ocho presupuestos incluye cuatro propuestas adicionales.
 El caso de UKRI permite aislar un problema de vocabulario. El sistema distinguió publicación, apertura y cierre. La etiqueta de cierre, _closing date_, faltaba entre los sinónimos de _deadline_. Al examinar esas nueve predicciones se comprueba que las nueve contienen el día correcto y tres incluyen también la hora y la zona horaria. Esta comprobación posterior explica parte del resultado y deja intacta la puntuación inicial. Para futuras comparaciones convendría fijar un vocabulario de equivalencias revisado antes de evaluar nuevas fichas.
 
 #pagebreak(weak: true)
-== Extracción de evidencias
+== Extracción de evidencias <res-evidencias>
 
 En los 24 extractos, el segmentador recuperó las 13 fronteras internas anotadas e introdujo tres cortes adicionales. La F1 fue del 89,7 %. En la extracción posterior se observa otra dificultad. El sistema amplía el texto seleccionado para conservar el contexto, mientras que las referencias separan los requisitos que se pueden verificar de manera independiente.
 
@@ -95,10 +95,10 @@ Cada uno de los 24 resúmenes compite con los otros 23. Se busca dos veces, una 
 
 En nueve consultas entre idiomas, ninguna palabra de la consulta aparece en el registro buscado. La similitud vectorial recupera los nueve. En el conjunto de consultas entre idiomas la diferencia es de *54,2 puntos porcentuales*. Al remuestrear por registro y fuente, los percentiles 2,5 y 97,5 de la diferencia son 50,0 y 62,5 puntos. Para consultas en el mismo idioma, el intervalo va de 0,0 a 12,5 puntos.
 
-El resultado vectorial alcanza el máximo en las cuatro direcciones lingüísticas. El banco incluye pares próximos, como las dos líneas de eficiencia energética de la inteligencia artificial, pero las consultas se redactaron conociendo el destino. Ampliar el catálogo con más alternativas del mismo programa y utilizar consultas de solicitantes permitiría estudiar si se mantiene la separación observada.
+La recuperación vectorial acertó en las cuatro combinaciones de idiomas, incluso entre ayudas afines como las dos líneas de eficiencia energética de la inteligencia artificial. La #link(<res-multi>)[prueba con 494 candidatas] permite comprobar cómo cambia el resultado al ampliar el catálogo.
 
 #pagebreak(weak: true)
-== Resultados multilingües
+== Resultados multilingües <res-multi>
 
 Al pasar de 24 a 494 candidatas, la recuperación vectorial sitúa el objetivo en primera posición en 43 de las 48 consultas originales. BM25 lo consigue en 29. Las cinco consultas en las que el objetivo pierde el primer puesto ilustran la dificultad de distinguir convocatorias próximas cuando crece el catálogo.
 
@@ -153,10 +153,10 @@ La incorporación de doce fichas aportó 187 secciones y 283 fragmentos indexado
 
 En ACCIÓ, la consulta en catalán recuperó dos referencias adicionales y perdió una que se había localizado en inglés. En SPRI, cambiar la redacción dejó todos los pasajes de referencia fuera del límite. Las páginas de SPRI contienen el doble de fragmentos HTML que las de ACCIÓ. Con un presupuesto fijo de cuatro, una proporción menor de la ficha llega al extractor.
 
-El filtro conservó 26 evidencias en tres fichas de ACCIÓ y ninguna en las seis de SPRI. Las tres referencias de ACCIÓ seleccionadas con la etiqueta inglesa aparecen en las evidencias finales. Las nueve fichas restantes se pueden localizar por su resumen, pero carecen de condiciones extraídas para valorar el perfil. Una salida vacía no implica que la ayuda esté exenta de requisitos.
+El filtro conservó 26 evidencias en tres fichas de ACCIÓ, incluidas las tres referencias localizadas con la etiqueta inglesa. Las otras nueve fichas, entre ellas las seis de SPRI, se recuperan por el resumen y aparecen con #link(<orden>)[elegibilidad incierta] por falta de evidencias.
 
 #pagebreak(weak: true)
-== Selección de fuentes en documentación europea
+== Selección de fuentes en documentación europea <res-fuentes>
 
 En las trazas históricas del portal europeo, el registro 117 reúne 2650 unidades de entrada entre el resumen, la ficha y los anexos. En un primer experimento se ordenaron todas por similitud con la propiedad de elegibilidad. Los 27 primeros resultados procedían de documentos. Ninguno era exclusivo del registro en el conjunto de cincuenta fichas del mismo origen utilizado para medir frecuencia.
 
@@ -196,7 +196,7 @@ La lectura de dos pasajes del registro 117 permite precisar qué cambia. Entre l
 Un ensayo exploratorio anterior con los registros 5, 21 y 113 permite examinar la utilidad de algunas de estas diferencias. Por registro se muestrearon dos fragmentos HTML comunes y dos documentales exclusivos de cada estrategia. De los cinco enunciados finales de la selección global, la valoración guardada clasifica uno como secundario y cuatro como ruido. Entre los quince de la selección jerárquica aparecen dos útiles para el cribado, siete secundarios y seis clasificados como ruido. En este recorte aumentan tanto los textos útiles como los irrelevantes.
 
 #pagebreak(weak: true)
-== Coste de la agrupación y sensibilidad al umbral
+== Coste de la agrupación y sensibilidad al umbral <agrupacion>
 
 La validación ampliada permite comparar sobre las mismas entradas qué ocurre si se omite la agrupación. En ese caso cada enunciado se somete directamente al filtro de relevancia. Con agrupación se añaden decisiones sobre pares y se reduce el número de representantes que pasan al filtro.
 
@@ -217,7 +217,7 @@ Otro ensayo aisló la omisión de comparaciones internas al mismo fragmento sobr
 Por último, se recalculó cuántos representantes agrupados sobrevivirían al exigir una puntuación mínima de relevancia de 0,50, 0,70 y 0,80. La selección global conserva respectivamente 95, 75 y 58 representantes. La jerárquica conserva 154, 137 y 112. La comparación cuantifica el volumen de lectura que introduce el umbral. Para elegirlo interesa conocer, además, qué condiciones se pierden al endurecerlo.
 
 #pagebreak(weak: true)
-== Elegibilidad
+== Elegibilidad <res-eleg>
 
 Se acertaron *24 de las 48 decisiones*. El sistema identificó ocho de las doce incompatibilidades y en ningún caso rechazó un perfil de otra clase. El coste de esta cautela se observa en las 34 decisiones indeterminadas. Solo once correspondían a perfiles en los que realmente faltaba información.
 
@@ -245,7 +245,7 @@ Como análisis de sensibilidad, se recalculó la decisión eligiendo siempre la 
 Estas cifras se refieren a requisitos individuales. Una condición pendiente puede dar lugar a una convocatoria preliminarmente elegible cuando no hay incumplimientos concluyentes. El estado global se calcula después de evaluar las condiciones disponibles.
 
 #pagebreak(weak: true)
-== Ordenación de convocatorias
+== Ordenación de convocatorias <res-orden>
 
 La búsqueda semántica situó la referencia en primer lugar en los 16 perfiles. Al incorporar la valoración de elegibilidad, trece referencias conservaron la primera posición y tres pasaron a la segunda. La recuperación entre las tres primeras permanece constante y oculta ese cambio de orden.
 
@@ -259,9 +259,9 @@ La búsqueda semántica situó la referencia en primer lugar en los 16 perfiles.
 
 En el perfil de una universidad interesada en la segunda línea de eficiencia energética de IA, la primera línea obtuvo 0,841 puntos y la segunda 0,763. Ambas admitían universidades. El evaluador dio por cumplido el requisito de la primera y dejó pendiente el de la segunda. Esa diferencia bastó para invertir la preferencia temática explícita del perfil.
 
-Los otros dos cambios afectaron a astronomía y a Wellcome Accelerator Awards. La muestra favorece la búsqueda temática porque los perfiles se redactaron conociendo el objetivo y solo se evaluó un requisito por convocatoria. Para medir cuándo compensa la ponderación híbrida harían falta perfiles con incompatibilidades verificadas y varias alternativas pertinentes por perfil.
+Los otros dos cambios afectaron a astronomía y a Wellcome Accelerator Awards. La #link(<res-panel>)[comparación por fuente] repite el ensayo con perfiles de los seis portales.
 
-== Consulta documental
+== Consulta documental <res-consulta>
 
 #figure(table(
   columns: (1fr, auto, auto, auto),
@@ -274,10 +274,10 @@ Los otros dos cambios afectaron a astronomía y a Wellcome Accelerator Awards. L
 
 La única abstención ante un dato disponible afectó a la ayuda individual para seguridad de semiconductores. El resumen indicaba 240 000 libras. En sentido inverso, al preguntar por el máximo por proyecto de Full ADOPT, el sistema citó el fondo total de cinco millones de libras y aclaró que el resumen no especificaba el límite individual. La salida contiene afirmaciones, aunque reconoce la ausencia del dato.
 
-Las dieciséis respuestas sumaron 50 afirmaciones. Una respuesta puede incluir detalles ajenos a la pregunta. Por ejemplo, al consultar la duración de Wellcome Accelerator Awards se mencionaron también la frecuencia y la admisión de cosolicitantes. La tabla mide la abstención. La presencia de afirmaciones por sí sola no acredita su fidelidad ni su pertinencia.
+Las dieciséis respuestas sumaron 50 afirmaciones. Algunas excedían el alcance de la pregunta. Al consultar la duración de Wellcome Accelerator Awards, por ejemplo, se mencionaron también la frecuencia y la admisión de cosolicitantes.
 
 #pagebreak(weak: true)
-== Comparación por fuente
+== Comparación por fuente <res-panel>
 
 === Clasificación y extracción
 
@@ -305,7 +305,7 @@ Una de las causas se aprecia en los calendarios. El portal europeo utiliza _dead
 En SPRI se pierde la totalidad de las seis oraciones pertinentes durante el filtrado. El motivo de una salida vacía depende, por tanto, del punto del proceso que se observe. En el recorrido desde la ficha faltaban los pasajes de referencia entre los cuatro seleccionados. Al entregar directamente los pasajes al extractor, los requisitos aparecen en la primera salida y se descartan después.
 
 #pagebreak(weak: true)
-=== Recuperación
+=== Recuperación <panel-rec>
 
 La búsqueda vectorial colocó la referencia en primer lugar en 47 de las 72 consultas al comparar las 18 fichas entre sí. Al incluir las 494 candidatas, conservó *43 primeros puestos*, frente a los 19 de BM25. Las 38 consultas que coincidían con el ensayo multilingüe anterior reprodujeron la misma posición vectorial en el catálogo completo.
 
@@ -334,7 +334,7 @@ La ventaja global de la búsqueda vectorial fue de 33,3 puntos porcentuales. Al 
 Importa distinguir la lengua de la consulta de la fuente buscada. En euskera se recuperaron en primera posición las tres fichas de SPRI y solo tres de los quince objetivos externos. En los doce fallos, el primer puesto lo ocupó una ficha de SPRI en nueve ocasiones y una de ACCIÓ en las otras tres. Por ejemplo, al buscar los premios de fotografía de Almoradí en euskera, BM25 situó la convocatoria en segundo lugar y el método vectorial, en el noveno.
 
 #pagebreak(weak: true)
-=== Elegibilidad y consulta
+=== Elegibilidad y consulta <panel-consulta>
 
 La evaluación de requisitos acertó en *24 de 48 casos*. Se identificaron ocho de los doce perfiles que cumplían la condición, cuatro de los doce que la incumplían y los doce que carecían de información suficiente. Los doce textos que no imponían un requisito se clasificaron como indeterminados.
 

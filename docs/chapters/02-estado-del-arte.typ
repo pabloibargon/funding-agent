@@ -1,6 +1,6 @@
-= Estado del arte
+= Estado del arte <estado>
 
-Este capítulo revisa los trabajos que fundamentan la navegación, la lectura de documentos, la extracción de información y la consulta de fuentes. La revisión presta atención a qué procesa cada método, qué señales utiliza y qué evidencia conserva, para relacionar sus aportaciones con las decisiones de diseño del prototipo sin equiparar métricas de tareas distintas.
+Automatizar la búsqueda de ayudas exige decidir cómo navegar por un portal, qué partes de sus documentos conservar y cómo comprobar que una respuesta se apoya en ellas. Estas decisiones conectan tres líneas de investigación que suelen evaluarse por separado.
 
 == Del rastreo web a la navegación mediante agentes
 

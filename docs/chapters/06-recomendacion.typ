@@ -1,11 +1,11 @@
 #import "../assets/figuras.typ": diagrama
-= Recomendación y consulta
+= Recomendación y consulta <motor>
 
-Funding Agent utiliza el catálogo y las evidencias extraídas para ayudar a una entidad a encontrar convocatorias relacionadas con su actividad. Antes de la búsqueda, prepara un cuestionario a partir de las condiciones de elegibilidad. Durante la sesión combina la descripción y las respuestas del solicitante con esas condiciones para recuperar, evaluar y ordenar oportunidades. La aplicación también permite formular preguntas sobre una convocatoria y consultar las fuentes que respaldan la respuesta.
+Funding Agent prepara las preguntas antes de que el solicitante inicie la sesión. Durante la búsqueda utiliza el perfil para ordenar las convocatorias y, cuando el usuario elige una, recupera los pasajes necesarios para responder a sus consultas.
 
-== Generación del cuestionario
+== Generación del cuestionario <cuestionario>
 
-Las condiciones de elegibilidad describen requisitos de las convocatorias, pero no siempre indican qué información debe aportar una entidad para comprobarlos. La generación del cuestionario transforma esas condiciones en preguntas sobre hechos del solicitante o de su proyecto. Una misma respuesta puede servir para evaluar varias reglas: ante condiciones territoriales distintas, preguntar dónde está establecida la entidad permite contrastar su respuesta con cada una de ellas. El cuestionario se prepara antes de la sesión y conserva el vínculo entre las preguntas y las condiciones que las originaron.
+¿Dónde está establecida la entidad? Una sola respuesta permite comprobar requisitos territoriales de varias convocatorias. El generador busca este tipo de preguntas y conserva el vínculo con las condiciones que motivaron cada una.
 
 #diagrama("cuestionario", [Proceso de generación y consolidación del cuestionario.])
 
@@ -25,19 +25,19 @@ La consolidación solo absorbe preguntas cubiertas *directamente* por la respues
 
 El cuestionario se sustituye en una transacción en el esquema `funding`. Una tabla conserva las condiciones, otra las preguntas y una tercera la relación de muchos a muchos entre ambas. La cobertura de una pregunta se calcula como el número de convocatorias distintas a las que está vinculada y se utiliza al ordenar preguntas de seguimiento. Conservar estas relaciones permite volver de una pregunta a las condiciones que puede ayudar a evaluar.
 
-== Recuperación y evaluación del perfil
+== Recuperación y evaluación del perfil <perfil>
 
-La recomendación combina dos señales complementarias. La *afinidad semántica* mide la relación entre la descripción de la entidad y el resumen de cada convocatoria. La *evaluación de elegibilidad* contrasta las características aportadas por el solicitante con las condiciones extraídas de la fuente. La primera ayuda a encontrar oportunidades relacionadas con el proyecto; la segunda permite considerar requisitos que pueden no quedar reflejados en la similitud del resumen.
+La recomendación es híbrida (@recomendacion). La *afinidad semántica* indica cuánto se parece el proyecto al tema de una ayuda. La *elegibilidad* depende de hechos concretos, como la ubicación o el tamaño de la entidad. Dos empresas con proyectos idénticos pueden recibir valoraciones distintas por sus características.
 
-La interfaz solicita una descripción de la entidad, sus proyectos e intereses, junto con las respuestas a un máximo de cinco preguntas generales. La descripción es obligatoria y las respuestas vacías se omiten. El proceso sigue tres pasos:
+El solicitante describe su proyecto y puede responder hasta cinco preguntas generales. La aplicación omite las respuestas vacías y sigue tres pasos.
 
 1. *Recuperación semántica.* Se codifica únicamente la descripción y se comparan su vector y los vectores de los resúmenes mediante distancia coseno. Se recuperan hasta cien candidatos. Las respuestas al cuestionario no modifican esta primera selección.
 2. *Evaluación de condiciones.* Para cada candidato, el modelo de decisión contrasta cada evidencia de elegibilidad con el perfil completo: la descripción y las respuestas disponibles. Las demás condiciones de la convocatoria se incluyen como contexto para considerar alternativas y excepciones.
-3. *Ordenación.* Se combinan la afinidad semántica y la puntuación de elegibilidad de cada candidato. Las convocatorias con un incumplimiento concluyente se ocultan en la interfaz; las que tienen condiciones pendientes quedan como preliminarmente elegibles. La ausencia de evidencias de elegibilidad conserva el estado incierto. La agregación y la fórmula se detallan en la sección siguiente.
+3. *Ordenación.* Se combinan ambas señales según la #link(<orden>)[regla de puntuación]. La interfaz oculta las convocatorias con un incumplimiento confirmado.
 
 #diagrama("recomendacion", [Recuperación semántica y evaluación de elegibilidad para la ordenación de convocatorias.]) <recomendacion>
 
-El enfoque es híbrido porque utiliza tanto el contenido semántico como la evaluación de requisitos a partir de las características aportadas. La recuperación limita el conjunto que se evalúa: una convocatoria fuera de los cien candidatos no puede incorporarse al resultado por cumplir las condiciones. La elegibilidad sigue siendo una valoración provisional, condicionada por las evidencias extraídas y los datos disponibles del solicitante.
+La primera selección delimita el alcance de la segunda. Una ayuda que queda fuera de las cien candidatas no llega a evaluarse, aunque la entidad cumpla todos sus requisitos.
 
 Por cada candidato se construye una tarea de decisión para cada condición. El grupo de menciones cubiertas acompaña a la evidencia representativa y las evaluaciones se distribuyen entre un máximo de ocho hilos de trabajo.
 
@@ -50,21 +50,27 @@ Por cada candidato se construye una tarea de decisión para cada condición. El 
   [Indeterminada], [Faltan datos de la entidad o contexto para decidir.],
 ), caption: [Estados que utiliza Funding Agent al contrastar cada condición.])
 
-La alternativa con mayor puntuación se adopta cuando alcanza 0,70. Por debajo de ese umbral se asigna el estado indeterminado. El sistema mantiene así una diferencia entre una incompatibilidad explícita y la ausencia de información. En el ejemplo de la cooperativa, desconocer quién coordinará el consorcio deja una cuestión abierta. Saber que la entidad acudirá sola puede resolverla si la convocatoria exige expresamente una agrupación.
+El sistema adopta la opción más probable si alcanza 0,70. En caso contrario, el requisito queda indeterminado. Por ejemplo, si la cooperativa aún no sabe quién coordinará el consorcio, la cuestión sigue abierta.
 
-== Agregación y ordenación
+== Agregación y ordenación <orden>
 
 Para cada condición $i$ se suman las puntuaciones de cumplimiento y de inaplicabilidad. La menor de esas sumas expresa el apoyo que recibe la condición más débil del conjunto $I$.
 
 $ m = min_(i in I) (p_i ("cumplida") + p_i ("no aplicable")). $
 
-La agregación sigue un orden de prioridad. Un incumplimiento concluyente basta para marcar el registro como incompatible, con componente de elegibilidad $E=0$. Si no se extrajo ninguna condición, el registro queda incierto y también recibe $E=0$. Si existe alguna condición indeterminada, el resultado es *preliminarmente elegible* y $E=min(m,0.5)$. Este estado indica que no se ha detectado una incompatibilidad concluyente, pero quedan requisitos por comprobar. Si todas las condiciones son inaplicables, el resultado sigue siendo incierto, con el mismo límite de puntuación. En los demás casos el resultado es aparentemente elegible y $E=m$.
+La primera regla que se cumple determina el estado y la puntuación de elegibilidad $E$.
+
++ *Incompatible.* Hay un incumplimiento confirmado. $E=0$.
++ *Incierto.* No se extrajo ninguna condición. $E=0$.
++ *Preliminarmente elegible.* Queda algún requisito por comprobar. $E=min(m,0.5)$.
++ *Incierto.* Todas las condiciones son inaplicables. $E=min(m,0.5)$.
++ *Aparentemente elegible.* Se cumplen todos los requisitos aplicables. $E=m$.
 
 Sea $d$ la distancia coseno entre el resumen y la descripción del solicitante, y $w$ el peso de elegibilidad. La puntuación de ordenación es
 
 $ A = max(0, min(1,1-d/2)), quad S = (1-w) A + w E. $
 
-En la configuración estudiada $w=0.25$. Los empates se resuelven por identificador ascendente. La interfaz oculta las incompatibilidades después de la evaluación, conservando internamente los candidatos originales para futuras revisiones.
+Con $w=0.25$, la afinidad pesa un 75 % y la elegibilidad un 25 %. Los empates se resuelven por identificador ascendente.
 
 #figure(table(
   columns: (1.3fr, auto, auto, auto, auto, auto),
@@ -74,22 +80,28 @@ En la configuración estudiada $w=0.25$. Los empates se resuelven por identifica
   [B - Admisible según el perfil], [0,40], [0,80], [0,92], [0,92], [0,830],
 ), caption: [Ejemplo controlado de cambio de orden por el componente de elegibilidad.])
 
-En A la alternativa más probable obtiene 0,69, a pesar de que la suma favorable llega a 0,70. Por ello se aplica el límite de 0,50. B queda por delante al combinar ambas señales. La diferencia entre sus puntuaciones, expresada en función del peso, es $S_B - S_A = -0.10 + 0.52 w$. El orden se invierte al superar un peso aproximado de 0,192. El ejemplo muestra cuánto depende la interpretación de una posición del valor elegido para ese parámetro.
+En A, la opción más probable obtiene 0,69. Aunque la suma favorable llega a 0,70, la puntuación se limita a 0,50. B queda por delante. Como $S_B - S_A = -0.10 + 0.52 w$, el orden cambia cuando el peso supera aproximadamente 0,192.
 
-== Preguntas de seguimiento
+== Preguntas de seguimiento <seguimiento>
 
-Tras la primera búsqueda se identifican las condiciones indeterminadas de los registros preliminarmente elegibles. Cada pregunta pendiente se puntúa por el número de registros distintos de ese conjunto que podría aclarar. En caso de empate se prefiere la de mayor cobertura general y, después, la de menor identificador. Se muestran hasta tres preguntas por ronda y se registran como intentadas también las que el usuario deja en blanco.
+La aplicación prioriza las preguntas que aclaran requisitos pendientes de más candidatas preliminarmente elegibles. Los empates se resuelven por cobertura general y luego por identificador ascendente. Se muestran hasta tres preguntas por ronda. Las preguntas se retiran tras mostrarlas, incluso si se dejan en blanco.
 
-Al recibir alguna respuesta nueva, la aplicación vuelve a evaluar el conjunto recuperado al inicio, incluidas las oportunidades que antes quedaron ocultas. Esto permite corregir una interpretación anterior si el solicitante aporta una excepción. Para cambiar el conjunto de candidatos se realiza una nueva búsqueda con la descripción actualizada. Las dos interacciones corresponden a necesidades diferentes del usuario, precisar hechos sobre un proyecto o redefinir el proyecto que quiere financiar.
+Cada respuesta permite revisar todas las candidatas iniciales, incluidas las ocultas. Cambiar la descripción inicia una búsqueda nueva.
 
-== Consulta con citas verificables
+#pagebreak(weak: true)
+== Consulta con citas verificables <verificacion>
 
-Una vez seleccionada una oportunidad, se pueden examinar sus condiciones y abrir una consulta documental. El almacén conserva el resumen del registro seleccionado y ordena por similitud los fragmentos HTML y los documentos vinculados exclusivamente a ese registro. Los documentos compartidos por varios registros se excluyen, pues el enlace no permite determinar qué disposiciones concretas se aplican. Se recuperan hasta seis pasajes. Cada uno recibe un identificador de cita que permite reconstruir la fuente sin pedir al generador que escriba una URL.
+Para responder sobre una convocatoria, el sistema conserva su resumen y recupera hasta seis pasajes por similitud. Busca en la ficha y en los anexos exclusivos de esa ayuda. Excluye los documentos compartidos porque el enlace no precisa qué disposiciones se aplican. Cada pasaje recibe un identificador de cita.
 
 #diagrama("consulta", [Secuencia de recuperación, generación de afirmaciones, validación de citas y decisión de responder o abstenerse.]) <consulta>
 
-El generador recibe el texto de la pregunta y los pasajes identificados. La estructura de salida contiene una lista de afirmaciones y una indicación de si la respuesta es completa. Cada afirmación debe incluir su texto, el identificador de un pasaje y una cita literal contigua. Si la estructura es inválida o no queda ninguna afirmación respaldada, la interfaz comunica que la evidencia verificada es insuficiente.
+El generador indica si la respuesta está completa y asocia cada afirmación con un pasaje y una cita literal. Si el formato falla o ninguna afirmación supera los controles, el sistema se abstiene.
 
-El primer control por afirmación comprueba que la cita y la afirmación contienen texto, que el identificador existe y que la cita aparece en el pasaje, admitiendo diferencias de espacio en blanco. Se conserva el fragmento original. El segundo presenta al modelo de decisión la oportunidad, la pregunta, la afirmación, la cita y el contexto. El apoyo debe alcanzar 0,70 y superar la puntuación de falta de respaldo; también se exige que la evidencia sea aplicable a la oportunidad. Se descartan las afirmaciones no respaldadas individualmente y se advierte cuando la respuesta es parcial. La exclusividad del enlace y el control semántico no garantizan por sí solos la aplicabilidad.
+Cada afirmación pasa dos controles (@consulta).
 
-Para un PDF, la dirección se reconstruye con un fragmento de página. Para una sección HTML se añade el ancla si existe. En los demás casos se conserva la dirección de origen. El usuario puede desplegar el texto citado y seguir el enlace. El historial se separa por oportunidad; se utilizan hasta tres turnos anteriores para reformular preguntas dependientes del contexto antes de recuperar los pasajes. El historial no se utiliza como evidencia documental.
++ *Cita literal.* Se comprueba que la afirmación y la cita tengan contenido, que exista el identificador y que el pasaje contenga la cita. Solo se admiten diferencias de espacios en blanco.
++ *Respaldo.* El modelo contrasta la afirmación con la pregunta, la cita y su contexto. El texto debe aplicarse a la convocatoria y la puntuación de respaldo debe alcanzar 0,70 y superar la de falta de respaldo.
+
+La interfaz muestra las afirmaciones que superan ambos controles y avisa si la respuesta es parcial.
+
+El lector puede abrir la página del PDF o la sección HTML citada. Si falta el ancla, el enlace lleva a la dirección de origen. El sistema utiliza hasta tres turnos anteriores de la misma convocatoria para aclarar la pregunta. Solo los documentos sirven de evidencia.

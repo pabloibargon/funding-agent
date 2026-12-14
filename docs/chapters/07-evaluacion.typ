@@ -1,8 +1,14 @@
-= Diseño de la evaluación
+= Diseño de la evaluación <evaluacion>
 
 == Preguntas, unidades y controles
 
-La evaluación sigue el orden en que pueden perderse oportunidades o introducirse errores. Para la primera pregunta de investigación se comprueba la interacción del navegador con páginas controladas y la capacidad del clasificador para reconocer una oportunidad. Para la segunda se comparan las salidas de extracción antes y después del filtrado y se estudia el efecto de restringir las fuentes documentales. Para la tercera se examinan las decisiones de elegibilidad y las respuestas a preguntas con y sin respaldo.
+Las #link(<preguntas>)[preguntas de investigación] determinan qué se observa en cada prueba.
+
+- *PI1.* Se comprueba cómo navega el agente y qué textos reconoce como convocatorias.
+- *PI2.* Se varían las fuentes disponibles y se compara la extracción antes y después del filtrado.
+- *PI3.* Se examinan las respuestas a preguntas con y sin respaldo documental.
+
+La evaluación del perfil mide además cómo afectan las decisiones de elegibilidad a la ordenación.
 
 #figure(table(
   columns: (1.25fr, 1.65fr, 1.25fr),
@@ -20,7 +26,7 @@ La evaluación sigue el orden en que pueden perderse oportunidades o introducirs
 
 El autor revisó las anotaciones del banco inicial. La recuperación bilingüe incluye doce objetivos de la BDNS, nueve de UKRI y tres de Wellcome, con una consulta en español y otra en inglés por registro. La prueba multilingüe conserva esas consultas y añade otras 48. Las trazas europeas se presentan por separado.
 
-Las consultas comparten registros y cada perfil tiene un solo objetivo anotado. Otras oportunidades también podrían resultar pertinentes. En el banco inicial, la consulta se limita al resumen elegido.
+Cada perfil tiene un objetivo anotado. En el banco inicial, las preguntas se responden a partir del resumen elegido.
 
 #pagebreak(weak: true)
 == Anotación y métricas de extracción
@@ -47,7 +53,7 @@ Se examinan las cuatro direcciones lingüísticas. Como referencia léxica se ca
 Se remuestrean los registros con reemplazo 10 000 veces por fuente, manteniendo juntas las dos consultas y las posiciones de ambos métodos en el catálogo original. Se informan los percentiles 2,5 y 97,5 de la diferencia de aciertos en primera posición.
 
 #pagebreak(weak: true)
-== Evaluación multilingüe
+== Evaluación multilingüe <eval-multi>
 
 La segunda prueba utiliza los 494 resúmenes del catálogo. Se conservan las 48 consultas anteriores para aislar el efecto del tamaño y la composición del catálogo. Se añaden otras 48 sobre doce fichas de dos portales autonómicos.
 
@@ -62,16 +68,21 @@ Cada consulta expresa una necesidad concreta en las cuatro lenguas. Por ejemplo,
 
 *Incorporación al catálogo.* Se seleccionaron las direcciones de las fichas y se procesó el contenido principal de cada página con Crawlstr. El resumen combina el título y los dos primeros párrafos de más de 85 caracteres. Se guardan las secciones, los anexos enlazados directamente, los fragmentos y sus vectores. A continuación se descubren atributos y se extraen condiciones. Este ensayo comienza en la ficha y deja fuera la localización automática del listado.
 
-*Control del índice.* Al volver a codificar los mismos textos, los 304 resúmenes de la BDNS presentaron una similitud coseno inferior a 0,09 respecto de sus vectores almacenados. La dimensión coincidía, pero las representaciones diferían. Se regeneraron en memoria todos los vectores con la misma versión de EmbeddingGemma. Los resultados corresponden a este índice experimental. El índice persistente conservó sus vectores originales. Se utilizó el mismo catálogo para BM25 y se resolvieron los empates por identificador ascendente.
+*Control del índice.* Al codificar de nuevo los 304 resúmenes de la BDNS, la similitud coseno con sus vectores almacenados fue inferior a 0,09 pese a coincidir las dimensiones. Para el ensayo se recalculó todo el índice en memoria con una misma versión de EmbeddingGemma. BM25 utilizó el mismo catálogo. Los empates se resolvieron por identificador ascendente.
 
 *Selección dentro de la ficha.* Se señaló un fragmento HTML por programa con un requisito de participación o del proyecto. Se comprobó si figuraba entre los cuatro primeros al buscar con la etiqueta inglesa de producción y al formular la consulta en la lengua del portal. Este diagnóstico exploratorio distingue el acceso a la fuente de la extracción posterior de su contenido.
 
 #pagebreak(weak: true)
-== Comparación de estrategias documentales
+== Comparación de estrategias documentales <estrategias>
 
 El experimento ampliado utiliza la propiedad «Eligibility criteria». Para cada registro se ordenan por similitud los fragmentos HTML y los documentales. Se fijan cuatro fragmentos HTML comunes a las dos estrategias y se reservan otras veintisiete posiciones para documentos. Se excluye el resumen en ambas variantes con el fin de mantener constante la comparación.
 
-En la estrategia *global* pueden competir todos los fragmentos de documentos de la ficha. En la estrategia *jerárquica* solo se admiten documentos enlazados desde las secciones de los cuatro fragmentos HTML seleccionados. Si faltasen candidatos, la segunda estrategia dejaría las posiciones libres. En los tres registros de la traza se completaron las veintisiete posiciones.
+Las estrategias difieren en los documentos que pueden aportar fragmentos.
+
+- *Global.* Se consideran todos los documentos de la ficha.
+- *Jerárquica.* Solo se consideran los documentos enlazados desde las secciones de los cuatro fragmentos HTML seleccionados.
+
+Ambas estrategias cubrieron las 27 posiciones en los tres registros de la traza.
 
 Se procesa la unión de las selecciones, reutilizando extracciones idénticas. Cada estrategia se ejecuta con agrupación y sin ella. En ambas se aplica el filtro de relevancia. Se cuentan enunciados de entrada, fusiones, decisiones de comparación y de relevancia, y grupos finales. Las peticiones HTTP se registran aparte porque varias decisiones pueden aprovechar una respuesta previa.
 
@@ -92,10 +103,10 @@ Este cálculo exige igualdad de las cadenas completas. Dos pasajes que mencionan
 
 == Versiones y condiciones de ejecución
 
-Las pruebas de componentes utilizan los bancos congelados en los directorios `crawlstr/benchmark/data` y `funding-agent/benchmark/data`. Crawlstr emplea D1 2B para las decisiones, EmbeddingGemma para las representaciones vectoriales, LFM3 para descubrir etiquetas y GLiNER2.5 multilingüe para extraer campos. Funding Agent utiliza los modelos de decisión, representación y generación indicados en su configuración. Los informes y las predicciones permiten reproducir los cálculos y examinar errores individuales.
+Las pruebas utilizan los #link(<modelos>)[modelos de la configuración local]. El #link(<anexo>)[anexo] identifica las versiones, los datos anotados y los comandos para recalcular los resultados a partir de las predicciones guardadas.
 
 #pagebreak(weak: true)
-== Comparación entre las seis fuentes
+== Comparación entre las seis fuentes <panel>
 
 Los ensayos anteriores reúnen más ejemplos de unos portales que de otros. Para comprobar si una misma tarea funciona en todas las fuentes, se preparó una segunda muestra en la que *cada portal aporta el mismo número de casos*. Incluye la BDNS en castellano, UKRI, Wellcome y el portal europeo Funding & Tenders en inglés, ACCIÓ en catalán y SPRI en euskera. Se reutilizan algunos ejemplos del banco inicial y se presentan los resultados por separado.
 

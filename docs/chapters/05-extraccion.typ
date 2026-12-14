@@ -1,15 +1,18 @@
 #import "../assets/figuras.typ": diagrama, ejemplo
-= Extracción de campos y evidencias
+= Extracción de campos y evidencias <campos>
 
-Tras el rastreo y el almacenamiento de las fuentes, se extrae y consolida la información de cada convocatoria mediante dos procesos diferenciados. El primero descubre atributos a partir de los resúmenes de un portal y extrae sus valores. Esta vía experimental permite distinguir, por ejemplo, las fechas de publicación, apertura y cierre. La correspondencia entre los atributos descubiertos y los campos de referencia sigue siendo limitada. El motor de recomendación prescinde de estos atributos. El segundo localiza intervalos de texto relevantes en las fichas y los documentos para construir evidencias de propiedades configuradas, como los criterios de elegibilidad. Estas evidencias sí se utilizan para evaluar las convocatorias frente al perfil del solicitante.
+Crawlstr incorpora al registro dos tipos de información (@extraccion).
 
-La diferencia está en la información que se conserva. Un atributo puede identificar una fecha o un importe y señalar su posición en el resumen. Una evidencia puede recoger una condición completa, con sus excepciones y su procedencia. Por ejemplo, ante «las pequeñas empresas podrán recuperar hasta el 60 % del coste de los equipos», el valor «60 %» identifica una intensidad, mientras que el pasaje permite saber a quién se aplica y sobre qué coste. Ambas vías se integran en los metadatos del registro. Si coinciden sus claves, prevalece la extracción de la propiedad configurada.
+- Los *atributos* recogen valores breves, como fechas e importes, y su posición en el resumen. Esta vía experimental permite distinguir las fechas de publicación, apertura y cierre. Sus resultados quedan fuera de la recomendación.
+- Las *evidencias* conservan el pasaje que expresa una condición, sus excepciones y la fuente. Funding Agent las utiliza para evaluar el perfil.
+
+En «las pequeñas empresas podrán recuperar hasta el 60 % del coste de los equipos», el atributo indica la intensidad máxima de la ayuda. El pasaje aclara a quién se aplica y sobre qué gasto se calcula. Ambos resultados se guardan en los metadatos. Si coinciden sus claves, prevalece la evidencia de la propiedad configurada.
 
 #diagrama("extraccion", [Procesos de extracción de atributos y evidencias hasta su integración en el registro.]) <extraccion>
 
 == Extracción de atributos
 
-La extracción de atributos busca identificar información que aparece de forma recurrente en los resúmenes de una fuente sin exigir un esquema definido de antemano. Primero se proponen nombres de atributos y se comprueba su utilidad sobre varias convocatorias. Después se aplica el esquema conservado a los resúmenes para obtener valores y sus posiciones. El proceso es experimental y sus resultados se analizan en el capítulo de resultados.
+Cada portal puede describir sus convocatorias con campos distintos. El sistema descubre qué atributos se repiten en una muestra de resúmenes y utiliza ese esquema para extraer los valores del resto. La #link(<res-atributos>)[evaluación de atributos] compara este método con un esquema fijo.
 
 #diagrama("atributos", [Proceso de descubrimiento y extracción de atributos.])
 
@@ -60,9 +63,9 @@ Mientras queden etiquetas con redundancia excesiva se retira la de menor puntuac
 
 El registro almacena los distintos valores normalizados de cada campo junto con sus apariciones literales. Un intervalo $[a,b)$ incluye el carácter de posición $a$ y termina justo antes de $b$. La ausencia de valor queda representada mediante un nulo. Así se distingue una propiedad que forma parte del esquema pero falta en una ficha de otra propiedad que nunca se ha seleccionado para la fuente.
 
-== Extracción de evidencias por intervalos
+== Extracción de evidencias por intervalos <intervalos>
 
-El segundo proceso parte de propiedades indicadas en la configuración, como «criterios de elegibilidad». En lugar de buscar valores breves en el resumen, localiza intervalos de texto (_spans_) en las secciones de la ficha y en sus documentos enlazados. Estos intervalos se amplían para conservar el contexto necesario, se agrupan y se filtran. El resultado mantiene la procedencia de cada pasaje y sirve como evidencia para la evaluación de elegibilidad descrita en el capítulo siguiente.
+Para localizar una propiedad configurada, como los criterios de elegibilidad, el sistema busca intervalos de texto (_spans_) en la ficha y sus anexos. Amplía cada intervalo para conservar el contexto y filtra los pasajes que servirán para #link(<perfil>)[evaluar el perfil].
 
 #diagrama("evidencias", [Proceso de selección de fuentes y extracción de evidencias.])
 
@@ -85,11 +88,11 @@ Para cada propiedad configurada, la selección de fuentes sigue dos pasos:
 1. Se codifica el nombre de la propiedad y se ordenan por distancia coseno los fragmentos HTML de la ficha. Por defecto se conservan hasta cuatro.
 2. Se reúnen los documentos enlazados desde las secciones de esos fragmentos, se eliminan las repeticiones por identificador y se seleccionan hasta 27 fragmentos documentales con el mismo criterio.
 
-El resumen se utiliza para descubrir campos, pero no se incluye en esta vía de extracción de evidencias. Seleccionar primero las secciones limita el número de anexos y fragmentos que deben examinarse. También introduce un punto de pérdida: una condición no llegará al extractor si su sección o el enlace a su documento quedan fuera de la selección.
+La selección de secciones reduce el número de anexos que se procesan. Si se omite una sección, también se pierden los requisitos de los documentos que solo se enlazan desde ella.
 
-El cliente intenta primero solicitar intervalos de texto al servicio de decisión. Cuando el servidor indica que esa operación no está disponible, utiliza decisiones por oración. La segmentación reconoce signos de cierre, comienzos probables de frase y viñetas, y protege una lista de abreviaturas. El procedimiento alternativo comienza con lotes de ocho oraciones. Ante un error de longitud de contexto reduce a la mitad el tamaño del lote y vuelve a intentarlo mientras haya más de una oración. Conserva los candidatos con una puntuación superior a 0,30.
+Si el servicio de decisión no admite intervalos, el cliente evalúa las oraciones en lotes de ocho. Para segmentarlas reconoce puntuación y viñetas y respeta las abreviaturas. Si el lote excede el contexto, lo divide por la mitad hasta que quepa o quede una sola oración. Conserva las candidatas con puntuación superior a 0,30.
 
-Cada coincidencia se valida contra el texto y se amplía hasta los límites de la oración que la contiene. Cuando la oración aparece una sola vez en el fragmento, se intenta ampliarla al bloque lógico que la contiene, siempre que este no supere 1200 caracteres. Las coincidencias que producen el mismo texto dentro de una fuente se reúnen y conservan la mayor puntuación de detección. El resultado contiene el texto, el identificador de fragmento y la procedencia; en documentos incluye título, URL y páginas disponibles.
+El cliente comprueba cada coincidencia en la fuente y recupera la oración completa. Si aparece una sola vez en el fragmento, incluye el bloque que la contiene si este no supera los 1200 caracteres. Conserva el identificador de fragmento, el título, la URL y las páginas disponibles.
 
 #ejemplo([Ejemplo - intervalo de elegibilidad], [
 #text(fill: rgb("#15516a"))[Para localizar una condición, el cliente envía el texto y el nombre del campo. El modelo devuelve el fragmento junto con sus posiciones y una puntuación.]
@@ -113,18 +116,16 @@ Respuesta:
 ```
 ])
 
-#pagebreak(weak: true)
 === Deduplicación y filtrado
 
-La implementación actual reúne únicamente los enunciados cuyo texto es *idéntico*. Conserva un representante, la mayor puntuación de detección y las apariciones adicionales con su procedencia. No compara significados ni fusiona paráfrasis: dos formulaciones distintas de una misma condición pueden permanecer como evidencias separadas. Esta elección hace explícito el alcance de la deduplicación y evita interpretar automáticamente que dos textos similares imponen la misma obligación.
+Los textos *idénticos* se agrupan y conservan la puntuación máxima y todas las procedencias. Las paráfrasis quedan separadas porque una palabra puede cambiar una obligación.
 
-Con los valores predeterminados se descartan los grupos cuya puntuación de detección es inferior a 0,39. Después el cliente de decisión calcula la probabilidad de que cada representante aporte información útil sobre la propiedad. Se conserva cuando esa probabilidad alcanza 0,84. Ambos umbrales y el límite de contexto pueden configurarse. La extracción y el filtrado actúan sobre evidencias; no determinan por sí mismos si una entidad cumple una convocatoria.
+Los umbrales configurables exigen una puntuación mínima de 0,39 para la detección y de 0,84 para la relevancia respecto de la propiedad buscada.
 
-Los experimentos históricos de agrupación semántica y de selección de fuentes del capítulo de resultados corresponden a versiones anteriores. Sus cifras describen esas ejecuciones y no deben atribuirse automáticamente a la implementación actual.
-
+La #link(<agrupacion>)[comparación de estrategias de agrupación] analiza una versión anterior que también reunía enunciados por similitud semántica.
 
 #ejemplo([Un requisito y dos menciones], [
 Si el texto «La entidad debe disponer de un centro de actividad en Euskadi» aparece en la ficha y en un anexo, se conserva un solo representante con las dos procedencias. Si el anexo añade «en el que se instalará el equipo», la segunda redacción se mantiene separada. Esa precisión puede cambiar la evaluación del proyecto.
 ])
 
-La elección de la unidad de texto también afecta al uso de la evidencia. Cuando un mismo párrafo describe dos requisitos, la aplicación recibe el bloque completo. Puede conservar así una excepción que depende de la frase anterior, aunque resulte más difícil identificar cuál de los requisitos sigue sin resolverse. En el capítulo de resultados se mide por separado la coincidencia literal con cada hecho y la cobertura de las oraciones dentro de los bloques.
+La #link(<res-evidencias>)[evaluación] distingue la coincidencia literal con un hecho de la cobertura de las oraciones que lo expresan.

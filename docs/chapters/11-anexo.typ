@@ -1,4 +1,4 @@
-#heading(numbering: none)[Anexo A. Reproducción de los análisis]
+#heading(numbering: none)[Anexo A. Reproducción de los análisis] <anexo>
 
 #heading(level: 2, numbering: none)[Materiales de referencia]
 

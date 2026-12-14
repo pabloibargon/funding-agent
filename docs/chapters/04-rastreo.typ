@@ -1,9 +1,9 @@
 #import "../assets/figuras.typ": diagrama, ejemplo
-= Rastreo e ingesta documental
+= Rastreo e ingesta documental <rastreo>
 
 Crawlstr es un *motor genérico de rastreo y extracción* diseñado para apoyarse en modelos de pocos miles de millones de parámetros. La definición de los registros y las propiedades buscadas se separa de la navegación y el procesamiento documental, de modo que el mismo motor puede aplicarse a distintos dominios.
 
-Para reducir el trabajo del modelo, el programa prepara representaciones acotadas y le presenta decisiones concretas. Playwright ejecuta las acciones, el código comprueba sus efectos y el almacenamiento conserva la procedencia. Este reparto no garantiza por sí solo que el modelo acierte: el resultado depende también de la página, de las opciones ofrecidas y de la configuración.
+El programa reduce cada decisión a un conjunto de opciones. Playwright ejecuta la acción elegida y el código comprueba su efecto antes de continuar.
 
 A lo largo del capítulo se utiliza como ejemplo el buscador de UK Research and Innovation (UKRI) y la oportunidad #link("https://www.ukri.org/opportunity/full-adopt-grant-round-11/")[Full ADOPT Grant: Round 11]. Las capturas muestran la página observada el 13 de diciembre de 2026. En los recuadros se intercalan fragmentos abreviados del intercambio con el modelo y la explicación de las acciones que siguen.
 
@@ -54,7 +54,7 @@ Este enfoque ayuda a encontrar patrones como filas, tarjetas o enlaces sin depen
 
 Los agentes de navegación comparten una misma estructura. Cada uno dispone de un *objetivo*, unas instrucciones, un conjunto de acciones permitidas y un procedimiento que comprueba si ha terminado su tarea. Todos trabajan sobre una sesión de Chromium controlada mediante la interfaz síncrona de Playwright y utilizan el cliente de decisión cuando necesitan elegir entre alternativas.
 
-El ciclo común sigue una secuencia explícita:
+El ciclo de la @bucle-agente se repite hasta alcanzar el objetivo o agotar las acciones y los pasos disponibles.
 
 1. *Comprobar el objetivo.* El agente examina si ya ha terminado; por ejemplo, puede encontrar el listado nada más abrir la página.
 2. *Observar y preparar acciones.* Si falta trabajo, representa una vista acotada de la página y construye las acciones que están disponibles en ella.
@@ -77,7 +77,7 @@ La coordinación se ha implementado directamente en el proyecto, sin recurrir a 
 
 También facilita integrar el *modelo de decisión* utilizado en el prototipo. En lugar de generar texto libre para describir la siguiente acción, el cliente presenta alternativas explícitas al servicio y recibe una elección o una distribución de probabilidades. El programa interpreta el resultado y mantiene por separado la lógica de navegación, los umbrales y las comprobaciones. Esto permite ajustar las peticiones a tareas concretas y mantener acotadas las entradas y salidas para modelos pequeños.
 
-La contrapartida es que el proyecto debe mantener su propia lógica de ejecución, historial y tratamiento de errores. Un framework podría proporcionar abstracciones y herramientas útiles para estas tareas; aquí no se ha comparado su rendimiento ni se concluye que impida obtener el mismo control. La decisión responde al alcance del prototipo y a la integración concreta de sus modelos.
+Esta elección obliga a mantener en Crawlstr la lógica de ejecución, el historial y el tratamiento de errores.
 
 == Agente de consentimiento
 
@@ -194,11 +194,13 @@ Después de la acción, el agente comprueba otra vez el estado. Al desaparecer e
 
 == Agente de descubrimiento de registros
 
-El segundo agente busca un listado que coincida con la descripción configurada. Puede inspeccionar la página, pulsar controles y realizar las consultas de búsqueda permitidas. Antes de decidir una acción comprueba si ya existe una colección candidata. La aceptación de una colección que corresponda al objetivo constituye el criterio de parada del agente, también cuando la dirección inicial lleva directamente al listado.
+El agente comprueba si la página ya contiene un listado como el de la @ejemplo-listado. Si encuentra una colección que cumple el objetivo, termina. En caso contrario, puede inspeccionar la página, pulsar controles o lanzar una de las búsquedas permitidas.
 
 #figure(
-  image("../assets/capturas/ukri-listado.png", width: 100%),
-  caption: [Una oportunidad en el listado de UKRI, después de cerrar el aviso de cookies. Captura propia.],
+  context layout(size => block(width: 100%, height: size.width * 0.53, clip: true)[
+    #move(dy: -size.width * 0.448, image("../assets/capturas/ukri-listado.png", width: size.width, height: size.width * 900 / 920))
+  ]),
+  caption: [Convocatoria Full ADOPT Grant en el listado de UKRI. Captura propia.],
 ) <ejemplo-listado>
 
 Esta es la parte más determinista del proceso: el programa utiliza la estructura del documento para detectar grupos candidatos, aunque después recurre al modelo para elegir y validar el que corresponde al objetivo. Busca elementos hermanos que compartan rol y secuencia de roles hijos. Así puede proponer como colección tanto filas de una tabla como tarjetas representadas por artículos. También reconoce secuencias contiguas de encabezado, descripción y enlace cuando el árbol de accesibilidad presenta los campos de varias tarjetas al mismo nivel. Se excluyen zonas de navegación y se conservan hasta doce grupos candidatos.
@@ -227,13 +229,13 @@ Salida:
 
 #diagrama("navegacion", [Secuencia de observación, validación de la colección, compilación del localizador y comprobación del avance.]) <navegacion>
 
-Una vez reconocida la colección, el compilador busca un localizador de Playwright que seleccione todos los miembros del grupo en el DOM. Esto permite extraerlos rápidamente y reutilizar el localizador al cambiar de página. Para validarlo se comprueba la identidad de los miembros y su orden: dos consultas que devuelven el mismo número de elementos pueden diferir, por ejemplo, en una tarjeta promocional o en la inclusión de resultados relacionados.
+El compilador de la @navegacion busca un localizador de Playwright que recupere de una vez todos los registros del grupo. Para validarlo compara la identidad y el orden de los elementos. Contar las filas sería insuficiente si una tarjeta promocional hubiera sustituido a una convocatoria.
 
-Si la compilación falla, el programa todavía puede emitir los elementos descubiertos en la primera página. Cuando funciona, el localizador se resuelve de nuevo en el navegador y puede devolver una cantidad diferente de filas tras la actualización del listado. La *validación inicial* comprueba los miembros observados; la *reproducción* utiliza después el patrón compilado para localizar los registros que estén presentes en cada página.
+Si la validación falla, se conservan los elementos de la primera página. Si tiene éxito, el navegador reutiliza el patrón en las páginas siguientes, aunque cambie el número de registros.
 
 == Agente de paginación
 
-La paginación exige una acción que pueda repetirse. El agente busca controles de avance o de carga adicional y comprueba que la acción incorpora registros nuevos a la colección ya localizada. Para juzgar si puede reutilizarse, el modelo recibe la acción, las direcciones anterior y posterior y ejemplos de los extremos del listado en cada estado. Por ejemplo, si el agente pulsa «2», el listado puede avanzar, pero el enlace apunta a una página fija y no sirve para seguir avanzando; por tanto, se rechaza.
+El agente busca un control que incorpore registros nuevos y permita repetir el avance. En la @ejemplo-paginacion, pulsar «2» cambia el listado una vez, pero desde la segunda página ese mismo enlace ya no sirve para avanzar. El modelo contrasta la acción, las direcciones y los primeros y últimos registros de cada página para distinguir un destino fijo de un control como «Next».
 
 La aceptación de un control reutilizable es un criterio de parada del agente. Cuando el avance cambia la dirección, se ensaya además una nueva aplicación de la acción y se comprueba que es posible recuperar el estado anterior. Si no se encuentra un control adecuado, el agente puede terminar sin paginación. Durante la reproducción se exige que el control sea único, esté habilitado y produzca algún registro nuevo. El número máximo de páginas se establece en la configuración.
 
@@ -264,13 +266,14 @@ El modelo responde con la opción y las probabilidades que el cliente utiliza pa
 ```
 ])
 
-== Reutilización del recorrido
+#pagebreak(weak: true)
+== Reutilización del recorrido <reutilizar>
 
-Los portales presentan estructuras heterogéneas, pero estas no necesariamente cambian cada vez que se publican o actualizan convocatorias. Por ello, una vez descubierto un recorrido, el sistema guarda las acciones necesarias para alcanzar el listado, el localizador de sus registros y el control de avance. En ejecuciones posteriores puede reproducirlos y recoger los datos actualizados sin volver a llamar al modelo de decisión. El coste del descubrimiento se concentra así en la primera exploración y se amortiza en las actualizaciones sucesivas.
+Las convocatorias se renuevan con más frecuencia que la estructura del portal. Crawlstr aprovecha esa diferencia para convertir la primera exploración en un procedimiento que el navegador ejecuta sin consultar al modelo de decisión en cada actualización.
 
-En cierto sentido, el agente configura un _crawler_ específico para cada objetivo: explora el portal y transforma lo aprendido en un procedimiento reproducible. Por ejemplo, el recorrido guardado para UKRI identifica las oportunidades en la región «Funding finder» y utiliza «Next page» para avanzar. La clave del recorrido incorpora tanto la dirección inicial como la definición del objetivo, de modo que distintos objetivos en un mismo portal pueden mantener procedimientos separados.
+El agente construye así un rastreador específico para cada objetivo. Guarda las acciones que conducen al listado, el localizador de los registros y el control de avance. En UKRI, por ejemplo, busca las oportunidades en «Funding finder» y avanza con «Next page». La dirección inicial y la definición del objetivo identifican el recorrido.
 
-La reutilización depende de que la estructura del portal siga siendo compatible con el recorrido guardado. Para detectar problemas, se comprueba que el localizador encuentre registros visibles y que cada avance utilice un control disponible y produzca registros nuevos. Estas comprobaciones aportan la base para una posible autorreparación: ante un cambio en el portal, el agente podría volver a explorar y reconstruir el recorrido.
+En cada ejecución se comprueba que los registros sean visibles, que el control siga disponible y que aparezcan registros nuevos al avanzar. Si cambia el portal, estas señales permitirían al agente detectar el fallo y reconstruir el recorrido.
 
 == Detalle del registro
 
@@ -278,19 +281,20 @@ Para construir el resumen se recorren las etiquetas y valores de la tarjeta, se 
 
 El primer destino de la fila se resuelve respecto a la dirección del navegador. La página de detalle se analiza con Beautiful Soup. Los encabezados delimitan secciones y se conservan nivel, orden y ancla cuando están disponibles. El tratamiento de tablas introduce separadores entre celdas y saltos entre filas. Los enlaces a documentos se asocian a las secciones donde aparecen; esa relación restringe posteriormente qué anexos se consideran para extraer una propiedad.
 
-En la ficha ADOPT del ejemplo, la sección «Eligibility criteria» presenta requisitos como la ubicación de la organización y la colaboración con otra explotación. La captura permite comparar el texto publicado con las evidencias que se buscarán en el capítulo siguiente.
+En la @ejemplo-detalle, UKRI exige que la empresa que dirige el proyecto esté en Inglaterra y colabore con otra empresa agraria del Reino Unido. La #link(<intervalos>)[extracción de evidencias] conserva el texto que precisa ambos requisitos.
 
 #figure(
-  image("../assets/capturas/ukri-detalle.png", width: 100%),
+  context layout(size => block(width: 100%, height: size.width * 0.355, clip: true)[
+    #move(dx: size.width * 0.24, dy: -size.width * 0.54, image("../assets/capturas/ukri-detalle.png", width: size.width * 1.72, height: size.width * 1.72 * 900 / 1360))
+  ]),
   caption: [Sección de criterios de elegibilidad de la ficha ADOPT. Captura propia de UKRI.],
 ) <ejemplo-detalle>
 
 En los PDF, pypdf extrae el texto página a página y mantiene la numeración desde uno. En los DOCX, python-docx recorre los párrafos y las tablas en el orden del cuerpo del documento. Los errores de lectura de un anexo se registran para poder continuar con los demás. Cuando el mismo archivo aparece en varias fichas se reconoce por la huella SHA-256 de sus bytes, lo que permite compartir su texto y sus vectores.
 
-#pagebreak(weak: true)
-== Base de datos
+== Base de datos <datos>
 
-El sistema almacena los resultados del rastreo en PostgreSQL y utiliza la extensión pgvector para conservar y consultar representaciones vectoriales. La base de datos reúne el resumen de cada oportunidad, el contenido de su ficha, los documentos enlazados y los metadatos obtenidos mediante extracción. Esta organización permite recuperar candidatos por similitud y, a la vez, seguir la procedencia de la información hasta la sección o el documento correspondiente.
+PostgreSQL almacena las convocatorias y pgvector permite buscarlas por similitud. Las relaciones de la @base-datos permiten seguir cada fragmento hasta la sección o el documento del que procede.
 
 #figure(
   image("../assets/base-datos.svg", width: 100%),
@@ -305,13 +309,11 @@ El texto de las secciones y los documentos se divide en fragmentos almacenados e
 
 Cuando cambia un resumen se invalidan sus metadatos anteriores y, si se recupera de nuevo la ficha, se actualizan sus secciones. Antes de guardar el enriquecimiento, el sistema comprueba que la información de origen no haya cambiado durante el procesamiento. La aplicación mantiene además tablas propias para relacionar condiciones con las preguntas del cuestionario, descritas en el capítulo de recomendación.
 
-== Medidas de acceso al portal
+== Medidas de acceso al portal <acceso>
 
-Crawlstr incorpora límites para reducir peticiones innecesarias y evitar que el agente navegue sin control:
+Crawlstr aplica cuatro medidas para limitar las peticiones a cada portal.
 
 - *Política de acceso.* Consulta `robots.txt` para cada origen y conserva la respuesta durante la sesión. Usa el identificador `crawlstr`; si el archivo responde 404 o 410 trata la política como vacía. Otros errores de consulta producen una denegación. También comprueba los destinos de las redirecciones de documentos.
-- *Ritmo de interacción.* `browser.action_interval_seconds` establece el tiempo mínimo entre acciones que cambian la página. Este intervalo no es un limitador global de todas las solicitudes: la carga de recursos, fichas y documentos y varias ejecuciones simultáneas pueden generar tráfico adicional.
+- *Ritmo de interacción.* `browser.action_interval_seconds` fija la pausa mínima entre acciones que cambian la página dentro de una sesión.
 - *Ámbito y presupuesto.* Durante la navegación del listado se restringe el cambio del documento principal al origen inicial. Los pasos de los agentes y el número de páginas tienen límites configurables; los anexos enlazados se consultan por separado y sujetos a su propia política de acceso.
 - *Estabilización y reutilización.* Tras una interacción se espera a que el contenido deje de cambiar, con un tiempo máximo configurado. Los recorridos compilados y las huellas de documentos permiten reutilizar trabajo, aunque una página modificada puede invalidar un recorrido.
-
-Estas medidas no sustituyen la comprobación de las condiciones de uso del sitio ni aseguran por sí solas una carga aceptable. En particular, el límite de interacción se aplica a cada sesión y no coordina procesos de rastreo paralelos.
