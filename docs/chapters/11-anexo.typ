@@ -2,19 +2,19 @@
 
 #heading(level: 2, numbering: none)[Materiales de referencia]
 
-Las rutas parten de la raíz del proyecto. Los datos de Crawlstr se conservan también junto a las predicciones, para poder recuperar la versión evaluada aunque cambie el submódulo.
+Las rutas parten de la raíz del proyecto. Los datos de Crawlstr se conservan también junto a las predicciones para recuperar la versión evaluada.
 
 #figure(table(
   columns: (1.13fr, 1fr),
   table.header([Material], [Localización]),
-  [Ejemplos bilingües], [`crawlstr/benchmark/data/`],
-  [Resultados por caso], [`docs/analysis/benchmarks/`],
+  [Ejemplos bilingües], [`evaluation/crawlstr/benchmark/data/`],
+  [Resultados por caso], [`evaluation/analysis/benchmarks/`],
   [Catálogo y cuestionario], [`database/`],
-  [Ingesta y auditoría regional], [`docs/analysis/regional/`],
-  [Comparación léxica], [`docs/analysis/lexical.py`],
+  [Ingesta y auditoría regional], [`evaluation/analysis/regional/`],
+  [Comparación léxica], [`evaluation/analysis/lexical.py`],
   [Pruebas funcionales], [`tests/` en ambos módulos],
-  [Comparación por fuente], [`docs/analysis/benchmarks/panel/`],
-  [Casos de la aplicación], [`funding-agent/benchmark/data/`],
+  [Comparación por fuente], [`evaluation/analysis/benchmarks/panel/`],
+  [Casos de la aplicación], [`evaluation/funding-agent/benchmark/data/`],
 ), caption: [Archivos necesarios para revisar las comparaciones de la memoria.])
 
 La ejecución del 14 de diciembre de 2026 utilizó los modelos locales `d1:2b` (`11485dc8a229`), `crawlstr-d1:16k` (`51ae585bdfe4`), `embeddinggemma` (`85462619ee72`) y `lfm3` (`b36a103fe2f8`). Se indican los primeros doce caracteres de cada huella. El modelo de entidades corresponde al punto de control `fastino/gliner2.5-multi-v1`, revisión `7b005274e82d`.
@@ -24,17 +24,17 @@ La ejecución del 14 de diciembre de 2026 utilizó los modelos locales `d1:2b` (
 Estos comandos validan los datos y reconstruyen las métricas sin volver a ejecutar los modelos.
 
 ```sh
-b=docs/analysis/benchmarks
-python3 docs/analysis/check_benchmarks.py
+b=evaluation/analysis/benchmarks
+python3 evaluation/analysis/check_benchmarks.py
 python3 "$b/panel/report.py"
-python3 docs/analysis/regional/check.py
-python3 docs/analysis/lexical.py "$b/crawlstr/predictions.jsonl"
-python3 docs/analysis/evidence.py "$b/crawlstr/predictions.jsonl"
-python3 docs/analysis/diagnostics.py
-(cd crawlstr && uv run python -m benchmark.report \
-    ../docs/analysis/benchmarks/crawlstr/predictions.jsonl)
-(cd funding-agent && uv run python -m benchmark.report \
-    ../docs/analysis/benchmarks/funding-agent/predictions.jsonl)
+python3 evaluation/analysis/regional/check.py
+python3 evaluation/analysis/lexical.py "$b/crawlstr/predictions.jsonl"
+python3 evaluation/analysis/evidence.py "$b/crawlstr/predictions.jsonl"
+python3 evaluation/analysis/diagnostics.py
+(cd crawlstr && PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.report \
+    ../evaluation/analysis/benchmarks/crawlstr/predictions.jsonl)
+(cd funding-agent && PYTHONPATH=../evaluation/funding-agent uv run python -m benchmark.report \
+    ../evaluation/analysis/benchmarks/funding-agent/predictions.jsonl)
 ```
 
 #pagebreak(weak: true)
@@ -47,11 +47,11 @@ Los bancos utilizan los datos congelados y los modelos locales. Para evitar comp
 ```sh
 (cd crawlstr && uv run --locked poe check)
 (cd funding-agent && uv run --locked poe check)
-(cd crawlstr && uv run python -m benchmark.run --output /tmp/crawl)
-(cd funding-agent && uv run python -m benchmark.run --output /tmp/funding)
+(cd crawlstr && PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.run --output /tmp/crawl)
+(cd funding-agent && PYTHONPATH=../evaluation/funding-agent uv run python -m benchmark.run --output /tmp/funding)
 ```
 
-El argumento `--data` permite seleccionar las entradas de cada módulo en `panel/`. Las pruebas con servicios locales indican qué dependencias faltan cuando se omite un caso. La comparación multilingüe se reconstruye sin inferencia mediante `python3 docs/analysis/regional/evaluate.py`. Las direcciones, consultas y órdenes de ingesta se recogen en el mismo directorio.
+El argumento `--data` permite seleccionar las entradas de cada módulo en `panel/`. Las pruebas con servicios locales indican qué dependencias faltan cuando se omite un caso. La comparación multilingüe se reconstruye sin inferencia mediante `python3 evaluation/analysis/regional/evaluate.py`. Las direcciones, consultas y órdenes de ingesta se recogen en el mismo directorio.
 
 #heading(level: 2, numbering: none)[Ejecución del prototipo]
 

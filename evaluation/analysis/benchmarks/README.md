@@ -1,6 +1,6 @@
 # Ejecución congelada de la evaluación, 14 de diciembre de 2026
 
-Los dos informes y archivos de predicciones utilizan las anotaciones ampliadas. El conjunto de datos de Crawlstr también se archiva aquí porque la biblioteca reside en un submódulo Git independiente. Utiliza los archivos JSONL archivados en `crawlstr/benchmark/data/` si la versión del submódulo es anterior a la ampliación. Los casos de Funding Agent se encuentran en `funding-agent/benchmark/data/` del repositorio principal. Desde la raíz de la memoria, comprueba los datos con `sha256sum -c docs/analysis/benchmarks/inputs.sha256`.
+Los dos informes y archivos de predicciones utilizan las anotaciones ampliadas. El conjunto de datos de Crawlstr también se archiva junto a las predicciones para conservar la versión evaluada. Los bancos activos están en `evaluation/crawlstr/benchmark/data/`. Los casos de Funding Agent se encuentran en `evaluation/funding-agent/benchmark/data/` del repositorio principal. Desde la raíz de la memoria, comprueba los datos con `sha256sum -c evaluation/analysis/benchmarks/inputs.sha256`.
 
 Los datos se fijaron antes de la evaluación. Las consultas, etiquetas y perfiles añadidos fueron redactados por un asistente de IA a partir del material de origen congelado. El autor revisó las anotaciones del banco original. Son casos de regresión, no muestras independientes de todas las convocatorias. Para repetir la evaluación no se necesitan páginas activas ni datos de solicitantes.
 

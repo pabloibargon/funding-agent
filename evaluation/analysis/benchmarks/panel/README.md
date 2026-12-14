@@ -29,12 +29,12 @@ El autor revisó la evaluación anterior. El asistente preparó esta ampliación
 Desde la raíz del repositorio, valida los datos antes de la inferencia. Los siguientes comandos escriben en un directorio temporal para conservar los archivos publicados.
 
 ```sh
-panel="$PWD/docs/analysis/benchmarks/panel"
+panel="$PWD/evaluation/analysis/benchmarks/panel"
 python3 "$panel/report.py" --check
 out=$(mktemp -d)
-(cd crawlstr && HF_HUB_OFFLINE=1 OMP_NUM_THREADS=3 uv run python -m benchmark.run \
+(cd crawlstr && HF_HUB_OFFLINE=1 OMP_NUM_THREADS=3 PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.run \
     --data "$panel/crawlstr/data" --output "$out/crawlstr")
-(cd funding-agent && uv run python -m benchmark.run \
+(cd funding-agent && PYTHONPATH=../evaluation/funding-agent uv run python -m benchmark.run \
     --data "$panel/funding-agent/data" --output "$out/funding-agent")
 ```
 
@@ -44,4 +44,4 @@ Utiliza los modelos locales y las versiones indicadas en el anexo de la memoria.
 (cd crawlstr && uv run python "$panel/catalogue.py")
 ```
 
-Para validar y reproducir el resumen archivado sin servicios ni llamadas a modelos, ejecuta `python3 docs/analysis/benchmarks/panel/report.py`. Los informes individuales de cada módulo incluyen precisión y F1 junto a los recuentos de exhaustividad.
+Para validar y reproducir el resumen archivado sin servicios ni llamadas a modelos, ejecuta `python3 evaluation/analysis/benchmarks/panel/report.py`. Los informes individuales de cada módulo incluyen precisión y F1 junto a los recuentos de exhaustividad.

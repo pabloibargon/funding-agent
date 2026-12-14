@@ -17,7 +17,7 @@ def evaluate(row, blocks):
 
 
 def main(path):
-    rows = list(map(json.loads, (ROOT / "crawlstr/benchmark/data/evidence.jsonl").read_text().splitlines()))
+    rows = list(map(json.loads, (ROOT / "evaluation/crawlstr/benchmark/data/evidence.jsonl").read_text().splitlines()))
     predictions = {c['id']: c['representatives'] for c in map(json.loads, Path(path).read_text().splitlines()) if c['task'] == 'evidence'}
     assert set(predictions) == {r['id'] for r in rows}
     for mode in ('full', 'final'):

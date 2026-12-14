@@ -79,7 +79,7 @@ Ambas suites utilizan ejemplos de convocatorias públicas. Las pruebas del naveg
 - Funding Agent utiliza una base de datos temporal para las pruebas de cuestionario y recuperación. Define `FUNDING_TEST_DSN` con una conexión PostgreSQL que tenga permiso para crear una base de datos y habilitar pgvector. Por defecto se utiliza el servidor local configurado. La prueba elimina únicamente la base de datos que ha creado.
 - Para ejecutar solo las pruebas sin servicios de Funding Agent, ejecuta `uv run poe test --ignore=tests/test_services.py --ignore=tests/test_store.py` en su directorio.
 
-La [evaluación de seis fuentes](docs/analysis/benchmarks/panel/README.md) contiene los datos anotados y las instrucciones para reproducir los resultados.
+La [evaluación de seis fuentes](evaluation/analysis/benchmarks/panel/README.md) contiene los datos anotados y las instrucciones para reproducir los resultados.
 
 ## Elegibilidad
 

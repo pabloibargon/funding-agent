@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def rows(name):
     project = "funding-agent" if name in ("corpus", "eligibility", "matching", "qa") else "crawlstr"
-    path = ROOT / project / "benchmark/data" / (name + ".jsonl")
+    path = ROOT / "evaluation" / project / "benchmark/data" / (name + ".jsonl")
     data = list(map(json.loads, path.read_text().splitlines()))
     assert len({r["id"] for r in data}) == len(data), name
     return data

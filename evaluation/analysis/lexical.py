@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 from statistics import mean
 
-root = Path(__file__).resolve().parents[2] / "crawlstr" / "benchmark"
+root = Path(__file__).resolve().parents[2] / "evaluation" / "crawlstr" / "benchmark"
 corpus = [
     json.loads(row)
     for row in (root / "data/retrieval.jsonl").read_text(encoding="utf-8").splitlines()

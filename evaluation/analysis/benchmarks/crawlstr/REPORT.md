@@ -1,6 +1,6 @@
 # Real-record grant benchmark
 
-Expanded frozen datasets, 14 December 2026. See crawlstr/benchmark/README.md.
+Expanded frozen datasets, 14 December 2026. See evaluation/crawlstr/benchmark/README.md.
 
 Scores pool predictions within each row. Exact is the share of cases with no misses or extras, including correct empty results. For record acceptance it equals accuracy. Each schema case covers one source.
 

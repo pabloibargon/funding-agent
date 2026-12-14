@@ -11,7 +11,7 @@ La copia del 14 de diciembre de 2026 contiene 494 fichas, 9.946 secciones, 266 d
 | ACCIÓ | 6 |
 | SPRI | 6 |
 
-Los identificadores y resúmenes corresponden al [catálogo utilizado en la evaluación](../docs/analysis/benchmarks/regional/catalogue.jsonl). Para distribuir la copia se recalcularon con EmbeddingGemma los vectores antiguos de la BDNS, con 768 dimensiones. En 50 fragmentos de un PDF se recuperó la codificación de las letras y los espacios que la fuente del documento había desplazado al área de uso privado de Unicode. Se mantienen las predicciones y mediciones originales de los bancos de evaluación.
+Los identificadores y resúmenes corresponden al [catálogo utilizado en la evaluación](../evaluation/analysis/benchmarks/regional/catalogue.jsonl). Para distribuir la copia se recalcularon con EmbeddingGemma los vectores antiguos de la BDNS, con 768 dimensiones. En 50 fragmentos de un PDF se recuperó la codificación de las letras y los espacios que la fuente del documento había desplazado al área de uso privado de Unicode. Se mantienen las predicciones y mediciones originales de los bancos de evaluación.
 
 El cuestionario se generó sobre 387 condiciones. Las 26 condiciones incorporadas después siguen disponibles para evaluar el perfil, aunque carecen de preguntas asociadas en esta copia. Para generar otro cuestionario con el catálogo actual, ejecuta `docker compose run --rm --build questionnaire` desde la raíz. Esta operación utiliza Qwen y puede tardar en CPU.
 
