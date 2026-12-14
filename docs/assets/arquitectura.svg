@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="474" viewBox="0 0 1100 474">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#286b86"/></marker></defs>
+<path d="M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0 M2 12h20 M12 2c-6 5-6 15 0 20c6-5 6-15 0-20" transform="translate(20.0 17.0) scale(1.5)" fill="none" stroke="#006d75" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="194" y="43" text-anchor="middle" font-family="DejaVu Sans" font-size="24" fill="#122e60" font-weight="bold">Portales públicos</text>
+<path d="M170 67V140" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="17" y="142" width="306" height="138" rx="14" fill="#122e60" stroke="none" stroke-width="2"/>
+<text x="170" y="186" text-anchor="middle" font-family="DejaVu Sans" font-size="28" fill="#ffffff" font-weight="bold">Crawlstr</text>
+<text x="170" y="223" text-anchor="middle" font-family="DejaVu Sans" font-size="23" fill="#ffffff" font-weight="normal">Rastreo de listados</text>
+<text x="170" y="254" text-anchor="middle" font-family="DejaVu Sans" font-size="23" fill="#ffffff" font-weight="normal">y extracción de datos</text>
+<path d="M170 281V359" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="9 7"/>
+<path d="M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0 M4 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2" transform="translate(818.0 17.0) scale(1.5)" fill="none" stroke="#006d75" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="954" y="43" text-anchor="middle" font-family="DejaVu Sans" font-size="24" fill="#122e60" font-weight="bold">Solicitante</text>
+<path d="M930 67V140" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<rect x="777" y="142" width="306" height="138" rx="14" fill="#122e60" stroke="none" stroke-width="2"/>
+<text x="930" y="186" text-anchor="middle" font-family="DejaVu Sans" font-size="28" fill="#ffffff" font-weight="bold">Funding Agent</text>
+<text x="930" y="223" text-anchor="middle" font-family="DejaVu Sans" font-size="23" fill="#ffffff" font-weight="normal">Recomendación y</text>
+<text x="930" y="254" text-anchor="middle" font-family="DejaVu Sans" font-size="23" fill="#ffffff" font-weight="normal">consulta de ayudas</text>
+<path d="M930 281V359" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="9 7"/>
+<path d="M395 108v186a155.0 24 0 0 0 310 0V108Z" fill="#def5f1" stroke="#006d75" stroke-width="2.5"/>
+<ellipse cx="550.0" cy="108" rx="155.0" ry="24" fill="#9ae2da" stroke="#006d75" stroke-width="2.5"/>
+<text x="550" y="176" text-anchor="middle" font-family="DejaVu Sans" font-size="28" fill="#006d75" font-weight="bold">PostgreSQL</text>
+<text x="550" y="207" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#006d75" font-weight="normal">con pgvector</text>
+<text x="550" y="249" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">Catálogo, evidencias</text>
+<text x="550" y="278" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">y cuestionario</text>
+<path d="M324 211H392" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M708 211H775" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<rect x="17" y="361" width="1066" height="106" rx="14" fill="#eaf2fc" stroke="none" stroke-width="2"/>
+<text x="550" y="403" text-anchor="middle" font-family="DejaVu Sans" font-size="25" fill="#122e60" font-weight="bold">Servicios de inferencia compartidos</text>
+<text x="550" y="442" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">Decisión, generación de texto, representación vectorial y extracción de entidades</text>
+</svg>

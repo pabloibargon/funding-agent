@@ -4,9 +4,9 @@ Una convocatoria puede anunciarse en una tarjeta de resultados, precisar los des
 
 Se han desarrollado dos componentes en Python. Crawlstr identifica colecciones en el navegador, organiza fichas y documentos y extrae evidencias con su procedencia. Funding Agent compara las oportunidades con el perfil de una entidad, solicita información adicional cuando quedan requisitos por resolver y comprueba las citas que acompañan a cada respuesta.
 
-La evaluación combina casos bilingües de contenido ficticio, trazas de tres registros con documentación europea y pruebas de la aplicación. En 24 casos de extracción, la agrupación y el filtrado elevan la medida F1 por hecho del 66,7 % al 75,4 %. Los criterios de elegibilidad alcanzan el 85,7 %, frente al 44,4 % de las intensidades de ayuda. En los documentos europeos, seguir los enlaces de las secciones cambia qué textos se recuperan y permite estudiar cuánto material comparten las convocatorias. En el piloto de consulta, el sistema respondió a tres de las cuatro preguntas con evidencia y se abstuvo en las cuatro sin respaldo.
+En 96 consultas en castellano, inglés, catalán y euskera sobre 494 resúmenes, el método vectorial situó la referencia en primer lugar en 73 casos, frente a 39 con BM25. En una comparación equilibrada entre seis fuentes, las cifras fueron 43 y 19 aciertos en 72 búsquedas. Al proporcionar los pasajes de referencia, el extractor recuperó las 31 oraciones pertinentes y el filtrado conservó 24. La valoración de elegibilidad acertó en 24 de 48 casos. El sistema se abstuvo en diez de las doce preguntas sin respaldo. Una respuesta invirtió el sentido de un umbral a pesar de citar el texto correcto. La decisión de participar requiere comprobar las condiciones originales.
 
-*Palabras clave* · Financiación pública, sistemas multiagente, extracción de información, recomendación, generación aumentada por recuperación.
+*Palabras clave* #text("-") Financiación pública, sistemas multiagente, recuperación de información.
 
 #heading(numbering: none, outlined: false)[Abstract]
 #set text(lang: "en", region: "gb")
@@ -14,6 +14,6 @@ A funding opportunity may appear in a results list, describe eligible applicants
 
 Two Python components implement the workflow. Crawlstr identifies collections in a browser, organises web pages and documents, and extracts statements with their provenance. Funding Agent compares opportunities against an applicant profile, requests further details to resolve outstanding conditions and checks the quotations supplied with each answer.
 
-The evaluation combines fictional bilingual examples, processing traces from three records linked to European funding documents and application tests. Across 24 extraction cases, grouping and filtering raise fact-level F1 from 66.7% to 75.4%. Eligibility criteria reach 85.7%, while funding rates reach 44.4%. In the European records, following links from selected sections changes which passages are retrieved and reveals how much text different opportunities share. In a question-answering pilot, the system answered three of four questions with supporting evidence and abstained on all four unsupported questions.
+Across 96 queries in Spanish, English, Catalan and Basque over 494 summaries, vector retrieval ranked the target first in 73 cases, compared with 39 for BM25. In a separate comparison with equal representation from six sources, the two methods ranked the target first in 43 and 19 of 72 searches, respectively. Given the reference passages, the extractor retrieved all 31 relevant sentences and the filters retained 24. The eligibility assessor classified 24 of 48 cases correctly. The system abstained on ten of twelve questions with no supporting evidence. One answer reversed a threshold despite quoting the correct passage. Applicants still need to check the original terms before deciding whether to apply.
 
-*Keywords* · Public funding, multi-agent systems, information extraction, recommendation, retrieval-augmented generation.
+*Keywords* #text("-") Public funding, multi-agent systems, information retrieval.

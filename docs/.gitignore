@@ -1,0 +1,6 @@
+# Compiled documents
+*.pdf
+
+# Local template archive and page previews
+TFM_Plantilla_*.zip
+main-*_*.png

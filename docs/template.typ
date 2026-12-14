@@ -40,58 +40,30 @@
   set text(region: "es", lang: "es", font: "Arial", fill: marine, size: 11pt)
   set heading(numbering: "1.1.1")
 
-  let day = datetime(
-    year: 2024,
-    month: 5,
-    day: 31,
-  )
-
-  set page(
-    paper: "a4",
-    margin: (top: 1.5cm, bottom: 1.5cm, x: 1.2cm),
-  )
-
-  rect(width: 100%, fill: aqua, [
-    #set par(leading: 20pt)
-    #v(20pt)
-    #text(font: "Arial", size: 53pt, weight: "bold", fill: marine, subject)
-    #v(10pt)
-    #text(font: "Arial", size: 32pt, fill: marine, title)
-    #v(10pt)
-    #text(font: "Arial", size: 22pt, fill: marine, subtitle)
-    #v(10pt)
-  ])
-
-  v(15pt)
-
+  set page(paper: "a4", margin: (x: 2cm, y: 2cm))
   grid(
-    columns: (35%, 1fr),
-    rows: auto,
-    gutter: 30pt,
-    block(height: 1fr)[
-      #rect(width: 100%, height: 1fr, fill: aqua, inset: 0pt)[
-        #align(right, [
-          #image("template/assets/logo.svg", width: 75%)
-        ])
-      ]
-      #text(font: "Georgia", size: 20pt, fill: marine, [
-        Universitat Oberta de Catalunya
-      ])
-      #v(10pt)
-      #rect(width: 100%, height: 5pt, fill: aqua, inset: 0pt)
+    columns: (88pt, 1fr), gutter: 15pt, align: horizon,
+    rect(fill: aqua, width: 88pt, height: 67pt, inset: 9pt)[
+      #image("template/assets/logo.svg", width: 100%)
     ],
-    rect(width: 100%, height: 1fr, fill: rgb("F0F0F0"), inset: 10pt)[
-      #v(10pt)
-      #text(font: "Arial", size: 28pt, weight: "bold", fill: marine, [
-        #author
-      ])
-      #v(20pt)
-      #text(font: "Arial", size: 18pt, fill: marine, [
-        #format-date(date)
-      ])
-    ],
+    stack(spacing: 5pt,
+      text(size: 17pt, weight: "bold")[Universitat Oberta de Catalunya],
+      text(size: 14pt, subject),
+    ),
   )
-
+  v(2cm)
+  rect(width: 100%, fill: aqua, inset: (x: 20pt, y: 27pt))[
+    #set par(leading: 0.62em, justify: false)
+    #text(size: 15pt, weight: "bold", subtitle)
+    #v(17pt)
+    #text(size: 32pt, weight: "bold", hyphenate: false, title)
+  ]
+  v(1fr)
+  line(length: 100%, stroke: 2pt + aqua)
+  v(12pt)
+  text(size: 23pt, weight: "bold", author)
+  v(9pt)
+  text(size: 14pt, lower(format-date(date)))
   pagebreak()
 
   set page(
@@ -158,7 +130,7 @@
   )
 
   set par(justify: true)
-  set cite(style: "apa")
+  set cite(style: "ieee")
   set image(width: 75%)
   set text(region: region, lang: lang)
 

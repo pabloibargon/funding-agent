@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="488" viewBox="0 0 1100 488">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#286b86"/></marker></defs>
+<rect x="26" y="10" width="508" height="296" rx="14" fill="#eaf2fc" stroke="none" stroke-width="2"/>
+<rect x="26" y="10" width="508" height="78" rx="14" fill="#122e60" stroke="none" stroke-width="2"/>
+<rect x="26" y="61" width="508" height="27" rx="0" fill="#122e60" stroke="none" stroke-width="2"/>
+<path d="M8 5h13M8 12h13M8 19h13 M3 5h.3 M3 12h.3 M3 19h.3" transform="translate(52.0 31.0) scale(1.5)" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="298" y="58" text-anchor="middle" font-family="DejaVu Sans" font-size="25" fill="#ffffff" font-weight="bold">Resúmenes del portal</text>
+<text x="280" y="136" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">Proponer etiquetas con el generador</text>
+<path d="M280 148v29" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="280" y="205" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">Evaluar el esquema en la muestra</text>
+<path d="M280 217v29" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="280" y="274" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">Extraer valores y posiciones con GLiNER</text>
+<rect x="566" y="10" width="508" height="296" rx="14" fill="#def5f1" stroke="none" stroke-width="2"/>
+<rect x="566" y="10" width="508" height="78" rx="14" fill="#006d75" stroke="none" stroke-width="2"/>
+<rect x="566" y="61" width="508" height="27" rx="0" fill="#006d75" stroke="none" stroke-width="2"/>
+<path d="M5 2h9l5 5v15H5Z M14 2v6h5 M9 12h6 M9 16h6" transform="translate(592.0 31.0) scale(1.5)" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="838" y="58" text-anchor="middle" font-family="DejaVu Sans" font-size="25" fill="#ffffff" font-weight="bold">Fichas y anexos</text>
+<text x="820" y="136" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">Buscar fragmentos por similitud</text>
+<path d="M820 148v29" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="820" y="205" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">Localizar los pasajes pertinentes</text>
+<path d="M820 217v29" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="820" y="274" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">Eliminar duplicados y filtrar por relevancia</text>
+<path d="M280 307V334Q280 351 297 351H407Q424 351 424 368V386" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M820 307V334Q820 351 803 351H693Q676 351 676 368V386" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="234" y="388" width="632" height="94" rx="47" fill="#122e60" stroke="none" stroke-width="2"/>
+<text x="550" y="426" text-anchor="middle" font-family="DejaVu Sans" font-size="25" fill="#ffffff" font-weight="bold">Metadatos del registro</text>
+<text x="550" y="460" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#ffffff" font-weight="normal">Campos descubiertos y evidencias con su fuente</text>
+</svg>

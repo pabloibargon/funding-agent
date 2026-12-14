@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#286b86"/></marker></defs>
+<rect x="20" y="15" width="500" height="94" rx="14" fill="#122e60" stroke="none" stroke-width="2"/>
+<text x="270" y="53" text-anchor="middle" font-family="DejaVu Sans" font-size="25" fill="#ffffff" font-weight="bold">Descripción del solicitante</text>
+<text x="270" y="86" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#ffffff" font-weight="normal">Actividad, proyectos e intereses</text>
+<rect x="580" y="15" width="500" height="94" rx="14" fill="#006d75" stroke="none" stroke-width="2"/>
+<text x="830" y="53" text-anchor="middle" font-family="DejaVu Sans" font-size="25" fill="#ffffff" font-weight="bold">Respuestas al cuestionario</text>
+<text x="830" y="86" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#ffffff" font-weight="normal">Características de la entidad y el proyecto</text>
+<path d="M270 110V155" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M830 110V270" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="20" y="157" width="500" height="110" rx="14" fill="#eaf2fc" stroke="none" stroke-width="2"/>
+<text x="270" y="199" text-anchor="middle" font-family="DejaVu Sans" font-size="25" fill="#122e60" font-weight="bold">Recuperación semántica</text>
+<text x="270" y="239" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">Descripción y resúmenes - hasta 100</text>
+<path d="M270 268V314" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M520 212H545V330H578" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M270 110V126H550V299H578" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="20" y="316" width="500" height="110" rx="14" fill="#eaf2fc" stroke="none" stroke-width="2"/>
+<text x="270" y="357" text-anchor="middle" font-family="DejaVu Sans" font-size="25" fill="#122e60" font-weight="bold">Afinidad semántica</text>
+<text x="270" y="397" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">Distancia coseno transformada en A</text>
+<rect x="580" y="273" width="500" height="153" rx="14" fill="#def5f1" stroke="none" stroke-width="2"/>
+<text x="830" y="313" text-anchor="middle" font-family="DejaVu Sans" font-size="25" fill="#006d75" font-weight="bold">Evaluación de elegibilidad</text>
+<text x="830" y="349" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">Perfil y condiciones de cada candidato</text>
+<text x="830" y="388" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">Estado y puntuación de elegibilidad E</text>
+<path d="M270 427V468H410V508" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M830 427V468H690V508" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="240" y="510" width="620" height="100" rx="20" fill="#122e60" stroke="none" stroke-width="2"/>
+<text x="550" y="550" text-anchor="middle" font-family="DejaVu Sans" font-size="25" fill="#ffffff" font-weight="bold">Ordenación y presentación</text>
+<text x="550" y="588" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#ffffff" font-weight="normal">Combinar A y E - ocultar incompatibilidades</text>
+</svg>

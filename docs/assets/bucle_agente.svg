@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="581" viewBox="0 0 1100 581">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#286b86"/></marker></defs>
+<rect x="61" y="62" width="228" height="76" rx="38" fill="#122e60" stroke="none" stroke-width="2"/>
+<text x="175" y="108" text-anchor="middle" font-family="DejaVu Sans" font-size="25" fill="#ffffff" font-weight="bold">Inicio</text>
+<path d="M290 100H384" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M550 9l163 91-163 91-163-91Z" stroke="#006d75" fill="#def5f1" stroke-width="2.5"/>
+<text x="550" y="95" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#006d75" font-weight="bold">¿Objetivo</text>
+<text x="550" y="123" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#006d75" font-weight="bold">cumplido?</text>
+<path d="M715 100H777" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="746" y="82" text-anchor="middle" font-family="DejaVu Sans" font-size="21" fill="#006d75" font-weight="bold">Sí</text>
+<rect x="779" y="60" width="292" height="80" rx="40" fill="#006d75" stroke="none" stroke-width="2"/>
+<path d="M4 13l5 5L20 6" transform="translate(800.5 84.5) scale(1.2916666666666667)" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="944" y="108" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#ffffff" font-weight="bold">Objetivo logrado</text>
+<path d="M550 193V239" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="581" y="222" text-anchor="middle" font-family="DejaVu Sans" font-size="21" fill="#925010" font-weight="bold">No</text>
+<rect x="410" y="241" width="280" height="96" rx="5" fill="#eaf2fc" stroke="none" stroke-width="2"/>
+<rect x="410" y="241" width="6" height="96" rx="2" fill="#4779b7" stroke="none" stroke-width="2"/>
+<text x="553" y="283" text-anchor="middle" font-family="DejaVu Sans" font-size="23" fill="#122e60" font-weight="bold">Revisar el estado</text>
+<text x="553" y="314" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">y las acciones</text>
+<path d="M550 338V386" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M550 389l163 91-163 91-163-91Z" stroke="#006d75" fill="#def5f1" stroke-width="2.5"/>
+<text x="550" y="475" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#006d75" font-weight="bold">¿Quedan pasos</text>
+<text x="550" y="503" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#006d75" font-weight="bold">y acciones?</text>
+<path d="M715 480H777" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="746" y="462" text-anchor="middle" font-family="DejaVu Sans" font-size="21" fill="#925010" font-weight="bold">No</text>
+<rect x="779" y="440" width="292" height="80" rx="40" fill="#fff2dd" stroke="none" stroke-width="2"/>
+<path d="M9 2h6l7 7v6l-7 7H9l-7-7V9Z M8 12h8" transform="translate(800.5 464.5) scale(1.2916666666666667)" fill="none" stroke="#925010" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="944" y="488" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#925010" font-weight="bold">Fin sin éxito</text>
+<path d="M385 480H317" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="351" y="462" text-anchor="middle" font-family="DejaVu Sans" font-size="21" fill="#006d75" font-weight="bold">Sí</text>
+<rect x="35" y="432" width="280" height="96" rx="5" fill="#eaf2fc" stroke="none" stroke-width="2"/>
+<rect x="35" y="432" width="6" height="96" rx="2" fill="#4779b7" stroke="none" stroke-width="2"/>
+<text x="178" y="474" text-anchor="middle" font-family="DejaVu Sans" font-size="23" fill="#122e60" font-weight="bold">Elegir y ejecutar</text>
+<text x="178" y="505" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">una acción</text>
+<path d="M175 431V339" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="35" y="241" width="280" height="96" rx="5" fill="#eaf2fc" stroke="none" stroke-width="2"/>
+<rect x="35" y="241" width="6" height="96" rx="2" fill="#4779b7" stroke="none" stroke-width="2"/>
+<text x="178" y="283" text-anchor="middle" font-family="DejaVu Sans" font-size="23" fill="#122e60" font-weight="bold">Registrar intento</text>
+<text x="178" y="314" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">y posibles errores</text>
+<path d="M175 240V211Q175 191 195 191H320Q340 191 340 171V100" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round"/>
+<rect x="334" y="94" width="12" height="12" rx="6" fill="#286b86" stroke="none" stroke-width="2"/>
+</svg>

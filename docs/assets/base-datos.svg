@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="823" viewBox="0 0 1200 823">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#286b86"/></marker></defs>
+<rect x="10" y="10" width="354" height="248" rx="10" fill="#ffffff" stroke="#abc4d8" stroke-width="2"/>
+<rect x="10" y="10" width="354" height="48" rx="10" fill="#122e60" stroke="none" stroke-width="2"/>
+<rect x="10" y="34" width="354" height="24" rx="0" fill="#122e60" stroke="none" stroke-width="2"/>
+<text x="26" y="42" text-anchor="start" font-family="DejaVu Sans" font-size="23" fill="#ffffff" font-weight="bold">records</text>
+<text x="24" y="84" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">id</text>
+<text x="350" y="84" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">bigint</text>
+<text x="225" y="84" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">PK</text>
+<rect x="12" y="93" width="350" height="32" rx="0" fill="#f0f6fb" stroke="none" stroke-width="2"/>
+<text x="24" y="116" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">source_url</text>
+<text x="350" y="116" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">text</text>
+<text x="24" y="148" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">detail_page_url</text>
+<text x="350" y="148" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">text</text>
+<rect x="12" y="157" width="350" height="32" rx="0" fill="#f0f6fb" stroke="none" stroke-width="2"/>
+<text x="24" y="180" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">summary</text>
+<text x="350" y="180" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">text</text>
+<text x="24" y="212" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">summary_embedding</text>
+<text x="350" y="212" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">vector(d)</text>
+<rect x="12" y="221" width="350" height="32" rx="0" fill="#f0f6fb" stroke="none" stroke-width="2"/>
+<text x="24" y="244" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">metadata</text>
+<text x="350" y="244" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">jsonb</text>
+<rect x="423" y="10" width="354" height="280" rx="10" fill="#ffffff" stroke="#abc4d8" stroke-width="2"/>
+<rect x="423" y="10" width="354" height="48" rx="10" fill="#122e60" stroke="none" stroke-width="2"/>
+<rect x="423" y="34" width="354" height="24" rx="0" fill="#122e60" stroke="none" stroke-width="2"/>
+<text x="439" y="42" text-anchor="start" font-family="DejaVu Sans" font-size="23" fill="#ffffff" font-weight="bold">detail_sections</text>
+<text x="437" y="84" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">id</text>
+<text x="763" y="84" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">bigint</text>
+<text x="638" y="84" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">PK</text>
+<rect x="425" y="93" width="350" height="32" rx="0" fill="#f0f6fb" stroke="none" stroke-width="2"/>
+<text x="437" y="116" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">record_id</text>
+<text x="763" y="116" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">bigint</text>
+<text x="638" y="116" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">FK</text>
+<text x="437" y="148" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">heading</text>
+<text x="763" y="148" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">text</text>
+<rect x="425" y="157" width="350" height="32" rx="0" fill="#f0f6fb" stroke="none" stroke-width="2"/>
+<text x="437" y="180" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">level</text>
+<text x="763" y="180" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">smallint</text>
+<text x="437" y="212" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">anchor</text>
+<text x="763" y="212" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">text</text>
+<rect x="425" y="221" width="350" height="32" rx="0" fill="#f0f6fb" stroke="none" stroke-width="2"/>
+<text x="437" y="244" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">parent_id</text>
+<text x="763" y="244" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">bigint</text>
+<text x="638" y="244" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">FK</text>
+<text x="437" y="276" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">ordinal</text>
+<text x="763" y="276" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">integer</text>
+<rect x="836" y="211" width="354" height="216" rx="10" fill="#ffffff" stroke="#abc4d8" stroke-width="2"/>
+<rect x="836" y="211" width="354" height="48" rx="10" fill="#122e60" stroke="none" stroke-width="2"/>
+<rect x="836" y="235" width="354" height="24" rx="0" fill="#122e60" stroke="none" stroke-width="2"/>
+<text x="852" y="243" text-anchor="start" font-family="DejaVu Sans" font-size="23" fill="#ffffff" font-weight="bold">documents</text>
+<text x="850" y="285" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">id</text>
+<text x="1176" y="285" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">bigint</text>
+<text x="1051" y="285" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">PK</text>
+<rect x="838" y="294" width="350" height="32" rx="0" fill="#f0f6fb" stroke="none" stroke-width="2"/>
+<text x="850" y="317" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">digest</text>
+<text x="1176" y="317" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">text</text>
+<text x="1051" y="317" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">UQ</text>
+<text x="850" y="349" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">url</text>
+<text x="1176" y="349" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">text</text>
+<rect x="838" y="358" width="350" height="32" rx="0" fill="#f0f6fb" stroke="none" stroke-width="2"/>
+<text x="850" y="381" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">title</text>
+<text x="1176" y="381" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">text</text>
+<text x="850" y="413" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">format</text>
+<text x="1176" y="413" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">text</text>
+<rect x="836" y="10" width="354" height="120" rx="10" fill="#ffffff" stroke="#abc4d8" stroke-width="2"/>
+<rect x="836" y="10" width="354" height="48" rx="10" fill="#006d75" stroke="none" stroke-width="2"/>
+<rect x="836" y="34" width="354" height="24" rx="0" fill="#006d75" stroke="none" stroke-width="2"/>
+<text x="852" y="42" text-anchor="start" font-family="DejaVu Sans" font-size="23" fill="#ffffff" font-weight="bold">section_document</text>
+<text x="850" y="84" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">section_id</text>
+<text x="1176" y="84" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">bigint</text>
+<text x="1051" y="84" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">PK FK</text>
+<rect x="838" y="93" width="350" height="32" rx="0" fill="#f0f6fb" stroke="none" stroke-width="2"/>
+<text x="850" y="116" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">document_id</text>
+<text x="1176" y="116" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">bigint</text>
+<text x="1051" y="116" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">PK FK</text>
+<rect x="423" y="570" width="354" height="152" rx="10" fill="#ffffff" stroke="#abc4d8" stroke-width="2"/>
+<rect x="423" y="570" width="354" height="48" rx="10" fill="#122e60" stroke="none" stroke-width="2"/>
+<rect x="423" y="594" width="354" height="24" rx="0" fill="#122e60" stroke="none" stroke-width="2"/>
+<text x="439" y="602" text-anchor="start" font-family="DejaVu Sans" font-size="23" fill="#ffffff" font-weight="bold">content_chunk</text>
+<text x="437" y="644" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">id</text>
+<text x="763" y="644" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">bigint</text>
+<text x="638" y="644" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">PK</text>
+<rect x="425" y="653" width="350" height="32" rx="0" fill="#f0f6fb" stroke="none" stroke-width="2"/>
+<text x="437" y="676" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">text</text>
+<text x="763" y="676" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">text</text>
+<text x="437" y="708" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">embedding</text>
+<text x="763" y="708" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">vector(d)</text>
+<rect x="10" y="390" width="354" height="152" rx="10" fill="#ffffff" stroke="#abc4d8" stroke-width="2"/>
+<rect x="10" y="390" width="354" height="48" rx="10" fill="#006d75" stroke="none" stroke-width="2"/>
+<rect x="10" y="414" width="354" height="24" rx="0" fill="#006d75" stroke="none" stroke-width="2"/>
+<text x="26" y="422" text-anchor="start" font-family="DejaVu Sans" font-size="23" fill="#ffffff" font-weight="bold">section_chunk</text>
+<text x="24" y="464" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">section_id</text>
+<text x="350" y="464" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">bigint</text>
+<text x="225" y="464" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">PK FK</text>
+<rect x="12" y="473" width="350" height="32" rx="0" fill="#f0f6fb" stroke="none" stroke-width="2"/>
+<text x="24" y="496" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">chunk_id</text>
+<text x="350" y="496" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">bigint</text>
+<text x="225" y="496" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">FK</text>
+<text x="24" y="528" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">ordinal</text>
+<text x="350" y="528" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">integer</text>
+<text x="225" y="528" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">PK</text>
+<rect x="836" y="506" width="354" height="216" rx="10" fill="#ffffff" stroke="#abc4d8" stroke-width="2"/>
+<rect x="836" y="506" width="354" height="48" rx="10" fill="#006d75" stroke="none" stroke-width="2"/>
+<rect x="836" y="530" width="354" height="24" rx="0" fill="#006d75" stroke="none" stroke-width="2"/>
+<text x="852" y="538" text-anchor="start" font-family="DejaVu Sans" font-size="23" fill="#ffffff" font-weight="bold">document_chunk</text>
+<text x="850" y="580" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">document_id</text>
+<text x="1176" y="580" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">bigint</text>
+<text x="1051" y="580" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">PK FK</text>
+<rect x="838" y="589" width="350" height="32" rx="0" fill="#f0f6fb" stroke="none" stroke-width="2"/>
+<text x="850" y="612" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">chunk_id</text>
+<text x="1176" y="612" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">bigint</text>
+<text x="1051" y="612" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">FK</text>
+<text x="850" y="644" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">page_start</text>
+<text x="1176" y="644" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">integer</text>
+<rect x="838" y="653" width="350" height="32" rx="0" fill="#f0f6fb" stroke="none" stroke-width="2"/>
+<text x="850" y="676" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">page_end</text>
+<text x="1176" y="676" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">integer</text>
+<text x="850" y="708" text-anchor="start" font-family="DejaVu Sans" font-size="19" fill="#203b54" font-weight="normal">ordinal</text>
+<text x="1176" y="708" text-anchor="end" font-family="DejaVu Sans" font-size="19" fill="#286b86" font-weight="normal">integer</text>
+<text x="1051" y="708" text-anchor="middle" font-family="DejaVu Sans" font-size="17" fill="#006d75" font-weight="bold">PK</text>
+<path d="M422 116H366" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M835 84H779" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1013 131V209" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M530 291V346H806V244H779" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="665" y="333" text-anchor="middle" font-family="DejaVu Sans" font-size="20" fill="#286b86" font-weight="normal">parent_id → id</text>
+<path d="M187 389V319H466V293" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M365 496H394V644H421" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M835 612H806V644H779" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1013 505V429" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M32 600v87a43.0 12 0 0 0 86 0V600Z" fill="#def5f1" stroke="#006d75" stroke-width="2.5"/>
+<ellipse cx="75.0" cy="600" rx="43.0" ry="12" fill="#9ae2da" stroke="#006d75" stroke-width="2.5"/>
+<text x="145" y="637" text-anchor="start" font-family="DejaVu Sans" font-size="24" fill="#122e60" font-weight="bold">PostgreSQL</text>
+<text x="145" y="669" text-anchor="start" font-family="DejaVu Sans" font-size="22" fill="#006d75" font-weight="normal">con pgvector</text>
+<rect x="64" y="740" width="52" height="36" rx="7" fill="#def5f1" stroke="none" stroke-width="2"/>
+<text x="90" y="765" text-anchor="middle" font-family="DejaVu Sans" font-size="20" fill="#006d75" font-weight="bold">PK</text>
+<text x="128" y="765" text-anchor="start" font-family="DejaVu Sans" font-size="21" fill="#122e60" font-weight="normal">Clave primaria</text>
+<rect x="338" y="740" width="52" height="36" rx="7" fill="#def5f1" stroke="none" stroke-width="2"/>
+<text x="364" y="765" text-anchor="middle" font-family="DejaVu Sans" font-size="20" fill="#006d75" font-weight="bold">FK</text>
+<text x="402" y="765" text-anchor="start" font-family="DejaVu Sans" font-size="21" fill="#122e60" font-weight="normal">Clave foránea</text>
+<rect x="609" y="740" width="52" height="36" rx="7" fill="#def5f1" stroke="none" stroke-width="2"/>
+<text x="635" y="765" text-anchor="middle" font-family="DejaVu Sans" font-size="20" fill="#006d75" font-weight="bold">UQ</text>
+<text x="673" y="765" text-anchor="start" font-family="DejaVu Sans" font-size="21" fill="#122e60" font-weight="normal">Valor único</text>
+<rect x="866" y="740" width="52" height="36" rx="7" fill="#def5f1" stroke="none" stroke-width="2"/>
+<text x="892" y="765" text-anchor="middle" font-family="DejaVu Sans" font-size="20" fill="#006d75" font-weight="bold">d</text>
+<text x="930" y="765" text-anchor="start" font-family="DejaVu Sans" font-size="21" fill="#122e60" font-weight="normal">Dimensión del vector</text>
+<text x="600" y="805" text-anchor="middle" font-family="DejaVu Sans" font-size="21" fill="#203b54" font-weight="normal">Las flechas apuntan a la tabla referenciada. Las cabeceras verdes indican tablas de asociación.</text>
+</svg>

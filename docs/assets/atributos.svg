@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="284" viewBox="0 0 1100 284">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#286b86"/></marker></defs>
+<rect x="3" y="6" width="246" height="165" rx="14" fill="#eaf2fc" stroke="#122e60" stroke-width="2"/>
+<text x="21" y="38" text-anchor="start" font-family="DejaVu Sans" font-size="20" fill="#122e60" font-weight="bold">01</text>
+<path d="M8 5h13M8 12h13M8 19h13 M3 5h.3 M3 12h.3 M3 19h.3" transform="translate(106.0 31.0) scale(1.6666666666666667)" fill="none" stroke="#122e60" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="126" y="106" text-anchor="middle" font-family="DejaVu Sans" font-size="23" fill="#122e60" font-weight="bold">Muestrear</text>
+<text x="126" y="140" text-anchor="middle" font-family="DejaVu Sans" font-size="20" fill="#203b54" font-weight="normal">Resúmenes</text>
+<path d="M249 89h33" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="285" y="6" width="246" height="165" rx="14" fill="#def5f1" stroke="#006d75" stroke-width="2"/>
+<text x="303" y="38" text-anchor="start" font-family="DejaVu Sans" font-size="20" fill="#006d75" font-weight="bold">02</text>
+<path d="M3 3h18v14H10l-6 5v-5H3Z M8 8h8 M8 12h5" transform="translate(388.0 31.0) scale(1.6666666666666667)" fill="none" stroke="#006d75" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="408" y="106" text-anchor="middle" font-family="DejaVu Sans" font-size="23" fill="#006d75" font-weight="bold">Proponer</text>
+<text x="408" y="140" text-anchor="middle" font-family="DejaVu Sans" font-size="20" fill="#203b54" font-weight="normal">Etiquetas</text>
+<path d="M531 89h33" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="567" y="6" width="246" height="165" rx="14" fill="#fff2dd" stroke="#925010" stroke-width="2"/>
+<text x="585" y="38" text-anchor="start" font-family="DejaVu Sans" font-size="20" fill="#925010" font-weight="bold">03</text>
+<path d="M4 13l5 5L20 6" transform="translate(670.0 31.0) scale(1.6666666666666667)" fill="none" stroke="#925010" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="690" y="106" text-anchor="middle" font-family="DejaVu Sans" font-size="23" fill="#925010" font-weight="bold">Validar</text>
+<text x="690" y="140" text-anchor="middle" font-family="DejaVu Sans" font-size="20" fill="#203b54" font-weight="normal">Soporte y solape</text>
+<path d="M813 89h33" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="849" y="6" width="246" height="165" rx="14" fill="#eaf2fc" stroke="#122e60" stroke-width="2"/>
+<text x="867" y="38" text-anchor="start" font-family="DejaVu Sans" font-size="20" fill="#122e60" font-weight="bold">04</text>
+<path d="M5 2h9l5 5v15H5Z M14 2v6h5 M9 12h6 M9 16h6" transform="translate(952.0 31.0) scale(1.6666666666666667)" fill="none" stroke="#122e60" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="972" y="106" text-anchor="middle" font-family="DejaVu Sans" font-size="23" fill="#122e60" font-weight="bold">Extraer</text>
+<text x="972" y="140" text-anchor="middle" font-family="DejaVu Sans" font-size="20" fill="#203b54" font-weight="normal">Campo e intervalo</text>
+<path d="M550 173v29" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="3" y="205" width="1092" height="70" rx="14" fill="#122e60" stroke="none" stroke-width="2"/>
+<text x="549" y="248" text-anchor="middle" font-family="DejaVu Sans" font-size="23" fill="#ffffff" font-weight="bold">Ejemplo de resultado   /   Presupuesto total   →   £5,000,000</text>
+</svg>
