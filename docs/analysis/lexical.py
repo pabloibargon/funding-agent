@@ -63,3 +63,32 @@ for label, same in [
         "ninguna coincidencia con el corpus",
         sum(r[3] == 0 for r in group),
     )
+
+# Compare both systems on the same sampled records. Keep the two languages
+# together and preserve the original source counts in every bootstrap sample.
+if __name__ == "__main__":
+    import random
+    import sys
+    from collections import defaultdict
+
+    if len(sys.argv) > 1:
+        predictions = [json.loads(s) for s in Path(sys.argv[1]).read_text().splitlines()]
+        ranks = {(r["id"], r["lang"]): r["rank"] for r in predictions if r["task"] == "retrieval"}
+        strata = defaultdict(list)
+        pairs = iter(results)
+        for row in corpus:
+            gains = {}
+            for lang in row["queries"]:
+                same, lexical_rank, *_ = next(pairs)
+                semantic_rank = ranks[row["id"], lang]
+                gains[same] = int(semantic_rank == 1) - int(lexical_rank == 1)
+            strata[row["source"]].append(gains)
+        rng = random.Random(20261214)
+        samples = []
+        for _ in range(10000):
+            sample = [g for group in strata.values() for g in rng.choices(group, k=len(group))]
+            samples.append([sum(g[same] for g in sample) / len(sample) for same in (True, False)])
+        for i, label in enumerate(["Mismo idioma", "Idiomas distintos"]):
+            values = sorted(s[i] for s in samples)
+            print(label, "diferencia R@1 en puntos porcentuales, percentiles 2,5 y 97,5",
+                  round(100 * values[249], 1), round(100 * values[9749], 1))

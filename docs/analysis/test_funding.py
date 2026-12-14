@@ -1,156 +1,59 @@
-"""Pruebas de la memoria con respuestas de modelo y almacén controladas."""
+"""Reproduce the published application checks using archived model outputs."""
 
+import json
 import unittest
-from unittest.mock import Mock
+from pathlib import Path
 
-from funding.config import Config
-from funding.eligibility import aggregate
-from funding.matching import evaluate
-from funding.qa import answer
+from funding.eligibility import Condition, interpret
+from funding.qa import source_quote
 
-
-def distribution(s, v, a, u):
-    return {"satisfied": s, "not_satisfied": v, "not_applicable": a, "undetermined": u}
+ROOT = Path(__file__).resolve().parents[2]
 
 
-class Ranking(unittest.TestCase):
-    def setUp(self):
-        self.config = Config.load()
-        self.client = Mock()
-
-    def compare(self, *rows):
-        records = []
-        for i, (distance, values) in enumerate(rows):
-            records.append(
-                {
-                    "id": i,
-                    "distance": distance,
-                    "metadata": {
-                        self.config.eligibility_field: [{"span": k} for k in values]
-                    },
-                }
-            )
-        probabilities = {k: v for _, values in rows for k, v in values.items()}
-        self.client.probabilities.side_effect = lambda state, *a, **kw: probabilities[
-            state["target"]["span"]
-        ]
-        return evaluate(records, {}, self.client, self.config)
-
-    def test_missing(self):
-        self.assertEqual(aggregate([]), ("uncertain", 0.0))
-
-    def test_inapplicable(self):
-        self.assertEqual(
-            aggregate(
-                [
-                    {
-                        "status": "not_applicable",
-                        "probabilities": distribution(0, 0, 1, 0),
-                    }
-                ]
-            ),
-            ("uncertain", 0.5),
-        )
-
-    def test_two_candidates(self):
-        first, second = self.compare(
-            (0.20, {"A": distribution(0.69, 0.1, 0.01, 0.20)}),
-            (0.40, {"B": distribution(0.90, 0.05, 0.02, 0.03)}),
-        )
-        self.assertEqual([first["id"], second["id"]], [1, 0])
-        self.assertEqual([first["status"], second["status"]], ["eligible", "uncertain"])
-        self.assertAlmostEqual(first["score"], 0.83)
-        self.assertAlmostEqual(second["score"], 0.80)
-
-    def test_violation(self):
-        (record,) = self.compare(
-            (
-                0,
-                {
-                    "A": distribution(0.9, 0.1, 0, 0),
-                    "B": distribution(0.1, 0.70, 0, 0.2),
-                },
-            )
-        )
-        self.assertEqual(record["status"], "ineligible")
-
-    def test_minimum(self):
-        (record,) = self.compare(
-            (
-                0.4,
-                {
-                    "A": distribution(0.9, 0.05, 0.02, 0.03),
-                    "B": distribution(0.70, 0.2, 0.02, 0.08),
-                },
-            )
-        )
-        self.assertEqual(record["status"], "eligible")
-        self.assertAlmostEqual(record["score"], 0.78)
+def rows(path):
+    return [json.loads(line) for line in (ROOT / path).read_text().splitlines()]
 
 
-class Verification(unittest.TestCase):
-    def setUp(self):
-        self.store, self.emb, self.gen, self.client = (Mock() for _ in range(4))
-        self.emb.embed.return_value = [[1.0, 0.0]]
-        self.store.search_chunks.return_value = [
-            {
-                "citation_id": "d",
-                "text": "Solo se admiten pymes.",
-                "url": "https://example.org/bases.pdf#old",
-                "page_start": 7,
-                "heading": "Bases",
-            }
-        ]
-        self.claim = {
-            "claim": "Se admiten únicamente pymes.",
-            "citation_id": "d",
-            "quote": "Solo se admiten pymes.",
-        }
-        self.client.probabilities.return_value = {
-            "supported": 0.70,
-            "unsupported": 0.30,
+class PublishedResults(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.predictions = rows("docs/analysis/benchmarks/funding-agent/predictions.jsonl")
+        cls.records = {
+            r["id"]: r for r in rows("funding-agent/benchmark/data/corpus.jsonl")
         }
 
-    def query(self, *claims):
-        self.gen.generate.return_value = {"claims": list(claims), "complete": True}
-        return answer(
-            self.store,
-            self.emb,
-            self.gen,
-            self.client,
-            Config.load(),
-            7,
-            "¿Quién puede solicitarla?",
-        )
+    def cases(self, task):
+        return [r for r in self.predictions if r["task"] == task]
 
-    def test_link(self):
-        (result,) = self.query(self.claim)
-        self.assertEqual(result["url"], "https://example.org/bases.pdf#page=7")
+    def test_decisions_from_archived_probabilities(self):
+        cases = self.cases("eligibility")
+        self.assertEqual(len(cases), 48)
+        for case in cases:
+            with self.subTest(case=case["id"]):
+                rule = Condition(case["id"], case["record_id"], {"span": case["condition"]})
+                decision = interpret(rule, case["probabilities"], 0.70)
+                self.assertEqual(decision["status"], case["predicted"])
 
-    def test_unknown_id(self):
-        self.assertEqual(self.query(dict(self.claim, citation_id="otro")), [])
+    def test_ranking_preserves_all_candidates(self):
+        cases = self.cases("matching")
+        self.assertEqual(len(cases), 16)
+        for case in cases:
+            with self.subTest(case=case["id"]):
+                self.assertCountEqual(case["semantic_ranking"], self.records.keys())
+                self.assertCountEqual(case["ranking"], self.records.keys())
+                ranked = sorted(case["results"], key=lambda r: (-r["score"], r["id"]))
+                self.assertEqual(case["ranking"], [r["id"] for r in ranked])
 
-    def test_wrong_quote(self):
-        self.assertEqual(self.query(dict(self.claim, quote="Se admiten pymes.")), [])
-        self.client.probabilities.assert_not_called()
-
-    def test_partial(self):
-        self.assertEqual(len(self.query(self.claim, dict(self.claim, claim="Otra afirmación", quote=""))), 1)
-
-    def test_threshold(self):
-        self.client.probabilities.return_value = {
-            "supported": 0.69,
-            "unsupported": 0.31,
-        }
-        self.assertEqual(self.query(self.claim), [])
-
-    def test_schema(self):
-        self.assertEqual(self.query(dict(self.claim, extra=True)), [])
-
-    def test_empty(self):
-        self.store.search_chunks.return_value = []
-        self.assertEqual(self.query(self.claim), [])
-        self.gen.generate.assert_not_called()
+    def test_quotes_belong_to_selected_summary(self):
+        cases = self.cases("qa")
+        self.assertEqual(len(cases), 24)
+        for case in cases:
+            with self.subTest(case=case["id"]):
+                record = self.records[case["record_id"]]
+                self.assertFalse(case["complete"] and not case["claims"])
+                for claim in case["claims"]:
+                    self.assertEqual(claim["url"], record["detail_page_url"] or record["source_url"])
+                    self.assertEqual(source_quote(record["summary"], claim["quote"]), claim["quote"])
 
 
 if __name__ == "__main__":

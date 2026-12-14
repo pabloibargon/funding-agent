@@ -1,8 +1,24 @@
-{"id": "qa-684", "record_id": 684, "question": "How much is available for research expenses?", "reference": "Up to £400,000 for research expenses."}
-{"id": "qa-687", "record_id": 687, "question": "What is the usual funding duration?", "reference": "Usually eight years, with qualifications for some disciplines and part-time work."}
-{"id": "qa-699", "record_id": 699, "question": "What is the maximum duration?", "reference": "Up to two years."}
-{"id": "qa-683", "record_id": 683, "question": "When does the call close?", "reference": "3 February 2027 at 11:00am UK time."}
-{"id": "qa-698", "record_id": 698, "question": "What is the total fund?", "reference": "£24,000,000."}
-{"id": "qa-700", "record_id": 700, "question": "Who can apply?", "reference": "UK registered organisations and charities."}
-{"id": "qa-684-unknown", "record_id": 684, "question": "What is the exact date of the next funding decision?", "reference": "The frozen summary does not state a date."}
-{"id": "qa-683-unknown", "record_id": 683, "question": "What is the maximum grant per individual project?", "reference": "The frozen summary states the total fund but not a per-project maximum."}
+{"id": "qa-684", "record_id": 684, "question": "How much is available for research expenses?", "reference": "Up to £400,000 for research expenses.", "answerable": true}
+{"id": "qa-687", "record_id": 687, "question": "What is the usual funding duration?", "reference": "Usually eight years, with qualifications for some disciplines and part-time work.", "answerable": true}
+{"id": "qa-699", "record_id": 699, "question": "What is the maximum duration?", "reference": "Up to two years.", "answerable": true}
+{"id": "qa-683", "record_id": 683, "question": "When does the call close?", "reference": "3 February 2027 at 11:00am UK time.", "answerable": true}
+{"id": "qa-698", "record_id": 698, "question": "What is the total fund?", "reference": "£24,000,000.", "answerable": true}
+{"id": "qa-700", "record_id": 700, "question": "Who can apply?", "reference": "UK registered organisations and charities.", "answerable": true}
+{"id": "qa-684-unknown", "record_id": 684, "question": "What is the exact date of the next funding decision?", "reference": "The frozen summary does not state a date.", "answerable": false}
+{"id": "qa-683-unknown", "record_id": 683, "question": "What is the maximum grant per individual project?", "reference": "The frozen summary states the total fund but not a per-project maximum.", "answerable": false}
+{"id": "qa-692-fact", "record_id": 692, "question": "What is the total fund?", "reference": "£32,000,000", "answerable": true}
+{"id": "qa-692-unknown", "record_id": 692, "question": "How many awards will be made?", "reference": "Not stated in the frozen summary.", "answerable": false}
+{"id": "qa-696-fact", "record_id": 696, "question": "What must research organisations provide?", "reference": "A clear plan to commercialise or spin out products.", "answerable": true}
+{"id": "qa-696-unknown", "record_id": 696, "question": "What is the total budget?", "reference": "Not stated in the frozen summary.", "answerable": false}
+{"id": "qa-697-fact", "record_id": 697, "question": "Which part of astronomy is covered?", "reference": "Solar system science.", "answerable": true}
+{"id": "qa-697-unknown", "record_id": 697, "question": "How many pages can the proposal contain?", "reference": "Not stated in the frozen summary.", "answerable": false}
+{"id": "qa-708-fact", "record_id": 708, "question": "What is the individual award amount?", "reference": "£240,000.", "answerable": true}
+{"id": "qa-708-unknown", "record_id": 708, "question": "What is the maximum project duration?", "reference": "Not stated in the frozen summary.", "answerable": false}
+{"id": "qa-714-fact", "record_id": 714, "question": "What is the award range?", "reference": "£75,000 to £250,000.", "answerable": true}
+{"id": "qa-714-unknown", "record_id": 714, "question": "What percentage of costs will be covered?", "reference": "Not stated in the frozen summary.", "answerable": false}
+{"id": "qa-715-fact", "record_id": 715, "question": "Which overseas partner is required?", "reference": "At least one Netherlands based business applying under the equivalent RVO programme.", "answerable": true}
+{"id": "qa-715-unknown", "record_id": 715, "question": "When will decisions be announced?", "reference": "Not stated in the frozen summary.", "answerable": false}
+{"id": "qa-684-fact", "record_id": 684, "question": "Are coapplicants accepted?", "reference": "No.", "answerable": true}
+{"id": "qa-699-fact", "record_id": 699, "question": "Where must the administering organisation be located?", "reference": "UK.", "answerable": true}
+{"id": "qa-683-fact", "record_id": 683, "question": "Who is the co-funder?", "reference": "Defra.", "answerable": true}
+{"id": "qa-700-fact", "record_id": 700, "question": "How long is the funding period?", "reference": "Three years, financial years 2027 to 2029.", "answerable": true}

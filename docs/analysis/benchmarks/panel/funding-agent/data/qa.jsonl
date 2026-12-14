@@ -1,0 +1,24 @@
+{"id": "12-known", "record_id": 12, "lang": "es", "question": "¿Cuál es el presupuesto total del certamen?", "reference": "1.000,00 €", "answerable": true}
+{"id": "12-unknown", "record_id": 12, "lang": "es", "question": "¿Qué resolución mínima deben tener las fotografías?", "reference": "", "answerable": false}
+{"id": "132-known", "record_id": 132, "lang": "es", "question": "¿Qué región de impacto figura en la convocatoria?", "reference": "ES703 - El Hierro", "answerable": true}
+{"id": "132-unknown", "record_id": 132, "lang": "es", "question": "¿Hay un máximo de visitas veterinarias por explotación?", "reference": "", "answerable": false}
+{"id": "683-known", "record_id": 683, "lang": "en", "question": "Who co-funds the scheme?", "reference": "The Department for Environment, Food and Rural Affairs (Defra)", "answerable": true}
+{"id": "683-unknown", "record_id": 683, "lang": "en", "question": "What is the minimum project duration?", "reference": "", "answerable": false}
+{"id": "698-known", "record_id": 698, "lang": "en", "question": "What is the application deadline?", "reference": "9 March 2027 at 4:00pm UK time", "answerable": true}
+{"id": "698-unknown", "record_id": 698, "lang": "en", "question": "How many investigators must sign the proposal?", "reference": "", "answerable": false}
+{"id": "684-known", "record_id": 684, "lang": "en", "question": "Are coapplicants allowed?", "reference": "No, coapplicants are not accepted.", "answerable": true}
+{"id": "684-unknown", "record_id": 684, "lang": "en", "question": "How many referees should I name?", "reference": "", "answerable": false}
+{"id": "687-known", "record_id": 687, "lang": "en", "question": "What annual expenditure typically triggers extra scrutiny, excluding salary?", "reference": "Above £250,000.", "answerable": true}
+{"id": "687-unknown", "record_id": 687, "lang": "en", "question": "What is the interview date?", "reference": "", "answerable": false}
+{"id": "781-known", "record_id": 781, "lang": "en", "question": "When does the call open?", "reference": "04 August 2027", "answerable": true}
+{"id": "781-unknown", "record_id": 781, "lang": "en", "question": "What is the minimum installed capacity in megawatts?", "reference": "", "answerable": false}
+{"id": "820-known", "record_id": 820, "lang": "en", "question": "What type of action is listed?", "reference": "HORIZON Research and Innovation Actions", "answerable": true}
+{"id": "820-unknown", "record_id": 820, "lang": "en", "question": "What is the required number of trial sites?", "reference": "", "answerable": false}
+{"id": "866-known", "record_id": 866, "lang": "ca", "question": "Quina antiguitat màxima pot tenir la startup quan demana l’ajut?", "reference": "18 mesos", "answerable": true}
+{"id": "866-unknown", "record_id": 866, "lang": "ca", "question": "Quants socis ha de tenir la startup?", "reference": "", "answerable": false}
+{"id": "867-known", "record_id": 867, "lang": "ca", "question": "Quin import màxim pot rebre cada empresa?", "reference": "30.000 euros", "answerable": true}
+{"id": "867-unknown", "record_id": 867, "lang": "ca", "question": "Quina és la data límit per presentar la sol·licitud?", "reference": "", "answerable": false}
+{"id": "858-known", "record_id": 858, "lang": "eu", "question": "Zein da dirulaguntzaren gehieneko zenbatekoa?", "reference": "30.000 €", "answerable": true}
+{"id": "858-unknown", "record_id": 858, "lang": "eu", "question": "Zein da eskaera aurkezteko azken eguna?", "reference": "", "answerable": false}
+{"id": "859-known", "record_id": 859, "lang": "eu", "question": "Zein da aholkularitza-zerbitzuen gehieneko ehunekoa?", "reference": "Aurrekontuaren % 25", "answerable": true}
+{"id": "859-unknown", "record_id": 859, "lang": "eu", "question": "Zenbat langile izan behar ditu gutxienez enpresak?", "reference": "", "answerable": false}
