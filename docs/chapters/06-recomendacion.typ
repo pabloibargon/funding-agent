@@ -1,29 +1,91 @@
-#import "../assets/figuras.typ": diagrama
+#import "../assets/figuras.typ": diagrama, ejemplo
 = Recomendación y consulta <motor>
 
 Funding Agent prepara las preguntas antes de que el solicitante inicie la sesión. Durante la búsqueda utiliza el perfil para ordenar las convocatorias y, cuando el usuario elige una, recupera los pasajes necesarios para responder a sus consultas.
 
 == Generación del cuestionario <cuestionario>
 
-¿Dónde está establecida la entidad? Una sola respuesta permite comprobar requisitos territoriales de varias convocatorias. El generador busca este tipo de preguntas y conserva el vínculo con las condiciones que motivaron cada una.
+Funding Agent parte de las condiciones de elegibilidad de todos los registros del catálogo. Como en el #link(<extraccion-atributos>)[descubrimiento de atributos del apartado 5.1], genera propuestas individuales, las compara y elimina redundancias. Aquí el objetivo es aprovechar una misma respuesta para evaluar varias condiciones.
 
-#diagrama("cuestionario", [Proceso de generación y consolidación del cuestionario.])
+*1. Descubrir atributos.* El generador procesa una vez cada texto distinto y propone hasta cinco atributos por condición. En esta ejecución propuso uno por texto, ya expresado como pregunta.
 
-El punto de partida son los grupos de evidencia del campo de elegibilidad configurado. Cada condición se identifica mediante una huella SHA-256 calculada a partir del identificador del registro y del grupo de evidencia completo. Esta identidad depende del contenido y no de la posición en una lista, que puede variar al actualizarse la ficha. Las condiciones con texto idéntico se procesan una sola vez en la etapa inicial, pero conservan las referencias a todas las convocatorias de las que proceden.
+#ejemplo([UKRI - condiciones de elegibilidad y atributos propuestos], [
+#table(columns: (52pt, 1fr, 1fr), inset: 5pt, stroke: none, fill: (_, y) => if y == 0 { rgb("#15516a") },
+  table.header([Registro], [Texto extraído], [Atributo propuesto]),
+  [680, 683], [This competition is open to collaborations only.],
+  [*A1* - Is the applicant a single entity or a collaboration of multiple entities?],
+  [700], [This competition is open to single applicants and collaborations.],
+  [*A2* - Is the applicant a single individual or part of a collaboration?],
+  [709], [To lead a collaborative project your organisation must be a UK registered business.],
+  [*A3* - Is the applicant a UK registered business?],
+)
+])
 
-La generación y consolidación de las preguntas sigue estas etapas:
+*2. Formular y validar preguntas.* El generador puntúa la calidad y la generalidad de cada pregunta de cero a tres. Las tres propuestas superaron el mínimo de dos puntos de calidad y conservaron su redacción original.
 
-1. *Descubrir atributos.* Para cada texto distinto, el generador propone hasta cinco hechos sobre el solicitante o su actividad que puedan cambiar la evaluación de la condición. Por ejemplo, una regla territorial puede dar lugar al atributo «ubicación de la entidad». Algunas condiciones no producen ningún atributo.
-2. *Formular y validar preguntas.* El generador examina cada propuesta junto con su condición de origen y formula una pregunta neutral e independiente. Asigna puntuaciones de calidad y generalidad de cero a tres. Se descartan las propuestas con calidad inferior a dos y las preguntas o etiquetas vacías. La respuesta debe tener la estructura y los identificadores esperados.
-3. *Reunir preguntas idénticas.* Las preguntas con la misma redacción, normalizada por mayúsculas, espacios y signo de interrogación final, se reúnen conservando sus vínculos con las condiciones originales.
-4. *Comparar y consolidar.* Se buscan preguntas relacionadas mediante sus etiquetas y vectores. El generador determina si sus respuestas son equivalentes, si una permite responder a la otra o si deben mantenerse separadas. Las preguntas consolidadas reúnen las referencias a sus condiciones.
-5. *Seleccionar preguntas generales.* Se eligen hasta cinco para el inicio de la sesión. Deben alcanzar la puntuación máxima de generalidad y estar vinculadas al menos a dos conjuntos distintos de condiciones. Se favorecen la calidad y la cobertura, y se penaliza el solapamiento con las preguntas ya elegidas. Las demás se conservan para el seguimiento.
+#ejemplo([Validación - extracto del registro de ejecución], [
+```text
+Accepted A1 (quality=3, broadness=2): Is the applicant a single entity or a
+collaboration of multiple entities?
+Accepted A2 (quality=3, broadness=2): Is the applicant a single individual
+or part of a collaboration?
+Accepted A3 (quality=3, broadness=2): Is the applicant a UK registered business?
+Accepted 3 attribute questions; 3 after exact deduplication
+```
+])
 
-La comparación del cuarto paso no se realiza entre todos los pares posibles. Para cada pregunta se seleccionan hasta tres vecinas, dando prioridad a las que comparten etiqueta y después a la similitud vectorial. También se comparan entre sí las candidatas preseleccionadas para el cuestionario inicial. La similitud propone pares para su revisión, pero no determina por sí sola la consolidación.
+#pagebreak(weak: true)
+*3. Comparar y consolidar preguntas.* Tras reunir las preguntas idénticas, Funding Agent selecciona hasta tres candidatas por pregunta según la etiqueta y la similitud vectorial. También compara entre sí las preseleccionadas para abrir el cuestionario. El modelo decide si las respuestas son equivalentes, si una permite contestar a la otra o si deben mantenerse separadas.
 
-La consolidación solo absorbe preguntas cubiertas *directamente* por la respuesta conservada. No se deducen relaciones transitivas: que una pregunta cubra a una segunda y esta a una tercera no basta, por sí solo, para fusionar las tres. Esta comprobación intenta evitar que se unan preguntas sobre entidades, funciones o periodos diferentes solo por tratar un tema parecido. La selección de preguntas generales se realiza primero sobre las candidatas y se repite tras la consolidación.
+#ejemplo([UKRI - comparación y consolidación de preguntas], [
+```json
+{
+  "P1": {"a": "A1", "b": "A2", "relation": "a_answers_b"},
+  "P2": {"a": "A1", "b": "A3", "relation": "separate"},
+  "P3": {"a": "A2", "b": "A3", "relation": "separate"}
+}
+```
 
-El cuestionario se sustituye en una transacción en el esquema `funding`. Una tabla conserva las condiciones, otra las preguntas y una tercera la relación de muchos a muchos entre ambas. La cobertura de una pregunta se calcula como el número de convocatorias distintas a las que está vinculada y se utiliza al ordenar preguntas de seguimiento. Conservar estas relaciones permite volver de una pregunta a las condiciones que puede ayudar a evaluar.
+El modelo determina que responder a A1 permite contestar también a A2 (@traza-consolidacion). Al consolidarlas, una sola pregunta permite evaluar la condición de participación individual o en colaboración en *tres registros* (680, 683 y 700). A3 se mantiene separada porque pregunta si la empresa está registrada en el Reino Unido.
+
+#figure(
+  block(width: 100%)[
+    #set text(size: 9pt, fill: rgb("#173753"))
+    #set par(justify: false, leading: 0.4em)
+    #let card(label, body, project: false) = {
+      let ink = if project { rgb("#854609") } else { rgb("#006b72") }
+      block(width: 100%, height: 100%, radius: 4pt, inset: 6pt,
+        fill: if project { rgb("#fff3df") } else { rgb("#e3f5f2") },
+        stroke: 0.7pt + ink,
+        align(center + horizon)[
+          #text(fill: ink, weight: "bold", label)
+          #v(4pt)
+          #body
+        ])
+    }
+    #let stage(title) = block(width: 100%, fill: rgb("#173753"), radius: 3pt,
+      inset: 5pt, text(weight: "bold", fill: white, title))
+    #stage[Preguntas aceptadas y registros de origen]
+    #grid(columns: (1fr, 1fr, 1fr), column-gutter: 5pt, rows: (76pt, 23pt, 58pt),
+      card([A1 - 680, 683], [Is the applicant a single entity or a collaboration of multiple entities?]),
+      card([A2 - 700], [Is the applicant a single individual or part of a collaboration?]),
+      card([A3 - 709], [Is the applicant a UK registered business?], project: true),
+      grid.cell(colspan: 2, align: center + horizon, text(fill: rgb("#006b72"), weight: "bold")[↓ A1 cubre A2 ↓]),
+      align(center + horizon, text(fill: rgb("#854609"), weight: "bold")[↓ Independiente]),
+      grid.cell(colspan: 2, card([A1 - 680, 683, 700], [Is the applicant a single entity or a collaboration of multiple entities?])),
+      card([A3 - 709], [Is the applicant a UK registered business?], project: true),
+    )
+  ],
+  kind: image,
+  caption: [Consolidación de las preguntas generadas a partir de cuatro condiciones de UKRI.],
+) <traza-consolidacion>
+])
+
+*4. Seleccionar las preguntas iniciales.* Funding Agent combina la generalidad que asigna el modelo con la cobertura de cada pregunta. Para optar al cuestionario inicial, una pregunta debe obtener tres puntos de generalidad y abarcar al menos dos conjuntos distintos de condiciones.
+
+La pregunta A1 cubre tres registros, pero dos comparten el mismo requisito. Al ordenar las candidatas, Funding Agent cuenta los conjuntos distintos de condiciones que cubre cada una. Así evita que la repetición de un requisito idéntico aumente su prioridad. También tiene en cuenta la calidad y penaliza el solapamiento con las preguntas ya elegidas.
+
+El sistema repite la selección tras consolidar las propuestas y conserva hasta cinco preguntas para el inicio de la sesión. Las demás quedan disponibles para el seguimiento.
 
 == Recuperación y evaluación del perfil <perfil>
 
@@ -39,6 +101,7 @@ El solicitante describe su proyecto y puede responder hasta cinco preguntas gene
 
 La primera selección delimita el alcance de la segunda. Una ayuda que queda fuera de las cien candidatas no llega a evaluarse, aunque la entidad cumpla todos sus requisitos.
 
+#pagebreak(weak: true)
 Por cada candidato se construye una tarea de decisión para cada condición. El grupo de menciones cubiertas acompaña a la evidencia representativa y las evaluaciones se distribuyen entre un máximo de ocho hilos de trabajo.
 
 #figure(table(
@@ -50,11 +113,11 @@ Por cada candidato se construye una tarea de decisión para cada condición. El 
   [Indeterminada], [Faltan datos de la entidad o contexto para decidir.],
 ), caption: [Estados que utiliza Funding Agent al contrastar cada condición.])
 
-El sistema adopta la opción más probable si alcanza 0,70. En caso contrario, el requisito queda indeterminado. Por ejemplo, si la cooperativa aún no sabe quién coordinará el consorcio, la cuestión sigue abierta.
+El sistema adopta la opción más probable si alcanza 0,70. En caso contrario, el requisito queda indeterminado.
 
 == Agregación y ordenación <orden>
 
-Para cada condición $i$ se suman las puntuaciones de cumplimiento y de inaplicabilidad. La menor de esas sumas expresa el apoyo que recibe la condición más débil del conjunto $I$.
+*Elegibilidad.* Para cada condición $i$ se suman las puntuaciones de cumplimiento y de inaplicabilidad. La menor de esas sumas expresa el apoyo que recibe la condición más débil del conjunto $I$.
 
 $ m = min_(i in I) (p_i ("cumplida") + p_i ("no aplicable")). $
 
@@ -66,9 +129,16 @@ La primera regla que se cumple determina el estado y la puntuación de elegibili
 + *Incierto.* Todas las condiciones son inaplicables. $E=min(m,0.5)$.
 + *Aparentemente elegible.* Se cumplen todos los requisitos aplicables. $E=m$.
 
-Sea $d$ la distancia coseno entre el resumen y la descripción del solicitante, y $w$ el peso de elegibilidad. La puntuación de ordenación es
+*Afinidad semántica.* La afinidad $A$ mide la proximidad temática entre la descripción del proyecto y el resumen de la convocatoria. Se calcula a partir de la distancia coseno $d$ entre sus vectores.
 
-$ A = max(0, min(1,1-d/2)), quad S = (1-w) A + w E. $
+$ A = 1 - d/2 $
+
+La similitud del coseno varía entre $-1$ y $1$. Como la distancia se obtiene restando esa similitud a la unidad, $d$ varía entre $0$ y $2$. Dividir por dos lleva la distancia a la misma escala de cero a uno que la elegibilidad. Restar el resultado a uno invierte el sentido de la escala para que una mayor proximidad reciba una puntuación más alta. Así, una distancia de 0,20 equivale a una afinidad de 0,90.
+
+#pagebreak(weak: true)
+*Puntuación final.* El peso $w$ determina cuánto influye la elegibilidad en el orden de las convocatorias.
+
+$ S = (1-w) A + w E $
 
 Con $w=0.25$, la afinidad pesa un 75 % y la elegibilidad un 25 %. Los empates se resuelven por identificador ascendente.
 
@@ -80,13 +150,15 @@ Con $w=0.25$, la afinidad pesa un 75 % y la elegibilidad un 25 %. Los empates se
   [B - Admisible según el perfil], [0,40], [0,80], [0,92], [0,92], [0,830],
 ), caption: [Ejemplo controlado de cambio de orden por el componente de elegibilidad.])
 
-En A, la opción más probable obtiene 0,69. Aunque la suma favorable llega a 0,70, la puntuación se limita a 0,50. B queda por delante. Como $S_B - S_A = -0.10 + 0.52 w$, el orden cambia cuando el peso supera aproximadamente 0,192.
-
 == Preguntas de seguimiento <seguimiento>
 
-La aplicación prioriza las preguntas que aclaran requisitos pendientes de más candidatas preliminarmente elegibles. Los empates se resuelven por cobertura general y luego por identificador ascendente. Se muestran hasta tres preguntas por ronda. Las preguntas se retiran tras mostrarlas, incluso si se dejan en blanco.
+Las preguntas generales del #link(<cuestionario>)[cuestionario inicial] permiten elaborar un primer perfil del solicitante. Una vez presentada la lista de convocatorias, el usuario puede afinar las recomendaciones respondiendo a preguntas de seguimiento. Su selección depende de los requisitos que quedan por aclarar en esa búsqueda.
 
-Cada respuesta permite revisar todas las candidatas iniciales, incluidas las ocultas. Cambiar la descripción inicia una búsqueda nueva.
++ *Identificar los requisitos pendientes.* Funding Agent revisa las convocatorias clasificadas como inciertas o preliminarmente elegibles. Para cada condición indeterminada, recupera las preguntas específicas que podrían resolverla.
++ *Priorizar las preguntas.* La aplicación muestra hasta tres por ronda. Da prioridad a las que pueden aclarar requisitos de más convocatorias de la lista. En caso de empate, favorece la pregunta con mayor cobertura en el catálogo y, por último, la de menor identificador.
++ *Actualizar las recomendaciones.* Si el usuario aporta algún dato nuevo, Funding Agent lo incorpora al perfil y vuelve a evaluar todas las candidatas iniciales, incluidas las ocultas. La afinidad semántica se mantiene porque la descripción del proyecto sigue siendo la misma. La nueva información puede cambiar la elegibilidad y, con ella, el orden y la visibilidad de las convocatorias.
+
+Al enviar la ronda, las preguntas que el usuario deja en blanco se retiran también de las siguientes. El usuario puede seguir afinando el perfil mientras queden preguntas útiles o consultar directamente las convocatorias que le interesen.
 
 #pagebreak(weak: true)
 == Consulta con citas verificables <verificacion>

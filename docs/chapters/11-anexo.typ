@@ -2,7 +2,7 @@
 
 #heading(level: 2, numbering: none)[Materiales de referencia]
 
-Las rutas parten de la raíz del proyecto. Los datos de Crawlstr se conservan también junto a las predicciones para recuperar la versión evaluada.
+Las rutas parten de la raíz del proyecto.
 
 #figure(table(
   columns: (1.13fr, 1fr),
@@ -20,8 +20,6 @@ Las rutas parten de la raíz del proyecto. Los datos de Crawlstr se conservan ta
 La ejecución del 14 de diciembre de 2026 utilizó los modelos locales `d1:2b` (`11485dc8a229`), `crawlstr-d1:16k` (`51ae585bdfe4`), `embeddinggemma` (`85462619ee72`) y `lfm3` (`b36a103fe2f8`). Se indican los primeros doce caracteres de cada huella. El modelo de entidades corresponde al punto de control `fastino/gliner2.5-multi-v1`, revisión `7b005274e82d`.
 
 #heading(level: 2, numbering: none)[Recalcular resultados guardados]
-
-Estos comandos validan los datos y reconstruyen las métricas sin volver a ejecutar los modelos.
 
 ```sh
 b=evaluation/analysis/benchmarks

@@ -4,7 +4,8 @@
 #let template(
   subject: [Nombre Asignatura],
   title: [PEC1: Nombre de Trabajo],
-  subtitle: [Un subtítulo de la tarea],
+  subtitle: "",
+  tutor: "", pra: "", area: "", subarea: "",
   date: datetime.today(),
   author: "Nombre Del Autor",
   body,
@@ -40,35 +41,66 @@
   set text(region: "es", lang: "es", font: "Arial", fill: marine, size: 11pt)
   set heading(numbering: "1.1.1")
 
-  set page(paper: "a4", margin: (x: 2cm, y: 2cm))
-  grid(
-    columns: (88pt, 1fr), gutter: 15pt, align: horizon,
-    rect(fill: aqua, width: 88pt, height: 67pt, inset: 9pt)[
-      #image("template/assets/logo.svg", width: 100%)
-    ],
-    stack(spacing: 5pt,
-      text(size: 17pt, weight: "bold")[Universitat Oberta de Catalunya],
-      text(size: 14pt, subject),
-    ),
-  )
-  v(2cm)
-  rect(width: 100%, fill: aqua, inset: (x: 20pt, y: 27pt))[
-    #set par(leading: 0.62em, justify: false)
-    #text(size: 15pt, weight: "bold", subtitle)
-    #v(17pt)
-    #text(size: 32pt, weight: "bold", hyphenate: false, title)
+  import "chapters/ficha.typ": ficha
+  set page(paper: "a4", margin: (left: 28pt, right: 23pt, top: 16pt, bottom: 30pt))
+  rect(width: 100%, height: 235pt, fill: aqua, inset: 20pt)[
+    #set par(leading: 0.39em)
+    #text(size: 36pt, weight: "bold", hyphenate: false, title)
+    #if subtitle != "" { v(-10pt); text(size: 24pt, subtitle) }
   ]
+  v(5pt)
+  grid(columns: (182pt, 1fr), gutter: 18pt,
+    pad(top: 6pt, image("assets/portada-uoc.png", width: 100%)),
+    rect(width: 100%, height: 490pt, fill: rgb("#eee"), inset: 18pt)[
+      #set text(size: 23pt, hyphenate: false)
+      #set par(leading: 0.43em, spacing: 0.75em)
+      *#author*
+
+      #subject
+
+      #area#linebreak() #text(size: 20pt, subarea)
+
+      *Tutor/a de TF*#linebreak() #tutor
+
+      *Profesor/a responsable de la asignatura*#linebreak() #pra
+
+      #date.display("[day]/[month]/[year]")
+    ])
+  pagebreak()
+  set page(
+    margin: (top: 100pt, bottom: 89pt, left: 100pt, right: 67pt),
+    header-ascent: 29pt, footer-descent: 16pt,
+    header: pad(left: -62pt, right: -14pt)[
+      #grid(columns: (61pt, 127pt, 1fr), gutter: 5pt, align: top,
+        rect(width: 100%, height: 46pt, fill: aqua, image("template/assets/logo.svg", width: 100%)),
+        rect(width: 100%, height: 46pt, stroke: (top: 2pt + aqua, bottom: 2pt + aqua), inset: (y: 5pt))[
+          #text(font: "Georgia", size: 10pt)[Universitat Oberta#linebreak() de Catalunya]
+        ],
+        rect(width: 100%, height: 46pt, stroke: (top: 2pt + aqua, bottom: 2pt + aqua), inset: (y: 5pt))[
+          #text(size: 9pt, weight: "bold")[uoc.edu]
+        ])
+    ],
+    footer: pad(left: -38pt, right: -20pt)[
+      #set text(size: 8pt)
+      #line(length: 100%, stroke: aqua + 1.5pt)
+      #grid(columns: (1fr, 1fr), align: center, subject, date.display("[day]/[month]/[year]"))
+    ],
+  )
   v(1fr)
-  line(length: 100%, stroke: 2pt + aqua)
-  v(12pt)
-  text(size: 23pt, weight: "bold", author)
-  v(9pt)
-  text(size: 14pt, lower(format-date(date)))
+  pad(left: -22pt, bottom: 76pt, right: 110pt)[
+    #set text(size: 11pt)
+    #image("assets/cc-by.png", width: 66pt)#linebreak() © #date.year() #author#linebreak() Esta obra se distribuye bajo una licencia
+    #link("https://creativecommons.org/licenses/by/4.0/deed.es")[#underline[Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0)]],
+    salvo los materiales de terceros sujetos a sus respectivas condiciones de uso.
+  ]
+  pagebreak()
+  ficha(title, author, tutor, pra, date, subject, area, subarea)
   pagebreak()
 
   set page(
     paper: "a4",
     number-align: center,
+    header-ascent: 30%, footer-descent: 30%,
     margin: (top: 4cm, bottom: 4cm, left: 3.4cm, right: 2cm),
     header: [
       #pad(left: -2.4cm, [
@@ -91,7 +123,7 @@
             #align(horizon, [
               #par(leading: 4pt, spacing: 0pt, [
                 #text(font: "Georgia", size: 9pt, fill: marine, [
-                  Universitat Oberta de Catalunya
+                  Universitat Oberta#linebreak() de Catalunya
                 ])
               ])
             ])

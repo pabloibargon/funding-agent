@@ -1,3 +1,8 @@
+#set table(inset: (x: 4pt, y: 3pt))
+#set list(spacing: 0.36em)
+#set enum(spacing: 0.36em)
+#show figure: set block(above: 0.85em, below: 0.85em)
+#set par(leading: 0.5em, spacing: 0.68em)
 #import "../assets/figuras.typ": diagrama
 = Metodología y arquitectura <metodo>
 
@@ -49,11 +54,10 @@ La @arquitectura muestra cómo se reparten las tareas entre los dos componentes.
 
 Ambos comparten los servicios de inferencia y la base de datos. El catálogo se prepara antes de la sesión.
 
-#diagrama("arquitectura", [Arquitectura de Crawlstr y Funding Agent, servicios de inferencia y almacenamiento compartido.]) <arquitectura>
+#figure(image("../assets/arquitectura.svg", width: 82%), caption: [Arquitectura de Crawlstr y Funding Agent, servicios de inferencia y almacenamiento compartido.]) <arquitectura>
 
 El #link(<datos>)[esquema de datos] vincula los registros de Crawlstr con las preguntas de Funding Agent.
 
-#pagebreak(weak: true)
 == Tecnologías utilizadas
 
 - *Python* es el lenguaje de implementación de Crawlstr y Funding Agent y permite integrar los clientes, los modelos y el procesamiento documental.
@@ -76,4 +80,13 @@ El sistema distingue cuatro operaciones. El cliente de decisión elige entre alt
   [#link("https://huggingface.co/fastino/gliner2.5-multi-v1")[GLiNER2.5 multi v1]], [287 millones], [Extracción multilingüe de campos y posiciones en los resúmenes.],
 ), caption: [Modelos de la configuración local, número de parámetros indicado por sus autores y funciones en el prototipo.]) <modelos>
 
-La distinción entre decisiones y generación tiene consecuencias prácticas. Para paginar, la aplicación puede enumerar los controles disponibles. Para formular una pregunta común a varias condiciones necesita generar una expresión nueva. En este segundo caso, el esquema indica qué campos se esperan en la salida y el código valida después los identificadores referenciados.
+=== Modelos de decisión
+
+Un *modelo de decisión* recibe una descripción del estado actual, una pregunta y las alternativas disponibles. Asigna una probabilidad a cada opción según el criterio indicado en la pregunta. Las alternativas pueden cambiar en cada consulta, de modo que el mismo modelo puede elegir entre dos botones en un portal y entre varios grupos de enlaces en otro. Este enfoque ganó visibilidad en 2026 con la aparición de Jev, de TypeSafe AI, y la incorporación de una interfaz específica para modelos de decisión en Hugging Face @decision2026.
+
+La navegación de Crawlstr se basa en este tipo de modelos. El prototipo utiliza *d1-2B*, que calcula las probabilidades en una sola pasada por la red @liquidd1. Un modelo generativo que redacta una instrucción para el navegador debe producirla token a token. Al elegir directamente entre los controles disponibles se evita ese coste de generación en cada paso. Esta diferencia cobra especial importancia cuando el agente se ejecuta en CPU y encadena varias decisiones antes de llegar al listado.
+
+Crawlstr reduce además el número de consultas al modelo en dos momentos del rastreo.
+
+- *Durante la exploración*, el código agrupa los elementos que comparten estructura. El modelo elige el grupo que corresponde a las convocatorias y el navegador extrae todos sus miembros con un mismo localizador. Una sola elección sirve así para el conjunto de tarjetas.
+- *En las actualizaciones*, el navegador #link(<reutilizar>)[reutiliza el recorrido] que el agente ya ha validado. Mientras se mantenga la estructura del portal, puede recuperar nuevas convocatorias sin volver a consultar al modelo para decidir cómo llegar a ellas.

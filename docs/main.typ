@@ -6,6 +6,10 @@
   subject: "Máster Universitario en Ciencia de Datos",
   title: titulo,
   subtitle: "Trabajo de fin de máster",
+  tutor: "Diego Calvo Barreno",
+  pra: "Esther Ibáñez",
+  area: "Natural Language Processing and Visual Analytics",
+  subarea: "Data Mining, Graphs and Natural Language Processing",
   author: "Pablo Ibarlucea",
   date: datetime(year: 2026, month: 12, day: 14),
 )
@@ -40,11 +44,9 @@
 #show figure.where(kind: table): set figure(supplement: [Tabla])
 #show figure.caption: it => [#strong[#it.supplement #context it.counter.display(it.numbering)] #text("-") #it.body]
 #show outline.entry: set par(justify: false)
-#include "chapters/ficha.typ"
-#include "chapters/00-resumen.typ"
 #[
   #set text(size: 10.5pt)
-  #set par(leading: 0.53em, spacing: 0.76em)
+  #set par(leading: 0.49em, spacing: 0.69em)
   #outline(title: [Índice], depth: 2, indent: 1em)
 ]
 #[

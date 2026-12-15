@@ -28,7 +28,7 @@ La ficha explica la #link(<orden>)[valoración preliminar]. La empresa cumple el
 #pagebreak(weak: true)
 == Consulta de la convocatoria <ej-consulta>
 
-Para aclarar la condición pendiente, la empresa pregunta cuánto puede solicitar para un estudio de viabilidad en la primera fase. La aplicación indica un intervalo de 100.000 a 500.000 libras y distingue esa cuantía de los 32 millones de libras del presupuesto global. Cada afirmación lleva una referencia numerada. En este caso, el sistema advierte de que la respuesta es parcial.
+Para aclarar la condición pendiente, la empresa pregunta cuánto puede solicitar para un estudio de viabilidad en la primera fase. La aplicación indica un intervalo de 100.000 a 500.000 libras y distingue esa cuantía de los 32 millones de libras del presupuesto global. Cada afirmación lleva una referencia numerada.
 
 #captura("consulta", [Consulta sobre la financiación de la primera fase y respuesta con referencias.])
 

@@ -32,6 +32,7 @@ La interpretación de una condición depende de su alcance. «Podrán participar
 
 La familia LEGAL-BERT investigó cómo adaptar modelos de lenguaje al vocabulario y las tareas del ámbito jurídico. Sus resultados motivan la comparación entre estrategias de especialización en función del corpus y de la tarea de destino @chalkidis2020legalbert. En financiación pública también existe variación dentro de un mismo dominio. El nombre del beneficiario, la descripción de una acción y la forma de expresar el plazo dependen de la fuente y del idioma.
 
+#pagebreak(weak: true)
 GLiNER formula el reconocimiento de entidades mediante etiquetas proporcionadas al modelo y segmentos del texto de entrada @zaratiana2024gliner. Esta formulación permite variar el repertorio de campos. GLiNER2 amplía el planteamiento a tareas de clasificación y extracción estructurada dirigidas por esquemas @gliner2. Para una colección de fichas, esta flexibilidad abre la posibilidad de proponer campos a partir de ejemplos de la propia fuente y contrastar su utilidad en otros registros.
 
 Conviene distinguir dos niveles de extracción. El primero localiza un valor y sus posiciones de inicio y fin. El segundo conserva un enunciado que puede incluir sujeto, acción, condición y excepción. Una fecha aislada resulta útil para construir un índice. Para contestar si se trata de la apertura o del cierre del plazo interesa recuperar también el predicado. En la evaluación de este trabajo se utilizan referencias distintas para cada nivel.

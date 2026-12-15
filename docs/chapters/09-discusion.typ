@@ -1,59 +1,72 @@
+#set par(leading: 0.5em, spacing: 0.68em)
 = Discusión <discusion>
 
 == Qué errores llegan al solicitante
 
-El coste de un error depende de cuándo se detecta y de si el solicitante puede corregirlo.
+Una empresa puede detectar que una recomendación encaja mal con su actividad al leer el resumen. Le resulta mucho más difícil descubrir que otra ayuda, quizá más adecuada, quedó fuera de la lista. La posibilidad de corregir un error depende del punto del proceso en el que se produce.
 
-- *Selección.* Si el agente descarta una colección, las ayudas que contiene ni siquiera llegan al catálogo.
-- *Extracción.* Si se omite un requisito, la convocatoria sigue visible, pero puede recibir una valoración incorrecta.
-- *Consulta.* Si el sistema se abstiene, el solicitante todavía puede abrir la fuente y buscar el dato.
+- *Durante el rastreo*, descartar una colección deja fuera del catálogo todas las oportunidades que contiene. Las búsquedas posteriores se realizan sobre una oferta incompleta.
+- *Durante la extracción*, omitir un requisito puede hacer que una ayuda parezca accesible para una entidad que carece de una condición indispensable.
+- *Durante la consulta*, una respuesta incompleta resulta más fácil de revisar si el solicitante puede abrir directamente el pasaje del que procede.
 
-La diferencia entre una convocatoria y un texto administrativo depende del contexto. En la BDNS, una subvención nominativa puede contener la palabra «subvención», identificar al beneficiario y carecer de un procedimiento abierto a otras entidades. En UKRI, el calendario de una ayuda contiene fechas de apertura y cierre, pero aislado del título y de las condiciones aporta poca información para identificarla. La decisión sobre una colección debe considerar también los registros que se apartan del patrón dominante.
-
-La extracción de cantidades plantea un riesgo similar. El resumen de seguridad de semiconductores de UKRI presenta 2,4 millones de libras como fondo total y 240 000 libras como ayuda individual. Una cifra puede coincidir literalmente con el texto y responder a otra pregunta. Por ese motivo se exige que el intervalo recuperado corresponda al campo solicitado.
+Esta diferencia ayuda a interpretar los #link(<res-orden>)[resultados de la ordenación]. Una convocatoria puede ocupar el primer puesto porque su finalidad coincide con el proyecto y, al mismo tiempo, tener una valoración de elegibilidad equivocada. Para el solicitante importa saber tanto por qué apareció la ayuda como qué requisitos quedan por comprobar.
 
 == Qué aporta la estructura de los documentos
 
-La #link(<res-fuentes>)[comparación de estrategias documentales] muestra por qué importa dónde aparece un enlace. Un manual general puede mencionar la elegibilidad en muchos párrafos y encabezar una búsqueda por similitud. Un enlace bajo el título «Condiciones de participación» aporta una pista más específica sobre la función del documento.
+Un manual general puede mencionar la elegibilidad en numerosos apartados. Al buscar esa palabra en todos los documentos de una convocatoria, varios de esos apartados pueden desplazar a las bases que especifican quién puede participar.
 
-En los registros 117 y 118, las secciones elegidas remiten al mismo anexo. Al buscar la misma propiedad en ambos, se repite el orden de los fragmentos. Incorporar el identificador de la convocatoria y el encabezado a la consulta permitiría distinguir las líneas de ayuda dentro del documento compartido.
+La #link(<res-fuentes>)[comparación de estrategias documentales] muestra cómo ayuda la organización de la ficha. Cuando el portal sitúa un enlace bajo el encabezado «Condiciones de participación», ofrece una pista sobre la función del documento. Seguir ese enlace permitió recuperar pasajes más específicos en las fichas que remitían a anexos distintos.
 
-#pagebreak(weak: true)
-Hay otra consecuencia para la evaluación. Separar aleatoriamente por registro podría colocar los mismos pasajes en desarrollo y prueba. La coincidencia literal observada indica que la partición debería considerar qué anexos comparten los registros. Una separación por programa o por familias de documentos permitiría distinguir el comportamiento ante texto conocido del que se obtiene ante una fuente nueva.
+Cuando varias convocatorias comparten un anexo, la dificultad se traslada al interior del documento. Dos búsquedas que utilizan el mismo texto de consulta sobre los mismos párrafos producen la misma selección. Para distinguir las condiciones de cada línea de ayuda hace falta conservar también la relación entre el párrafo y el apartado al que pertenece.
 
-== Coste de preguntar y coste de abstenerse
+== Cuándo merece la pena preguntar
 
-En la #link(<res-eleg>)[prueba de elegibilidad], el sistema clasificó los doce textos administrativos como condiciones indeterminadas. Una fecha de publicación puede así reducir la puntuación de una convocatoria. Como la fecha no depende del solicitante, responder a todo el cuestionario tampoco resuelve la duda.
+Una condición pendiente justifica una pregunta de seguimiento si la respuesta del solicitante puede cambiar la evaluación. Esto ocurre, por ejemplo, cuando las bases restringen la participación según el tamaño de la entidad y el perfil todavía carece de ese dato.
 
-Esto sugiere separar la identificación de una obligación aplicable al solicitante de la evaluación de su cumplimiento. La primera pregunta sería si la evidencia plantea un requisito personal o del proyecto. Solo después tendría sentido buscar en el perfil los datos correspondientes. Para medir esta mejora convendría observar cuántas preguntas se formulan por cada condición resuelta y cuántos casos permanecen inciertos al agotar el cuestionario.
+En la #link(<res-eleg>)[prueba de elegibilidad], los doce textos administrativos se clasificaron como indeterminados. El efecto es distinto al de un perfil incompleto. Por muchos datos que aporte la persona, una fecha de publicación seguirá siendo una propiedad de la convocatoria. Pedir más información en ese punto alarga el cuestionario sin resolver la causa de la duda.
 
-Algo parecido ocurre en la consulta documental. La aplicación verifica cada afirmación y conserva las que superan los controles. Si se descarta una excepción, la afirmación que queda puede haber perdido un matiz necesario. El aviso de respuesta parcial dirige al usuario al texto de la fuente. Una prueba específica podría combinar una fecha de cierre y su posible prórroga en dos afirmaciones distintas.
+Una forma de valorar el cuestionario es observar qué cambia después de cada ronda. Si una sola respuesta permite resolver varios requisitos pendientes, se reduce el trabajo del solicitante. Si tras contestar se mantienen las mismas dudas, interesa revisar qué evidencia motivó la pregunta y si el sistema pidió el dato adecuado.
 
-#pagebreak(weak: true)
+La distinción entre lo que sabe la persona y lo que dice la documentación también afecta a la #link(<res-consulta>)[consulta de las bases]. Cuando falta un dato en el resumen, el sistema puede ofrecer otra cifra relacionada y acompañarla de una cita válida. Para quien necesita decidir si prepara una solicitud, esa respuesta deja la pregunta abierta.
+
+En la práctica conviene distinguir tres situaciones al revisar una respuesta.
+
+- *El dato aparece en la fuente.* El lector puede comprobar el valor y las condiciones a las que se aplica.
+- *La fuente solo resuelve parte de la pregunta.* La respuesta debe identificar qué aspecto queda pendiente para que el lector sepa qué buscar en los anexos.
+- *El dato falta en los pasajes recuperados.* La abstención evita presentar una conclusión que el lector podría tomar por cierta. Queda por averiguar si el dato falta en las bases o si la búsqueda dejó fuera el pasaje pertinente.
+
 == Sostenibilidad, ética y diversidad
 
-*Modelos y consumo de recursos.* La ejecución local permitió separar las tareas por coste. EmbeddingGemma, con 300 millones de parámetros, codifica el catálogo. Las decisiones acotadas se delegan a D1 y la redacción de respuestas a LFM3. El modelo de mayor tamaño de la configuración, Qwen3.5 de cuatro mil millones de parámetros, interviene en la preparación del cuestionario fuera de la sesión. Al consultar una oportunidad se reutilizan los vectores de sus documentos y se limita el contexto recuperado.
+*Eficiencia de los modelos.* El sistema reparte el trabajo según la frecuencia con que se realiza cada tarea. Preparar el cuestionario exige comparar y reformular preguntas. Esa operación se ejecuta antes de la sesión y utiliza el modelo de mayor tamaño de la configuración. Durante la búsqueda se reutilizan las preguntas y los vectores calculados al incorporar los documentos al catálogo.
 
-El número de llamadas influye en el coste. En la ficha de cupones de estrategia de ACCIÓ, los 31 fragmentos seleccionados produjeron 155 enunciados. Tras eliminar duplicados y aplicar el primer umbral, el modelo evaluó 122 y conservó 19. En la #link(<agrupacion>)[prueba de agrupación] europea, la estrategia jerárquica pasó de 200 a 450 decisiones para reducir en nueve los textos finales.
+Esta distribución permite reservar la generación de texto para las tareas que requieren redactar una salida. Para decidir si una condición se cumple, el modelo de decisión elige entre alternativas ya definidas. El número de veces que se repite esta operación importa especialmente al ejecutar el sistema en CPU.
 
-*Acceso responsable.* Además de las #link(<acceso>)[reglas de acceso de Crawlstr], la ingesta autonómica dejó al menos tres segundos entre descargas sucesivas de fichas y anexos del mismo proceso. En un despliegue compartido convendría coordinar las pausas por dominio, pues varias sesiones pueden generar tráfico simultáneo.
+La #link(<agrupacion>)[prueba de agrupación] ilustra el coste de intentar acortar la lectura. En la selección jerárquica se necesitaron 250 decisiones adicionales para reducir en nueve los textos finales. La utilidad de ese esfuerzo depende de cuánto trabajo de revisión evita y de si conserva las excepciones que afectan al solicitante.
 
-*Diversidad lingüística.* La búsqueda multilingüe permite formular la consulta en una lengua y verificar el pasaje en la lengua original. En SPRI, catorce de las veinticuatro consultas situaron la ficha correcta en primer lugar. Sin embargo, ninguno de los seis pasajes de referencia llegó al extractor por la vía HTML. Para mejorar el servicio en euskera importa tanto localizar la convocatoria como encontrar los requisitos dentro de ella.
+*Acceso a los portales.* El rastreador aplica las #link(<acceso>)[reglas de acceso] de cada sitio. Durante la incorporación de las fichas autonómicas se dejaron al menos tres segundos entre descargas sucesivas de un mismo proceso. Si varios procesos consultan a la vez un portal, coordinar las pausas por dominio permite controlar la frecuencia total de acceso.
 
-La arquitectura permite sustituir por separado los modelos de decisión, representación y generación, siempre que admitan las operaciones de cada cliente. Esto facilita #link(<futuro>)[comparar alternativas multilingües] y comprobar en qué etapa mejora la cobertura.
+*Diversidad lingüística.* Formular una consulta en la lengua del solicitante es solo una parte del acceso multilingüe. Una vez localizada la ayuda, el sistema todavía tiene que reconocer las condiciones en la lengua de publicación. Si falla en ese segundo paso, el usuario encuentra la ficha, pero debe interpretar las bases por su cuenta.
 
-*Decisiones y privacidad.* La interfaz muestra los requisitos pendientes para que el solicitante pueda comprobarlos en la fuente. Las respuestas se conservan en la sesión y se envían a los servicios de inferencia configurados. Conviene informar de estos destinatarios y evitar datos sensibles innecesarios.
-#pagebreak(weak: true)
-== Limitaciones y amenazas a la validez <limites>
+La #link(<panel-rec>)[comparación por lengua] permite separar ambos efectos. Para valorar el servicio que recibe cada usuario conviene observar la posición de la convocatoria y comprobar después qué requisitos llegan a la aplicación. Esta distinción orienta la #link(<futuro>)[comparación de modelos multilingües].
 
-*Cobertura y vigencia.* Los recorridos guardados documentan estructuras observadas en tres portales. La prueba de paginación utiliza páginas controladas y la evaluación documental se concentra en material europeo. Queda por medir la estabilidad de los recorridos ante rediseños y el descubrimiento autónomo de colecciones en CDTI y SPRI. La búsqueda de Funding Agent consulta el catálogo disponible sin excluir automáticamente convocatorias cerradas ni volver a clasificar los tipos de registro. La vigencia y las bases completas deben comprobarse en la publicación oficial.
+*Privacidad.* Las respuestas del perfil se conservan durante la sesión y se envían a los servicios de inferencia configurados. Ejecutar esos servicios en el equipo local permite procesar la información dentro del entorno del solicitante. Si se configura un proveedor externo, el usuario debe conocer el destino de sus datos antes de completar el cuestionario.
 
-*Representación de las fuentes.* La extracción de PDF depende de la capa de texto disponible. Los documentos escaneados, las tablas complejas y las condiciones partidas entre páginas pueden perder información. Los enlaces a una página o sección facilitan la revisión, pero no identifican necesariamente un artículo concreto. Una condición omitida en la extracción tampoco participa en la evaluación del perfil. El estado de elegibilidad expresa una estimación a partir del contenido disponible y carece de carácter oficial.
+== Limitaciones <limites>
 
-*Validez experimental.* Los perfiles y las consultas se redactaron conociendo el objetivo. Un solo registro anotado por perfil deja fuera otras opciones pertinentes. En la prueba británica se evaluó un requisito por ayuda. En el panel equilibrado cada fuente aporta dos perfiles y cuatro preguntas. El catalán y el euskera proceden de una fuente cada uno, por lo que las diferencias pueden deberse también al tema y la estructura del portal.
+*Capacidad de los modelos.* La ejecución en CPU motivó la elección de dos modelos de lenguaje de menos de dos mil millones de parámetros. LFM3-1.7B redacta las respuestas y d1-2B comprueba si las citas las respaldan. Este último también decide qué evidencias conservar y cómo valorar el perfil.
 
-*Comparación documental.* Los tres registros europeos comparten documentos y dos producen selecciones idénticas. Las trazas proceden de una versión anterior. Solo se conservan los resultados agregados de la valoración exploratoria de utilidad. Harían falta anotaciones independientes de todos los hechos para comparar la precisión y la cobertura de las estrategias.
+El tamaño reducido de ambos modelos puede explicar parte de los errores observados al combinar condiciones o interpretar límites. El generador debe conservar el sentido de la regla y el verificador detectar si la respuesta la contradice. Como ambos se evaluaron juntos, queda por medir cuánto aporta un modelo más capaz en cada función.
 
-*Inferencia y costes.* Los umbrales de decisión requieren calibración. Las cachés compartidas impiden atribuir los tiempos de red a cada alternativa. Se contabilizaron decisiones, pero no se midieron la energía consumida ni la desviación respecto de las 300 horas previstas.
+*Lectura de documentos escaneados.* Crawlstr extrae el texto que contiene cada página del PDF. Cuando las bases se publican como imágenes escaneadas, el sistema necesita reconocimiento óptico de caracteres (OCR) para acceder a su contenido. Una tabla de importes escaneada puede quedar fuera del índice aunque el resto del documento se haya procesado correctamente.
 
-*Evaluación de uso.* La tasa de respuesta mide cuándo se abstiene el sistema. Evaluar la fidelidad exige revisar además cada afirmación y las excepciones que puedan figurar en otros anexos. El ahorro de tiempo y la mejora de la selección siguen pendientes de una #link(<futuro>)[comparación con usuarios].
+*Requisitos repartidos entre varios pasajes.* La búsqueda dentro de una ficha selecciona un conjunto limitado de fragmentos. Si una sección queda fuera, también se pierde el acceso a los anexos enlazados exclusivamente desde ella. Esto afecta sobre todo a las condiciones cuya interpretación exige reunir una regla general y una excepción publicada por separado.
+
+Ampliar el contexto alrededor del texto recuperado ayuda cuando la excepción está en el mismo párrafo. Cuando figura en otro documento, la aplicación puede presentar una regla incompleta incluso si reproduce con exactitud todas las palabras del pasaje seleccionado.
+
+*Diagnóstico de las dudas sobre elegibilidad.* El estado «indeterminada» reúne situaciones que requieren intervenciones distintas. A veces falta un dato del perfil. En otras ocasiones, la documentación resulta ambigua o el modelo carece de confianza para decidir si el requisito se aplica.
+
+La distinción tiene una consecuencia práctica. El solicitante puede completar su perfil, pero necesita consultar las bases para resolver una ambigüedad documental. Al tratar ambos casos de la misma manera, el sistema puede seguir solicitando datos aunque la respuesta se encuentre en otro apartado de la convocatoria.
+
+*Interpretación de límites y cantidades.* Una condición económica vincula una cifra con un concepto y una relación de comparación. Para evaluar un presupuesto hay que saber si la cifra expresa un mínimo, un máximo o la cuantía total disponible. El #link(<panel-consulta>)[análisis de las respuestas] encontró una inversión del sentido de un límite que superó la verificación de citas.
+
+El solicitante puede seguir el enlace y comprobar el texto original. La dificultad pendiente es que el verificador detecte por sí mismo cuándo la respuesta cambia el conjunto de proyectos admitidos, incluso si conserva la cifra y la unidad de la fuente.

@@ -12,8 +12,8 @@
 <text x="270" y="199" text-anchor="middle" font-family="DejaVu Sans" font-size="25" fill="#122e60" font-weight="bold">Recuperación semántica</text>
 <text x="270" y="239" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">Descripción y resúmenes - hasta 100</text>
 <path d="M270 268V314" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M520 212H545V330H578" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M270 110V126H550V299H578" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M520 212H550V350H578" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M440 110V133H675V270" fill="none" stroke="#286b86" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <rect x="20" y="316" width="500" height="110" rx="14" fill="#eaf2fc" stroke="none" stroke-width="2"/>
 <text x="270" y="357" text-anchor="middle" font-family="DejaVu Sans" font-size="25" fill="#122e60" font-weight="bold">Afinidad semántica</text>
 <text x="270" y="397" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#203b54" font-weight="normal">Distancia coseno transformada en A</text>

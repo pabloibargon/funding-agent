@@ -7,6 +7,7 @@ El programa reduce cada decisión a un conjunto de opciones. Playwright ejecuta 
 
 A lo largo del capítulo se utiliza como ejemplo el buscador de UK Research and Innovation (UKRI) y la oportunidad #link("https://www.ukri.org/opportunity/full-adopt-grant-round-11/")[Full ADOPT Grant: Round 11]. Las capturas muestran la página observada el 13 de diciembre de 2026. En los recuadros se intercalan fragmentos abreviados del intercambio con el modelo y la explicación de las acciones que siguen.
 
+#set par(leading: 0.56em, spacing: 0.80em)
 == Definición del objetivo
 
 El punto de partida de Crawlstr es un archivo de configuración proporcionado como argumento, con una dirección web y una descripción de lo que se desea encontrar. El paquete no incluye un archivo de configuración predeterminado: el objetivo y las exclusiones se definen para cada uso. En el caso de la financiación se ha utilizado la siguiente definición, reproducida tal como se proporciona al sistema.
@@ -32,6 +33,8 @@ El objetivo es una oportunidad individual para solicitar financiación; la lista
 
 La definición interviene en la selección del listado. Una colección aceptada se recorre como un conjunto de registros. Por tanto, en una página que mezcla tipos de contenido conviene distinguir la idoneidad general del listado de la clasificación de cada una de sus filas. El banco de evaluación aísla esta última decisión para estudiar qué ejemplos resultan ambiguos.
 
+#pagebreak(weak: true)
+#set par(leading: 0.63em, spacing: 0.94em)
 == Qué es ARIA y qué observa el navegador
 
 #link("https://www.w3.org/TR/wai-aria-1.2/")[WAI-ARIA] es una especificación del W3C para comunicar la función, las propiedades y el estado de elementos de una interfaz a las tecnologías de asistencia. Por ejemplo, permite expresar que un componente actúa como botón, que una sección es navegación o que un control está expandido. Los elementos HTML nativos también aportan semántica accesible sin necesitar atributos ARIA explícitos.
@@ -48,8 +51,12 @@ El navegador combina esa información en un *árbol de accesibilidad*. Crawlstr 
 ```
 ])
 
+La referencia conecta la descripción que recibe el modelo con el elemento que Playwright debe manipular. Así, la respuesta selecciona una acción ofrecida por el programa y no necesita generar directamente un selector del navegador. Si una acción falla, no se vuelve a ofrecer en la misma dirección y vista; un cambio de estado permite reconsiderarla.
+
 Este enfoque ayuda a encontrar patrones como filas, tarjetas o enlaces sin depender de una clase CSS concreta. También tiene límites: una interfaz mal etiquetada, contenido omitido o varias acciones con el mismo nombre pueden dificultar la observación o la resolución de una referencia. La comprobación posterior en el navegador sigue siendo necesaria.
 
+#pagebreak(weak: true)
+#set par(leading: 0.54em, spacing: 0.78em)
 == Estructura general de un agente
 
 Los agentes de navegación comparten una misma estructura. Cada uno dispone de un *objetivo*, unas instrucciones, un conjunto de acciones permitidas y un procedimiento que comprueba si ha terminado su tarea. Todos trabajan sobre una sesión de Chromium controlada mediante la interfaz síncrona de Playwright y utilizan el cliente de decisión cuando necesitan elegir entre alternativas.
@@ -69,8 +76,8 @@ Las acciones posibles dependen del agente. Entre las que comparten se encuentran
 - *Pulsar* un control identificado en la instantánea, por ejemplo, un botón o un enlace.
 - *Buscar* mediante una de las consultas definidas en la configuración.
 
-La referencia conecta la descripción que recibe el modelo con el elemento que Playwright debe manipular. Así, la respuesta selecciona una acción ofrecida por el programa y no necesita generar directamente un selector del navegador. Si una acción falla, no se vuelve a ofrecer en la misma dirección y vista; un cambio de estado permite reconsiderarla.
-
+#pagebreak(weak: true)
+#set par(leading: 0.56em, spacing: 0.78em)
 === Implementación de los agentes
 
 La coordinación se ha implementado directamente en el proyecto, sin recurrir a un framework de agentes como LangChain. La secuencia de tareas es conocida y cada agente comparte el mismo bucle, por lo que una clase común y especializaciones para cada objetivo permiten expresar las transiciones necesarias. Esta elección proporciona un *control granular* sobre qué parte del estado se presenta, qué acciones están disponibles en cada paso, cuándo se consulta al modelo y cómo se comprueba su respuesta antes de actuar.
@@ -86,10 +93,11 @@ El primer agente comprueba si un aviso de cookies impide acceder al contenido. P
 Si es necesario actuar, el agente puede inspeccionar una zona, restablecer la vista o pulsar un control visible. Tras la acción vuelve a comprobar el estado. Cuando considera que el contenido está accesible, el flujo continúa con la búsqueda de registros; si no logra resolverlo dentro del presupuesto, la navegación no prosigue.
 
 #figure(
-  image("../assets/capturas/ukri-consentimiento.png", width: 100%),
+  image("../assets/capturas/ukri-consentimiento.png", width: 74%),
   caption: [Aviso de consentimiento y buscador de financiación de UKRI. Captura propia del portal.],
 ) <ejemplo-consentimiento>
 
+#set par(leading: 0.63em, spacing: 0.94em)
 #ejemplo([Ciclo - detectar el aviso], [
 El agente pregunta si el contenido está bloqueado. El modelo observa el diálogo y responde `banner`:
 
@@ -152,6 +160,8 @@ El control que permite rechazar las cookies aún no aparece en la vista reducida
 ])
 
 #ejemplo([Ciclo - rechazar y comprobar], [
+#set par(leading: 0.85em, spacing: 1.15em)
+#show raw: set text(size: 7.5pt)
 Ahora la vista incluye ambos controles. El modelo elige el botón de rechazo y Playwright lo pulsa:
 
 ```json

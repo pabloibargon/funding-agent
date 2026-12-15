@@ -280,8 +280,8 @@ def recommendation():
     d.text(270, 199, "Recuperación semántica", 25, NAVY, True)
     d.text(270, 239, "Descripción y resúmenes - hasta 100", 22)
     d.edge("M270 268V314")
-    d.edge("M520 212H545V330H578")
-    d.edge("M270 110V126H550V299H578")
+    d.edge("M520 212H550V350H578")
+    d.edge("M440 110V133H675V270")
 
     d.rect(20, 316, 500, 110, BLUE)
     d.text(270, 357, "Afinidad semántica", 25, NAVY, True)
