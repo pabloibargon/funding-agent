@@ -12,7 +12,7 @@ El prototipo separa dos tareas con ritmos distintos. El rastreo actualiza el cat
 
 El trabajo sigue la estrategia de diseño y creación de Oates @oates2006. Cada iteración parte de un problema observable. Por ejemplo, al buscar por similitud pueden aparecer sobre todo anexos comunes a muchas ayudas. Para estudiar una alternativa se modifica la selección de fuentes y se comparan las salidas sobre las mismas fichas.
 
-Se utilizan tres tipos de evidencia.
+Para contrastar la #link(<preguntas>)[hipótesis] se examinan por separado la identificación de convocatorias, su ordenación según el proyecto y los requisitos, y el respaldo documental de las respuestas. Se utilizan tres tipos de evidencia.
 
 - Las *pruebas funcionales* verifican el comportamiento del programa con entradas conocidas.
 - Los *ejemplos anotados* permiten medir los aciertos y errores en varias lenguas.

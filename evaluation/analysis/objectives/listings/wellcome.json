@@ -1,0 +1,20 @@
+{
+  "workflow": {
+    "start_url": "https://wellcome.org/research-funding/schemes",
+    "cookies": [],
+    "listing": [],
+    "collection_selector": "section >> internal:has-text=\"Wellcome Early-Career\"i >> :scope > article >> visible=true",
+    "pagination": null,
+    "pagination_changes_path": false
+  },
+  "pages": [
+    [
+      "https://wellcome.org/research-funding/schemes/wellcome-early-career-awards",
+      "https://wellcome.org/research-funding/schemes/wellcome-career-development-awards",
+      "https://wellcome.org/research-funding/schemes/wellcome-discovery-awards",
+      "https://wellcome.org/research-funding/schemes/mental-health-award-transforming-early-intervention",
+      "https://wellcome.org/research-funding/schemes/climate-impacts-awards-unlocking-urgent-climate-action-making-health-2",
+      "https://wellcome.org/research-funding/schemes/wellcome-accelerator-awards"
+    ]
+  ]
+}

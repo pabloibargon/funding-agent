@@ -1,0 +1,14 @@
+{
+  "12-known": [1, "Presupuesto total de 1.000,00 €."],
+  "132-known": [1, "La región ES703 corresponde a El Hierro."],
+  "683-known": [1, "Defra figura como cofinanciador."],
+  "698-known": [1, "Cierre el 9 de marzo de 2027 a las 16:00, hora británica."],
+  "684-known": [1, "Se excluye la participación de cosolicitantes."],
+  "687-known": [2, "La segunda afirmación remite al umbral anual de 250.000 libras de la primera, sin salario."],
+  "781-known": [1, "Apertura el 4 de agosto de 2027."],
+  "820-known": [1, "La modalidad es HORIZON Research and Innovation Actions."],
+  "866-known": [null, "Describe la finalidad de Startup Capital y omite el máximo de 18 meses."],
+  "867-known": [1, "Tope de 30.000 euros por empresa."],
+  "858-known": [1, "La primera afirmación recoge el máximo de 30.000 euros."],
+  "859-known": [null, "Atribuye el 25 % a otro concepto e invierte el umbral del presupuesto."]
+}

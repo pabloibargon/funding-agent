@@ -21,17 +21,17 @@ La unidad de trabajo elegida es la oportunidad individual de solicitar financiac
 
 El objetivo general es diseñar, implementar y evaluar un sistema multiagente que permita pasar de la exploración de un portal de financiación a la consulta de una convocatoria concreta, conservando el fundamento documental de las decisiones intermedias.
 
-El objetivo se descompone en cinco tareas que pueden evaluarse por separado.
+Se establecen cinco objetivos específicos con los siguientes #link(<criterios-oe>)[criterios de éxito].
 
-+ *Localizar* listados a partir de una definición de convocatoria y convertir la selección del navegador en una operación repetible.
-+ *Representar* fichas y anexos de forma común, conservando su estructura y el origen de cada fragmento.
-+ *Extraer* campos y condiciones de participación, midiendo tanto las omisiones como la información redundante que llega al usuario.
-+ *Ordenar* oportunidades según el proyecto y las condiciones conocidas, y determinar qué preguntas conviene formular para aclarar los casos pendientes.
-+ *Responder* a consultas sobre una oportunidad mediante afirmaciones breves acompañadas de citas verificables.
+- *OE1. Localizar y repetir recorridos.* Cubrir al menos el 90 % por portal en descubrimiento y reutilización, y detectar tres cambios sin falsas alarmas.
+- *OE2. Conservar la procedencia.* Vincular el 100 % de los fragmentos de fichas y anexos con su fuente y su posición en el documento.
+- *OE3. Extraer campos y condiciones.* Alcanzar una F1 mínima del 80 % en atributos, conservar al menos el 80 % de las oraciones pertinentes y limitar al 10 % las repeticiones literales.
+- *OE4. Priorizar y aclarar.* Acertar al menos el 80 % en primera posición y en elegibilidad. Ofrecer una pregunta vinculada en al menos el 90 % de los casos pendientes.
+- *OE5. Responder con citas.* Verificar todas las citas y alcanzar un mínimo del 90 % de aciertos con respaldo y del 90 % de abstenciones sin él.
 
 === Hipótesis y preguntas de investigación <preguntas>
 
-La hipótesis es que reunir las condiciones de cada ayuda, contrastarlas con el perfil del solicitante y mostrar las fuentes puede reducir el tiempo de análisis y mejorar la selección frente a la búsqueda manual.
+La hipótesis es que un sistema multiagente que combine navegación web, extracción estructurada y recuperación semántica permite automatizar la identificación y priorización de convocatorias de financiación y proporcionar respuestas fundamentadas en evidencias documentales trazables.
 
 *PI1.* ¿Cómo puede un agente reconocer listados en distintos portales, reutilizar el recorrido y detectar cambios en la estructura de las páginas?
 

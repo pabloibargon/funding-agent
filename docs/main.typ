@@ -11,7 +11,7 @@
   area: "Natural Language Processing and Visual Analytics",
   subarea: "Data Mining, Graphs and Natural Language Processing",
   author: "Pablo Ibarlucea",
-  date: datetime(year: 2026, month: 12, day: 14),
+  date: datetime(year: 2026, month: 12, day: 27),
 )
 #set par(leading: 0.63em, spacing: 0.94em)
 #set heading(numbering: "1.1")

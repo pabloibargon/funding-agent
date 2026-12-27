@@ -18,7 +18,7 @@ cd funding-agent
   [Catálogo y cuestionario], [`database/`],
   [Ingesta y auditoría regional], [`evaluation/analysis/regional/`],
   [Comparación léxica], [`evaluation/analysis/lexical.py`],
-  [Pruebas funcionales], [`tests/` en ambos módulos],
+  [Objetivos y reproducción], [`evaluation/analysis/objectives/README.md`],
   [Comparación por fuente], [`evaluation/analysis/benchmarks/panel/`],
   [Casos de la aplicación], [`evaluation/funding-agent/benchmark/data/`],
 ), caption: [Archivos necesarios para revisar las comparaciones de la memoria.])

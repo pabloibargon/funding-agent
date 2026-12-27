@@ -4,7 +4,19 @@
 
 == Navegación <res-nav>
 
-Las 23 pruebas de Crawlstr y las 38 de Funding Agent pasaron con Chromium, PostgreSQL, pgvector y los modelos locales. Se comprobó el proceso desde la navegación hasta la presentación de recomendaciones y citas.
+Se superaron las 23 pruebas funcionales de Crawlstr y las 38 de Funding Agent. La prueba sobre copias de listados reales comparó el descubrimiento de una colección en la primera página con la aplicación de selectores guardados en visitas anteriores.
+
+#figure(table(
+  columns: (1fr, auto, auto, auto),
+  table.header([Fuente], [Descubrimiento], [Reutilización], [Páginas recorridas]),
+  [UKRI], [10/10], [30/30], [3/3],
+  [Wellcome], [0/6], [6/6], [1/1],
+  [SPRI], [0/10], [2/10], [1/1],
+), caption: [Direcciones recuperadas en cada fase y páginas visitadas dentro de la muestra.])
+
+En UKRI se reprodujeron dos avances consecutivos. En Wellcome el selector guardado recuperó las seis fichas aunque el nuevo intento de descubrimiento no produjo una colección utilizable. En SPRI el selector abarcó el segundo grupo de ayudas y dejó fuera las ocho del primero. El navegador detectó las tres modificaciones que invalidaban el selector y conservó la misma secuencia en los tres controles.
+
+*Procedencia documental.* En la copia del catálogo se verificaron las 10 392 asociaciones de fragmentos con secciones y las 14 257 con anexos. Las 24 649 permitieron identificar la ficha de origen y la posición del texto en la fuente.
 
 == Clasificación de convocatorias
 
@@ -321,6 +333,8 @@ El clasificador acertó en *28 de 36 textos*. Aceptó doce de las dieciocho conv
   [*Total*], [*28/36*], [*21/22*], [*16/43*], [*4/30*], [*31/31*], [*24/31*],
 ), caption: [Aciertos de clasificación y cobertura de las anotaciones. Los atributos utilizan etiquetas fijas. Los hechos exigen coincidencia exacta. Las dos últimas columnas cuentan oraciones pertinentes incluidas en los bloques antes y después del filtrado.])
 
+*Redundancia.* Los bloques finales contenían 28 apariciones de oraciones anotadas. De ellas, 24 eran pertinentes y cuatro ajenas al requisito. Ninguna se repitió literalmente dentro del mismo caso.
+
 *Extracción de atributos.* El esquema fijo recuperó 16 intervalos de los 43 anotados y añadió 48 sin correspondencia. Su precisión fue del 25,0 % y su F1, del 29,9 %. Con las etiquetas descubiertas se generaron 88 intervalos y ninguno coincidió a la vez en campo y límites con la referencia.
 
 Se repitió el problema de vocabulario observado en la primera prueba. Entre las etiquetas de cierre aparecieron dos expresiones que el evaluador dejaba fuera de las equivalencias admitidas.
@@ -380,9 +394,9 @@ La evaluación de requisitos acertó en *24 de 48 casos*. Se identificaron ocho 
 
 *Elegibilidad.* En una fuente, las ocho decisiones quedaron indeterminadas. Solo dos correspondían a perfiles incompletos. En los otros seis casos, el modelo disponía del dato necesario.
 
-La capacidad limitada de d1-2B podría explicar parte de estas dificultades para relacionar el perfil con las condiciones. La #link(<futuro>)[comparación con modelos más capaces] permitiría comprobarlo con los mismos casos.
+*Seguimiento.* De las 387 condiciones del catálogo, 381 tenían al menos una pregunta asociada. Al presentar cada condición como pendiente, la aplicación seleccionó una pregunta vinculada en 381 casos (98,4 %). Las seis restantes carecían de asociación. Al marcar las preguntas como contestadas, ninguna volvió a proponerse.
 
-*Consulta.* El sistema emitió 47 afirmaciones en catorce respuestas. En dos ocasiones citó otras condiciones del programa al faltar el dato solicitado.
+*Consulta.* Las 47 citas de las catorce respuestas coincidieron con el texto y la dirección de sus resúmenes. De las doce consultas con respaldo, diez obtuvieron el dato correcto. En Startup Capital se describió la finalidad de la ayuda y se omitió el límite de 18 meses. En Renove Smart Industry se atribuyó el 25 % a un concepto distinto de los servicios de consultoría. En dos preguntas sin respaldo se citaron otras condiciones del programa.
 
 #ejemplo([Una cita correcta con el umbral invertido], [
 *Fuente.* Las bases de Renove Smart Industry exigían que el presupuesto del proyecto superara los 50 000 euros.

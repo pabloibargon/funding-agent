@@ -4,13 +4,7 @@
 #import "../assets/figuras.typ": ejemplo
 = Diseño de la evaluación <evaluacion>
 
-Las pruebas siguen el recorrido de una convocatoria desde su localización en el portal hasta la respuesta a una consulta. Para poder atribuir los errores a una etapa concreta, cada prueba recibe una entrada conocida y compara la salida con una referencia. En los ensayos de coste se comparan dos formas de procesar los mismos documentos.
-
-Las #link(<preguntas>)[preguntas de investigación] orientan la selección de las pruebas.
-
-- *PI1.* Navegación y reconocimiento de convocatorias individuales.
-- *PI2.* Localización, extracción y filtrado de requisitos.
-- *PI3.* Respuestas a preguntas con y sin respaldo documental.
+Se evalúa cada etapa con entradas conocidas para atribuir los errores a la navegación y clasificación (PI1), a la selección y extracción de requisitos (PI2) o a las respuestas con y sin respaldo (PI3). En los ensayos de coste se comparan dos formas de procesar los mismos documentos.
 
 La evaluación del perfil mide además cómo afectan las decisiones de elegibilidad a la ordenación. Se revisaron las anotaciones del banco inicial. Los ejemplos reproducen entradas y salidas esperadas de ese banco, con los títulos que permiten localizar las fichas en los archivos del #link(<anexo>)[anexo]. Los #link(<resultados>)[resultados] se presentan en el capítulo siguiente.
 
@@ -30,21 +24,17 @@ La evaluación del perfil mide además cómo afectan las decisiones de elegibili
 
 Las pruebas utilizan los #link(<modelos>)[modelos de la configuración local]. El #link(<panel>)[último ensayo] repite las tareas con el mismo número de casos por portal para comparar las seis fuentes.
 
-== Navegación
+== Criterios de éxito y pruebas adicionales <criterios-oe>
 
-*Objetivo.* Comprobar que el agente recorre el listado en orden y se detiene cuando se repite una página.
+Se aplican los umbrales de la introducción como criterios de valoración del prototipo, definidos en la revisión de la memoria. Cada objetivo exige cumplir todos sus mínimos. Se admite hasta un error de cada cinco en las decisiones que el solicitante puede revisar y se exige el mismo mínimo de 0,80 en F1 para equilibrar precisión y exhaustividad. Se reduce la tolerancia a uno de cada diez casos para pérdidas de cobertura, repeticiones y respuestas al solicitante. La procedencia se exige siempre porque permite comprobar cada salida. Los resultados de extracción, ordenación, elegibilidad y consulta corresponden al #link(<panel>)[panel equilibrado].
 
-*Procedimiento.* Chromium abre páginas de prueba con listados conocidos. El agente recorre las páginas y registra los títulos en el orden de aparición.
+*OE1. Navegación.* El 27 de diciembre de 2026 se conservaron los listados de tres portales con recorridos guardados. Se eligieron tres páginas consecutivas de UKRI para probar el avance, la sección principal de seis programas de Wellcome y las dos agrupaciones de ayudas de SPRI en castellano. Se anotaron las direcciones de las tarjetas antes de ejecutar el agente sobre las copias HTML en Chromium.
 
-#ejemplo([Ejemplo de navegación con un enlace de página fijo], [
-*Acción.* Pulsar dos veces el enlace «2», que sigue habilitado tras el primer clic.
+Se mide la cobertura por portal. En el descubrimiento se cuentan las direcciones de referencia recuperadas con un localizador compilado en la primera página. En la reutilización se suman los aciertos por página y se dividen por el total de direcciones de la muestra del portal. Para UKRI se exige además visitar las tres páginas. En cada portal se modifica un elemento del que depende el selector y se comprueba si el navegador detecta la pérdida de la colección. Como control, se añade una clase al cuerpo de la página y se exige que conserve las mismas fichas en el mismo orden.
 
-*Primera ejecución.* Se espera un avance y los títulos «Premios de fotografía» y «Residencias artísticas», en ese orden.
+*OE2. Procedencia.* Se comprueban todas las asociaciones entre texto y fuente del catálogo. Cada una debe conducir a una ficha con dirección y a una posición única en su sección o anexo. Se exige además la dirección del anexo y, en los PDF, un intervalo de páginas válido.
 
-*Segunda ejecución.* Se espera que el rastreador detecte la repetición y detenga el recorrido.
-])
-
-*Métricas.* Se cuentan las pruebas superadas. Cada una exige que coincidan los títulos, su orden y el momento en que se detiene el recorrido.
+*OE3–OE5. Comprobaciones complementarias.* Se cuentan las apariciones de oraciones anotadas en los bloques finales y se consideran repetidas las que siguen a la primera dentro de un caso. Para cada condición del catálogo se simula un único requisito pendiente y se comprueba si la primera pregunta de seguimiento está vinculada a él. En consulta se contrasta cada cita con la dirección y el texto del resumen. Un asistente de IA cotejó las respuestas con las referencias y señaló la afirmación que acredita el dato solicitado, con su sentido y sus unidades.
 
 == Clasificación de convocatorias
 

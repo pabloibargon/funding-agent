@@ -4,9 +4,9 @@
 
 *PI1. ¿Cómo puede un agente reconocer listados en distintos portales, reutilizar el recorrido y detectar cambios en la estructura de las páginas?*
 
-La estructura repetida de las fichas permite a Crawlstr construir un rastreador para cada portal durante la primera visita. El agente agrupa los elementos que comparten esa estructura y el modelo elige el grupo de convocatorias. Tras comprobar que el localizador recupera las fichas en el orden correcto, el agente lo guarda junto con las acciones de navegación.
+Crawlstr agrupa las fichas por su estructura y guarda el localizador y las acciones de navegación. En las #link(<res-nav>)[copias de los tres portales], el descubrimiento recuperó la colección completa de UKRI. Los selectores guardados recuperaron 38 de las 46 fichas, incluidas las 30 de las tres páginas de UKRI. En Wellcome permitieron recuperar las seis fichas incluso cuando falló el nuevo descubrimiento.
 
-A partir de entonces, el navegador puede incorporar nuevas convocatorias sin consultar de nuevo al modelo. En cada actualización #link(<reutilizar>)[comprueba que el recorrido sigue funcionando]. Si el listado desaparece o la paginación deja de aportar registros nuevos, la extracción se detiene.
+El navegador detectó los tres cambios que invalidaban los selectores. El caso de SPRI muestra un fallo más difícil de reconocer. El selector seguía devolviendo dos ayudas válidas, aunque otras ocho quedaban fuera de su alcance.
 
 *PI2. ¿Cómo influyen la división del texto y la selección de fragmentos en la recuperación de requisitos de elegibilidad en fichas y anexos extensos?*
 
@@ -23,24 +23,31 @@ Una cita correcta, por sí sola, no garantiza que la respuesta respete el sentid
 #pagebreak(weak: true)
 == Balance del trabajo
 
-El prototipo reúne en un mismo recorrido la búsqueda de financiación, la evaluación del perfil y la consulta de las bases. La principal aportación es que el solicitante puede revisar una recomendación en sentido inverso. Desde la valoración de una convocatoria puede identificar el requisito que la motivó y abrir el pasaje que lo sustenta.
+Los resultados respaldan parcialmente la #link(<preguntas>)[hipótesis]. El prototipo permite ordenar convocatorias y volver desde una cita al texto original. La cobertura depende de la estructura del listado y la valoración del perfil puede alterar una recomendación acertada. En la #link(<res-orden>)[prueba inicial], la elegibilidad desplazó tres referencias del primer al segundo puesto.
 
-La *búsqueda temática* fue la parte más consistente de la recomendación. En el catálogo de 494 fichas, el método vectorial situó la convocatoria de referencia en primer lugar en 43 de las 72 consultas del #link(<panel-rec>)[panel de seis fuentes]. La búsqueda por términos lo consiguió en 19.
+#figure(table(
+  columns: (0.9fr, 2.45fr, 0.9fr),
+  inset: (x: 4pt, y: 4pt),
+  table.header([Objetivo], [Resultados frente a los mínimos], [Balance]),
+  [OE1. Rastreo], [Solo UKRI alcanzó el 90 % en ambas fases. Se detectaron 3/3 cambios sin falsas alarmas.], [No alcanzado],
+  [OE2. Origen], [El 100 % de las 24 649 asociaciones conservó la procedencia y la posición.], [Alcanzado],
+  [OE3. Extracción], [F1 del 29,9 % y 24/31 oraciones conservadas (77,4 %), por debajo del 80 %. Cero repeticiones en 28 apariciones.], [No alcanzado],
+  [OE4. Prioridad], [12/12 primeros puestos y pregunta vinculada en 381/387 casos. La elegibilidad acertó en 24/48 casos (50 %).], [No alcanzado],
+  [OE5. Consulta], [47/47 citas verificadas. Acierto y abstención de 10/12 cada uno (83,3 %), por debajo del 90 %.], [No alcanzado],
+), caption: [Cumplimiento de los cinco objetivos específicos.])
 
-La *evaluación del perfil* fue el punto más débil. En la #link(<res-orden>)[prueba de ordenación], incorporar la elegibilidad desplazó tres referencias del primer al segundo puesto. La capacidad del modelo compacto para interpretar requisitos compuestos es una de las posibles causas de estos errores.
-
-Se completaron los tres hitos de la #link(<plan>)[planificación]. El principal cambio de diseño consistió en sustituir los adaptadores específicos de cada portal por recorridos reutilizables. Los modelos compactos permitieron ejecutar el proceso en CPU.
-
-La #link(<preguntas>)[hipótesis inicial] plantea que la asistencia puede reducir el tiempo de análisis y mejorar la selección frente a la búsqueda manual. Los ensayos demuestran que se pueden automatizar la localización de convocatorias y la recuperación de pasajes. Cuantificar el ahorro de tiempo exige comparar ambas formas de trabajo con solicitantes que resuelvan las mismas tareas.
+Se completaron los tres hitos de la #link(<plan>)[planificación]. Los recorridos reutilizables sustituyeron a los adaptadores específicos de cada portal y los modelos compactos permitieron ejecutar el proceso en CPU.
 
 == Trabajo futuro <futuro>
+
+*Comparación con la búsqueda manual.* Se compararía el trabajo con y sin asistencia mediante tareas equivalentes realizadas por solicitantes. Se medirían el tiempo de análisis y la calidad de la selección con una referencia común.
 
 *Comparación con modelos de lenguaje más capaces.* La arquitectura permite sustituir cada modelo por separado. Para estudiar las #link(<limites>)[limitaciones de la configuración local], se repetirían las pruebas con modelos de mayor tamaño de la misma familia, siempre que admitan las mismas tareas.
 
 - *Elegibilidad.* Se entregarían a cada modelo los mismos perfiles y requisitos. Interesa comprobar si resuelve más casos con datos suficientes sin aumentar los rechazos incorrectos.
 - *Consulta documental.* Primero se cambiaría el generador manteniendo fijo el verificador. Después se presentarían las mismas afirmaciones y citas a distintos verificadores. Así se podría medir por separado cuántos errores se generan y cuántos se detectan.
 
-En ambos ensayos se medirían también la memoria y el tiempo de respuesta. Con esos datos se podría decidir si conviene reservar el modelo de mayor tamaño para revisar los casos dudosos.
+Se mediría el coste en memoria y tiempo para decidir si conviene reservar el modelo mayor para casos dudosos.
 
 #pagebreak(weak: true)
 *Comparación de modelos multilingües.* Se repetirían las consultas en castellano, catalán, euskera e inglés con distintos modelos de representación. Para cada uno se reconstruiría el índice con los mismos documentos y se mediría la posición de la convocatoria y del pasaje que contiene el requisito.
