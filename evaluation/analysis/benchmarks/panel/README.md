@@ -1,8 +1,12 @@
-# Evaluación de seis fuentes
+# Comparación de seis portales de financiación
 
-[Resultados por fuente](REPORT.md) | [Métricas de Crawlstr](crawlstr/REPORT.md) | [Métricas de Funding Agent](funding-agent/REPORT.md)
+El panel compara convocatorias de la BDNS en castellano, UKRI, Wellcome y Funding & Tenders en inglés, ACCIÓ en catalán y SPRI en euskera. Cada portal aporta el mismo número de ejemplos por tarea.
 
-El panel cubre la BDNS, UKRI, Wellcome, el portal europeo Funding & Tenders, ACCIÓ y SPRI. Las lenguas de publicación son, respectivamente, castellano, inglés, inglés, inglés, catalán y euskera. Cada fuente aporta los siguientes casos.
+La prueba de búsqueda utiliza las mismas 72 consultas en dos catálogos, uno de 18 fichas y otro de 494.
+
+[Resultados por fuente e idioma](REPORT.md) · [Extracción y búsqueda](crawlstr/REPORT.md) · [Elegibilidad, recomendaciones y chat](funding-agent/REPORT.md)
+
+## Qué aporta cada portal
 
 | Tarea | Casos por fuente | Diseño |
 |---|---:|---|
@@ -10,23 +14,28 @@ El panel cubre la BDNS, UKRI, Wellcome, el portal europeo Funding & Tenders, ACC
 | Descubrimiento del esquema | 3 | Resúmenes de desarrollo distintos de los utilizados para evaluar atributos |
 | Extracción de atributos | 3 | Posiciones de caracteres para etiquetas fijas y descubiertas |
 | Límites de oración y evidencias | 4 | Tres fragmentos con requisitos y un control negativo |
-| Recuperación | 12 | Tres resúmenes objetivo con una consulta en cada lengua, ca, eu, es y en |
+| Recuperación | 12 | Tres resúmenes objetivo con una consulta en cada uno de los cuatro idiomas |
 | Elegibilidad | 8 | Dos registros con las cuatro etiquetas de condición para cada uno |
 | Ordenación | 2 | Una referencia por perfil entre las doce candidatas |
 | Preguntas | 4 | Un dato disponible y otro ausente para cada registro |
 
-El autor revisó la evaluación anterior. El asistente preparó esta ampliación a partir del texto capturado de los portales antes de evaluar cada módulo. Algunos casos y traducciones reutilizan material anterior. Los recuentos se presentan por separado y no deben añadirse al experimento anterior como observaciones independientes.
+Un asistente de IA preparó los casos a partir de los textos de los portales antes de evaluar cada módulo. El panel comparte algunos ejemplos y traducciones con las pruebas de cada módulo.
 
-- La clase positiva identifica una convocatoria individual independientemente de su fecha de cierre. Los controles incluyen concesiones directas, noticias e información sobre trámites.
-- Los datos de extracción usan posiciones literales de caracteres Unicode. Los títulos y plazos repetidos en las tarjetas europeas se anotan en las dos posiciones visibles. Un máximo por solicitante no cuenta como presupuesto total. Los alias localizados solo afectan a la evaluación del campo. La instrucción de extracción permanece en inglés para todas las fuentes.
-- Los identificadores de evidencia indican el registro y el fragmento. Los hechos agrupan índices de oraciones equivalentes. Se informa por separado de la coincidencia exacta y de la cobertura de oraciones. Un bloque puede contener la oración pertinente sin obtener una coincidencia exacta.
-- La recuperación compara 18 objetivos en un conjunto cerrado y después reutiliza las 72 consultas frente a los 494 resúmenes. El script del catálogo completo comprueba las huellas de la instantánea anterior y recalcula los vectores en memoria. Los empates se resuelven por identificador ascendente.
-- El corpus de la aplicación incluye el resumen y, cuando es necesario, un extracto del fragmento indicado. La elegibilidad evalúa un requisito facilitado. La cuarta clase comprueba un texto que no es un requisito. La recomendación compara la ordenación semántica con una ponderación de elegibilidad de 0,25. En preguntas y respuestas, la ausencia significa que el dato no aparece en el extracto facilitado. Una salida con afirmaciones no demuestra por sí sola la corrección de la respuesta. La plantilla de revisión está sin puntuar.
-- Las trazas históricas de estrategias europeas y la auditoría regional de pasajes son experimentos separados. El panel no mide la navegación en directo por los portales.
+## Cómo leer las métricas
 
-## Reproducción
+**Clasificación y extracción.** Una convocatoria individual cuenta como acierto aunque ya haya cerrado. Entre los ejemplos negativos hay concesiones directas, noticias y trámites. Para los atributos importa la posición exacta del texto. Por ejemplo, si una tarjeta europea repite el plazo, las dos apariciones cuentan. Un límite por solicitante queda fuera del presupuesto total. Las instrucciones de extracción están en inglés y la puntuación admite nombres de campos en las lenguas de cada portal.
 
-Desde la raíz del repositorio, valida los datos antes de la inferencia. Los siguientes comandos escriben en un directorio temporal para conservar los archivos publicados.
+**Requisitos.** Varias oraciones pueden expresar el mismo hecho. El informe distingue entre recuperar el pasaje exacto y conservar la oración pertinente dentro de un bloque más largo. La segunda medida ayuda a entender qué información sigue disponible después del filtrado.
+
+**Búsqueda y recomendación.** Las 72 consultas corresponden a 18 fichas con cuatro consultas cada una. Los empates se resuelven por identificador ascendente. Para recomendar convocatorias, el panel compara la ordenación semántica con otra que da un peso de 0,25 a la elegibilidad. Cada caso de elegibilidad proporciona un requisito o, como control, un texto sin requisitos.
+
+**Preguntas y respuestas.** El chat recibe el resumen y, en algunos casos, un pasaje adicional. La prueba distingue entre preguntas con respuesta en el texto y preguntas que requieren más información.
+
+## Consultar o repetir el análisis
+
+Desde la raíz, `python3 evaluation/analysis/benchmarks/panel/report.py` genera el resumen a partir de las predicciones guardadas, sin consultar servicios externos.
+
+Para volver a ejecutar los modelos, el [anexo de la memoria](../../../../docs/chapters/11-anexo.typ) detalla las versiones utilizadas. Estos comandos comprueban los datos y guardan las nuevas predicciones en un directorio temporal.
 
 ```sh
 panel="$PWD/evaluation/analysis/benchmarks/panel"
@@ -38,10 +47,8 @@ out=$(mktemp -d)
     --data "$panel/funding-agent/data" --output "$out/funding-agent")
 ```
 
-Utiliza los modelos locales y las versiones indicadas en el anexo de la memoria. Solo la ejecución con el catálogo completo necesita PostgreSQL. Sobrescribe `catalogue.jsonl` si la base de datos coincide con la instantánea original.
+Solo la búsqueda sobre las 494 fichas necesita PostgreSQL. El siguiente comando comprueba que la base coincide con el catálogo de evaluación y sobrescribe `catalogue.jsonl` si la comprobación tiene éxito.
 
 ```sh
 (cd crawlstr && uv run python "$panel/catalogue.py")
 ```
-
-Para validar y reproducir el resumen archivado sin servicios ni llamadas a modelos, ejecuta `python3 evaluation/analysis/benchmarks/panel/report.py`. Los informes individuales de cada módulo incluyen precisión y F1 junto a los recuentos de exhaustividad.

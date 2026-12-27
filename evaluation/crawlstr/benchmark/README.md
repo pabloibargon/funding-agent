@@ -1,10 +1,35 @@
 # Evaluación de Crawlstr
 
-La evaluación ampliada utiliza fragmentos congelados de la base de datos de convocatorias con las direcciones de las fuentes y los identificadores de registro. Las adiciones son anotaciones preparadas con ayuda de IA a partir del texto de origen, sin utilizar los campos extraídos ni las predicciones como etiquetas. El autor de la memoria revisó las etiquetas. Ejecuta `python3 evaluation/analysis/check_benchmarks.py` desde el repositorio principal para comprobar las referencias, la coherencia de los intervalos y la separación de los conjuntos.
+¿Cómo distingue Crawlstr una convocatoria de una ayuda ya concedida? ¿Puede localizar la misma ficha si la consulta está en inglés o en castellano? El [informe de resultados](../../analysis/benchmarks/crawlstr/REPORT.md) recoge estas pruebas con textos de la BDNS, UKRI y Wellcome.
 
-## Ejecución
+Los ejemplos incluyen convocatorias fáciles de confundir, como las de astronomía solar y extrasolar. Cada consulta tiene una ficha de referencia.
 
-Desde `crawlstr/`, ejecuta `uv sync`, inicia Ollama con soporte SystemOne y asegúrate de que están disponibles `d1:2b`, `embeddinggemma` y `lfm3`. Las tareas de metadatos también necesitan el punto de control `fastino/gliner2.5-multi-v1` en la caché de Hugging Face.
+## Qué mide cada prueba
+
+| Tarea | Muestra | Qué se compara |
+| --- | --- | --- |
+| `records` | 18 convocatorias y 18 ejemplos negativos | Si el sistema acepta las convocatorias individuales y descarta concesiones, organizaciones y textos administrativos. |
+| `boundaries` | 24 fragmentos | Dónde empieza y termina cada oración. |
+| `retrieval` | 12 resúmenes de la BDNS, 9 de UKRI y 3 de Wellcome | La posición de la ficha esperada para una consulta en inglés y otra en castellano por ficha. |
+| `evidence` | 24 fragmentos, 8 sin requisitos | Qué requisitos se identifican al principio y cuáles se conservan tras el filtrado. |
+| `fixed` | 9 resúmenes de la BDNS, 9 de UKRI y 3 de Wellcome | Las posiciones exactas de cinco campos definidos de antemano. |
+| `discovered` | 3 resúmenes adicionales por fuente para descubrir los campos y los 21 anteriores para evaluarlos | Qué campos propone el modelo y dónde encuentra sus valores en textos que no ha visto durante el descubrimiento. |
+
+El informe desglosa las métricas por fuente e idioma. Para la búsqueda, Recall@1 y Recall@3 indican con qué frecuencia la ficha aparece en primer lugar o entre las tres primeras. El rango recíproco medio (MRR) da más peso a los primeros puestos.
+
+## Cómo se anotaron los textos
+
+Un asistente de IA ayudó a preparar las anotaciones a partir del texto original. El autor revisó las etiquetas. Cada ejemplo conserva la dirección de la fuente y el identificador de registro. Las referencias proceden del texto y son independientes de las predicciones.
+
+Los cinco campos son título, solicitantes, presupuesto total, plazo e intensidad de la ayuda. Solo cuentan los valores explícitos. Cada intervalo de `gold_spans` incluye el carácter inicial y excluye el final, lo que permite distinguir apariciones repetidas. Los alias de [tasks.py](tasks.py) relacionan los nombres en inglés y castellano.
+
+Para los requisitos, `facts` agrupa las oraciones que expresan el mismo hecho. La numeración comienza en cero y los segmentos se unen con espacios antes de la extracción. Cada predicción puede coincidir con una sola referencia, de modo que tanto los duplicados como las omisiones afectan a la puntuación.
+
+## Repetir las pruebas
+
+Los textos están en [data](data/), así que puedes trabajar sin PostgreSQL. Desde `crawlstr/`, prepara el entorno con `uv sync`. Necesitas Ollama con soporte para SystemOne y los modelos `d1:2b`, `embeddinggemma` y `lfm3`. Para los metadatos también hace falta `fastino/gliner2.5-multi-v1` en la caché de Hugging Face.
+
+El primer comando ejecuta todas las pruebas. Los otros dos son ejemplos para seleccionar tareas concretas.
 
 ```sh
 PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.run
@@ -12,21 +37,12 @@ PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.run --tasks records
 PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.run --tasks fixed boundaries
 ```
 
-Los resultados se escriben en `../evaluation/crawlstr/benchmark/latest/REPORT.md` y `predictions.jsonl`. Utiliza `--output PATH` para cambiar el directorio de salida y `--ollama URL` para seleccionar otro servidor Ollama. Recalcula las puntuaciones de predicciones guardadas con `PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.report ../evaluation/crawlstr/benchmark/latest/predictions.jsonl`. Los conjuntos congelados no necesitan acceso a la base de datos.
+El informe y las predicciones se guardan en `../evaluation/crawlstr/benchmark/latest/`. Puedes elegir otra carpeta con `--output RUTA` y otro servidor con `--ollama URL`.
 
-## Tareas y anotaciones
+Para recalcular las métricas a partir de las predicciones guardadas, desde el mismo directorio de Crawlstr ejecuta el siguiente comando.
 
-| Tarea | Conjunto de datos | Anotación y puntuación |
-|---|---|---|
-| `records` | 36 resúmenes y fragmentos, 18 positivos y 18 negativos que incluyen bloques administrativos de fechas | Aceptar oportunidades individuales y rechazar concesiones, organizaciones y otros contenidos que no son oportunidades. Se informa de la exactitud y de la precisión, exhaustividad y F1 de la clase positiva. |
-| `boundaries` | 24 fragmentos de evidencias | Comparar los límites de oración con los segmentos anotados. |
-| `retrieval` | 24 resúmenes reales, 12 de BDNS, 9 de UKRI y 3 de Wellcome, cada uno con una consulta en inglés y otra en castellano | Cada consulta tiene un registro objetivo. Se informa de recall@1, recall@3 y rango recíproco medio. |
-| `evidence` | 24 fragmentos, incluidos 8 negativos | Extraer evidencias de elegibilidad. La referencia enumera los índices de oración agrupados por hecho equivalente. Se puntúan los enunciados iniciales, los hechos y las evidencias finales. |
-| `fixed` | 21 resúmenes, 9 de BDNS, 9 de UKRI y 3 de Wellcome | Extraer cinco campos fijos y puntuar los intervalos exactos de caracteres Unicode. Los campos ausentes se anotan como vacíos. |
-| `discovered` | 9 resúmenes de desarrollo separados, 3 por fuente, y los mismos 21 resúmenes reservados para prueba | Descubrir un esquema por fuente y puntuar sus campos y los intervalos del conjunto de prueba. Los identificadores de desarrollo y prueba no se solapan. |
+```sh
+PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.report ../evaluation/crawlstr/benchmark/latest/predictions.jsonl
+```
 
-Las anotaciones de metadatos utilizan intervalos semiabiertos `gold_spans` sobre el resumen original, que permiten distinguir valores repetidos. Los títulos, solicitantes, presupuestos totales, plazos e intensidades de ayuda se anotan solo cuando aparecen explícitamente. Los alias de campos de `tasks.py` relacionan etiquetas inglesas y españolas para la puntuación. Los fragmentos conservan el texto capturado e identifican el registro original y el fragmento o segmento del resumen mediante el identificador de caso. Para la inferencia, los segmentos se unen con espacios. `facts` utiliza índices de segmento que comienzan en cero y agrupa las alternativas equivalentes. La correspondencia uno a uno penaliza tanto las salidas adicionales como las omitidas.
-
-El informe presenta resultados agregados, por fuente y por lengua. En esta muestra, la fuente y el idioma varían conjuntamente. Su tamaño, la selección manual de fragmentos y la anotación de un único objetivo por consulta permiten usarla para pruebas de regresión, pero no para estimar resultados sobre toda la población. No mide la navegación en directo, la exhaustividad de evidencias en documentos completos ni las decisiones de elegibilidad. Se eliminaron resultados sintéticos archivados porque no evalúan este conjunto.
-
-La ampliación incluye alternativas próximas, como astronomía solar y extrasolar o dos líneas de eficiencia energética de IA. Para comparaciones emparejadas con BM25, pasa las predicciones guardadas a `evaluation/analysis/lexical.py` en el repositorio principal. El remuestreo estratificado selecciona registros dentro de cada fuente, manteniendo emparejadas las dos lenguas y ambos métodos, y conserva fijo el conjunto de candidatas.
+La [comparación con BM25](../../analysis/lexical.py) mantiene juntas las dos consultas de cada ficha y los resultados de ambos métodos. El remuestreo se realiza dentro de cada fuente y conserva las mismas candidatas.

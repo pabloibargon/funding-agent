@@ -1,13 +1,22 @@
-# Ejecución congelada de la evaluación, 14 de diciembre de 2026
+# Experimentos de Crawlstr y Funding Agent
 
-Los dos informes y archivos de predicciones utilizan las anotaciones ampliadas. El conjunto de datos de Crawlstr también se archiva junto a las predicciones para conservar la versión evaluada. Los bancos activos están en `evaluation/crawlstr/benchmark/data/`. Los casos de Funding Agent se encuentran en `evaluation/funding-agent/benchmark/data/` del repositorio principal. Desde la raíz de la memoria, comprueba los datos con `sha256sum -c evaluation/analysis/benchmarks/inputs.sha256`.
+Cada experimento incluye un informe con las métricas por tarea y un archivo JSONL con las predicciones de cada caso.
 
-Los datos se fijaron antes de la evaluación. Las consultas, etiquetas y perfiles añadidos fueron redactados por un asistente de IA a partir del material de origen congelado. El autor revisó las anotaciones del banco original. Son casos de regresión, no muestras independientes de todas las convocatorias. Para repetir la evaluación no se necesitan páginas activas ni datos de solicitantes.
+| Proyecto | Informe | Predicciones |
+| --- | --- | --- |
+| Crawlstr | [Informe](crawlstr/REPORT.md) | [JSONL](crawlstr/predictions.jsonl) |
+| Funding Agent | [Informe](funding-agent/REPORT.md) | [JSONL](funding-agent/predictions.jsonl) |
 
-Crawlstr se ejecutó en dos grupos, primero boundaries, records, retrieval y evidence y después fixed y discovered. Funding Agent ejecutó eligibility, matching y QA por separado. Las predicciones de cada suite se concatenaron en ese orden y se evaluaron con su propio módulo benchmark.report. El archivo de revisión de QA es una plantilla sin rellenar.
+## Datos y método
 
-El remuestreo emparejado de BM25 y el diagnóstico exploratorio de oraciones completas pueden reproducirse con los comandos del anexo de la memoria. El segundo se añadió después de examinar la ampliación de bloques y complementa las puntuaciones estrictas.
+Los ejemplos proceden de textos guardados antes del experimento. El autor participó en la revisión de las anotaciones y un asistente de IA ayudó a redactar consultas, etiquetas y perfiles.
 
-El [informe regional](regional/REPORT.md) utiliza el catálogo de 494 registros. Consulta los [métodos regionales](../regional/README.md) para reproducirlo. Cada fila de idioma evalúa los mismos seis objetivos de la fuente regional indicada. Las lenguas de consulta y registro utilizan códigos ISO, ca para catalán, eu para euskera, es para castellano y en para inglés.
+[Crawlstr](../../crawlstr/benchmark/) evaluó primero `boundaries`, `records`, `retrieval` y `evidence`, y después `fixed` y `discovered`. [Funding Agent](../../funding-agent/benchmark/) evaluó por separado `eligibility`, `matching` y `qa`. Para cada informe se reunieron las predicciones en ese orden y se calcularon las métricas con el módulo `benchmark.report` correspondiente.
 
-El [panel de seis fuentes](panel/README.md) es una comparación equilibrada independiente que utiliza los seis portales y cuatro lenguas de consulta. Sus datos y predicciones se conservan por separado de los informes históricos anteriores.
+La carpeta [data](crawlstr/data/) conserva los ejemplos de Crawlstr usados en esta ejecución. Los [casos de Funding Agent](../../funding-agent/benchmark/data/) están junto al código de evaluación. Puedes comprobar los archivos desde la raíz con `sha256sum -c evaluation/analysis/benchmarks/inputs.sha256`.
+
+El [anexo de la memoria](../../../docs/chapters/11-anexo.typ) explica la comparación emparejada con BM25 y el análisis de oraciones completas. Este análisis permite identificar los fragmentos que incluyen la oración correcta junto con texto adicional.
+
+## Otros experimentos
+
+El [estudio regional](../regional/) amplía la búsqueda a 494 fichas. El [panel de seis fuentes](panel/) compara los portales con el mismo número de casos por tarea. Cada estudio tiene sus propias predicciones y su propio informe.

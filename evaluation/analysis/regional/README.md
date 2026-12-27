@@ -1,13 +1,25 @@
-# Recuperación e ingesta regional
+# Búsqueda de convocatorias en catalán y euskera
 
-Ejecuta estos comandos desde la raíz de la memoria con el entorno de Crawlstr instalado. La muestra parte de 12 direcciones públicas conocidas de fichas de ACCIÓ y SPRI. Evalúa la ingesta y la recuperación, sin evaluar el descubrimiento autónomo de listados. Las páginas actuales pueden diferir de las indexadas el 14 de diciembre de 2026.
+El estudio analiza cómo Crawlstr recoge el contenido de seis fichas de ACCIÓ y seis de SPRI y cómo se localizan en un catálogo de 494 convocatorias.
+
+Cada ficha tiene una consulta en catalán (`ca`), euskera (`eu`), castellano (`es`) e inglés (`en`).
+
+## Consultas y datos
+
+En el [informe regional](../benchmarks/regional/REPORT.md), cada fila de idioma repite los mismos seis objetivos de la fuente correspondiente. Un asistente de IA redactó las 48 consultas regionales antes del experimento. Las 48 consultas en castellano e inglés de la prueba de Crawlstr también se evaluaron sobre las 494 fichas.
+
+Puedes consultar y comprobar los resultados guardados desde la raíz del repositorio sin volver a visitar los portales.
 
 ```sh
 python3 evaluation/analysis/regional/evaluate.py
 python3 evaluation/analysis/regional/check.py
 ```
 
-Estos comandos solo leen la ejecución guardada. Para una nueva ejecución se necesitan PostgreSQL y Ollama. Utiliza una base independiente o la instancia de convocatorias prevista mediante `CRAWLSTR_POSTGRES_DSN`. Los siguientes comandos escriben los registros regionales y enriquecen los dos grupos de fuentes. La ingesta omite las direcciones existentes salvo que se solicite `--refresh SLUG`. El enriquecimiento sustituye los metadatos del grupo de fuentes seleccionado y se detiene si el grupo está ampliado o incompleto.
+## Repetir el experimento
+
+Para reproducir la búsqueda hacen falta los mismos identificadores y resúmenes del [catálogo de evaluación](../benchmarks/regional/catalogue.jsonl).
+
+La ejecución requiere el entorno de Crawlstr, PostgreSQL, Ollama y los modelos en caché. Selecciona la base de datos con `CRAWLSTR_POSTGRES_DSN`. **La fase de metadatos sustituye los de cada fuente y los dos últimos comandos sobrescriben los resultados guardados.**
 
 ```sh
 export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=3
@@ -20,8 +32,8 @@ crawlstr/.venv/bin/python evaluation/analysis/regional/audit.py
 crawlstr/.venv/bin/python evaluation/analysis/regional/evaluate.py --run
 ```
 
-La auditoría comprueba los vectores de secciones y documentos, la paginación de los PDF y un pasaje seleccionado por registro. Los marcadores seleccionados son referencias para el diagnóstico y no constituyen una anotación completa de elegibilidad. Un cambio en una página puede requerir otro marcador. Las consultas regionales fueron redactadas por el asistente en cuatro lenguas antes de la evaluación y son independientes de la revisión del autor de los casos anteriores.
+La primera fase omite las direcciones que ya existen, salvo que se indique `--refresh SLUG`. La segunda se detiene si el grupo de fichas de una fuente está incompleto o se ha ampliado.
 
-Los dos últimos comandos sustituyen los resultados archivados. Para reproducir la búsqueda en el catálogo completo, utiliza los mismos 494 resúmenes e identificadores de `../benchmarks/regional/catalogue.jsonl`. Una base nueva con solo estos 12 registros carecerá de los objetivos y distractores originales. La evaluación utiliza una instantánea de solo lectura y reconstruye los vectores en memoria sin sobrescribir los almacenados. Las huellas del catálogo permiten detectar diferencias entre ejecuciones. Los empates se resuelven por identificador ascendente. Las 48 consultas anteriores se ejecutan sobre las mismas candidatas que las 48 nuevas. No combines las puntuaciones de la evaluación reducida de 24 candidatas con las del catálogo completo.
+La auditoría comprueba los vectores, la paginación de los PDF y un pasaje de cada ficha.
 
-En esta captura, el descubrimiento de esquemas en catalán no conservó etiquetas y el proceso se detuvo durante la extracción de evidencias. Se reanudó la extracción de los registros pendientes con el mismo selector, los mismos umbrales y el mismo modelo. Para repetir el proceso completo, ejecuta `ingest.py metadata ca`.
+La búsqueda utiliza una instantánea de solo lectura del catálogo. Las huellas del catálogo permiten detectar cambios entre ejecuciones. En caso de empate, aparece primero la ficha con el identificador menor.

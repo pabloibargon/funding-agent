@@ -1,6 +1,6 @@
 # Catálogo de ejemplo
 
-La copia del 14 de diciembre de 2026 contiene 494 fichas, 9.946 secciones, 266 documentos y 24.649 fragmentos de texto. Incluye los metadatos extraídos y el cuestionario de 129 preguntas, cinco de ellas generales. Los textos proceden de los portales públicos indicados en cada registro y conservan sus enlaces de origen. Se trata de una captura histórica y algunas convocatorias pueden haber cerrado. Comprueba los plazos y las condiciones en la publicación oficial.
+El catálogo que se abre con Funding Agent recoge 494 fichas del 14 de diciembre de 2026. Cada ficha conserva el enlace a su publicación original, donde puedes comprobar si la convocatoria sigue abierta.
 
 | Fuente | Fichas |
 | --- | ---: |
@@ -11,21 +11,23 @@ La copia del 14 de diciembre de 2026 contiene 494 fichas, 9.946 secciones, 266 d
 | ACCIÓ | 6 |
 | SPRI | 6 |
 
-Los identificadores y resúmenes corresponden al [catálogo utilizado en la evaluación](../evaluation/analysis/benchmarks/regional/catalogue.jsonl). Para distribuir la copia se recalcularon con EmbeddingGemma los vectores antiguos de la BDNS, con 768 dimensiones. En 50 fragmentos de un PDF se recuperó la codificación de las letras y los espacios que la fuente del documento había desplazado al área de uso privado de Unicode. Se mantienen las predicciones y mediciones originales de los bancos de evaluación.
+Además de los resúmenes, la copia incluye 9.946 secciones, 266 documentos, 24.649 fragmentos de texto y los metadatos de las convocatorias. Contiene los esquemas de Crawlstr y Funding Agent. Los perfiles de solicitantes, las conversaciones y los modelos quedan fuera de la copia.
 
-El cuestionario se generó sobre 387 condiciones. Las 26 condiciones incorporadas después siguen disponibles para evaluar el perfil, aunque carecen de preguntas asociadas en esta copia. Para generar otro cuestionario con el catálogo actual, ejecuta `docker compose run --rm --build questionnaire` desde la raíz. Esta operación utiliza Qwen y puede tardar en CPU.
+De las 129 preguntas del cuestionario, cinco son generales. El cuestionario se basa en 387 condiciones.
 
-## Carga con Docker
+## Abrir el catálogo con Docker
 
-`docker compose up --build` inicia la aplicación y restaura la copia al crear la base de datos. Para empezar con las tablas vacías utiliza `LOAD_SAMPLE=0` en la primera ejecución. El servicio `db-init` comprueba la integridad de las partes antes de restaurar en una sola transacción. Los reinicios conservan la base ya inicializada. Para ensayar otra configuración sin perder los datos, utiliza otro nombre de proyecto Compose y otro puerto.
+Desde la raíz del repositorio, `docker compose up --build` comprueba la integridad de la copia y la restaura al crear la base de datos. En los siguientes arranques se conservan los datos existentes. Puedes [probar la aplicación](../README.md) en el puerto 8501 o abrir una instancia independiente con las tablas vacías en el puerto 8502.
 
 ```sh
 LOAD_SAMPLE=0 APP_PORT=8502 docker compose -p funding-vacio up --build
 ```
 
-## Verificación y restauración manual
+## Restaurar la copia en PostgreSQL
 
-Los archivos `grants.dump.00`, `.01` y `.02` son partes consecutivas de un solo volcado en formato personalizado de PostgreSQL 17 con compresión Zstandard. Desde este directorio, con las herramientas de PostgreSQL 17 y pgvector disponibles, el siguiente ejemplo crea una base nueva. El usuario debe poder crear la base y habilitar la extensión.
+Los archivos `grants.dump.00`, `.01` y `.02` forman un único volcado de PostgreSQL 17 comprimido con Zstandard. Para consultarlo por separado necesitas las herramientas de PostgreSQL 17, pgvector y permisos para crear una base de datos y habilitar la extensión.
+
+Desde `database/`, estos comandos verifican las tres partes y restauran el catálogo en una base nueva llamada `grants_demo`.
 
 ```sh
 sha256sum -c SHA256SUMS &&
@@ -34,4 +36,6 @@ sha256sum -c SHA256SUMS &&
   psql -d grants_demo -c 'ANALYZE'
 ```
 
-La copia incluye los esquemas de Crawlstr y Funding Agent, sin perfiles de solicitantes, sesiones de chat ni modelos. Los modelos se descargan por separado al ejecutar los servicios.
+## Relación con la evaluación
+
+Los identificadores y resúmenes coinciden con los del [catálogo de la evaluación](../evaluation/analysis/benchmarks/regional/catalogue.jsonl).
