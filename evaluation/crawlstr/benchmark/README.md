@@ -27,7 +27,7 @@ Para los requisitos, `facts` agrupa las oraciones que expresan el mismo hecho. L
 
 ## Repetir las pruebas
 
-Los textos están en [data](data/), así que puedes trabajar sin PostgreSQL. Desde `crawlstr/`, prepara el entorno con `uv sync`. Necesitas Ollama con soporte para SystemOne y los modelos `d1:2b`, `embeddinggemma` y `lfm3`. Para los metadatos también hace falta `fastino/gliner2.5-multi-v1` en la caché de Hugging Face.
+Los textos están en [data](data/), por lo que se pueden ejecutar las pruebas sin PostgreSQL. El entorno se prepara con `uv sync` desde `crawlstr/`. Se necesita Ollama con soporte para SystemOne y los modelos `d1:2b`, `embeddinggemma` y `lfm3`. Para los metadatos también hace falta `fastino/gliner2.5-multi-v1` en la caché de Hugging Face.
 
 El primer comando ejecuta todas las pruebas. Los otros dos son ejemplos para seleccionar tareas concretas.
 
@@ -37,9 +37,9 @@ PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.run --tasks records
 PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.run --tasks fixed boundaries
 ```
 
-El informe y las predicciones se guardan en `../evaluation/crawlstr/benchmark/latest/`. Puedes elegir otra carpeta con `--output RUTA` y otro servidor con `--ollama URL`.
+El informe y las predicciones se guardan en `../evaluation/crawlstr/benchmark/latest/`. Se puede elegir otra carpeta con `--output RUTA` y otro servidor con `--ollama URL`.
 
-Para recalcular las métricas a partir de las predicciones guardadas, desde el mismo directorio de Crawlstr ejecuta el siguiente comando.
+Para recalcular las métricas a partir de las predicciones guardadas, se ejecuta el siguiente comando desde el mismo directorio de Crawlstr.
 
 ```sh
 PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.report ../evaluation/crawlstr/benchmark/latest/predictions.jsonl

@@ -22,7 +22,7 @@ El autor revisó los perfiles, las etiquetas y las respuestas de referencia, en 
 
 ## Repetir las pruebas
 
-Con Ollama en ejecución, puedes lanzar las tres pruebas desde `funding-agent/` sin conectarte a PostgreSQL. El primer comando ejecuta todas las tareas. Los otros dos permiten evaluar por separado las recomendaciones y el chat.
+Con Ollama en ejecución, se pueden lanzar las tres pruebas desde `funding-agent/` sin conexión a PostgreSQL. El primer comando ejecuta todas las tareas. Los otros dos permiten evaluar por separado las recomendaciones y el chat.
 
 ```sh
 PYTHONPATH=../evaluation/funding-agent uv run python -m benchmark.run
@@ -30,7 +30,7 @@ PYTHONPATH=../evaluation/funding-agent uv run python -m benchmark.run --tasks el
 PYTHONPATH=../evaluation/funding-agent uv run python -m benchmark.run --tasks qa --output ../evaluation/funding-agent/benchmark/qa-run
 ```
 
-La opción `--config RUTA` selecciona la configuración de los modelos. La carpeta de salida contiene las predicciones, el informe y una plantilla de revisión. **Al repetir una ejecución en la misma carpeta se sobrescriben también las revisiones.** Puedes elegir otra con `--output RUTA`.
+La opción `--config RUTA` selecciona la configuración de los modelos. La carpeta de salida contiene las predicciones, el informe y una plantilla de revisión. **Al repetir una ejecución en la misma carpeta se sobrescriben también las revisiones.** Se puede elegir otra con `--output RUTA`.
 
 ## Valorar las respuestas del chat
 
@@ -41,7 +41,7 @@ La plantilla `reviews.jsonl` permite valorar cada afirmación por separado con a
 | `faithful` | La cita y el resumen respaldan la afirmación con todas sus condiciones. |
 | `relevant` | La afirmación responde a la pregunta. |
 
-En los demás casos el valor es `false`. El informe necesita una valoración completa por identificador. Para calcularlo tras revisar las respuestas del ejemplo anterior, ejecuta desde `funding-agent/` el siguiente comando.
+En los demás casos el valor es `false`. El informe necesita una valoración completa por identificador. Para calcularlo tras revisar las respuestas del ejemplo anterior, se ejecuta el siguiente comando desde `funding-agent/`.
 
 ```sh
 PYTHONPATH=../evaluation/funding-agent uv run python -m benchmark.report ../evaluation/funding-agent/benchmark/qa-run/predictions.jsonl --reviews ../evaluation/funding-agent/benchmark/qa-run/reviews.jsonl

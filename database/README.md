@@ -1,6 +1,6 @@
 # Catálogo de ejemplo
 
-El catálogo que se abre con Funding Agent recoge 494 fichas del 14 de diciembre de 2026. Cada ficha conserva el enlace a su publicación original, donde puedes comprobar si la convocatoria sigue abierta.
+El catálogo que se abre con Funding Agent recoge 494 fichas del 14 de diciembre de 2026. Cada ficha conserva el enlace a su publicación original, donde se puede comprobar si la convocatoria sigue abierta.
 
 | Fuente | Fichas |
 | --- | ---: |
@@ -17,7 +17,7 @@ De las 129 preguntas del cuestionario, cinco son generales. El cuestionario se b
 
 ## Abrir el catálogo con Docker
 
-Desde la raíz del repositorio, `docker compose up --build` comprueba la integridad de la copia y la restaura al crear la base de datos. En los siguientes arranques se conservan los datos existentes. Puedes [probar la aplicación](../README.md) en el puerto 8501 o abrir una instancia independiente con las tablas vacías en el puerto 8502.
+Desde la raíz del repositorio, `docker compose up --build` comprueba la integridad de la copia y la restaura al crear la base de datos. En los siguientes arranques se conservan los datos existentes. Se puede [probar la aplicación](../README.md) en el puerto 8501 o abrir una instancia independiente con las tablas vacías en el puerto 8502.
 
 ```sh
 LOAD_SAMPLE=0 APP_PORT=8502 docker compose -p funding-vacio up --build
@@ -25,7 +25,7 @@ LOAD_SAMPLE=0 APP_PORT=8502 docker compose -p funding-vacio up --build
 
 ## Restaurar la copia en PostgreSQL
 
-Los archivos `grants.dump.00`, `.01` y `.02` forman un único volcado de PostgreSQL 17 comprimido con Zstandard. Para consultarlo por separado necesitas las herramientas de PostgreSQL 17, pgvector y permisos para crear una base de datos y habilitar la extensión.
+Los archivos `grants.dump.00`, `.01` y `.02` forman un único volcado de PostgreSQL 17 comprimido con Zstandard. Para consultarlo por separado se necesitan las herramientas de PostgreSQL 17, pgvector y permisos para crear una base de datos y habilitar la extensión.
 
 Desde `database/`, estos comandos verifican las tres partes y restauran el catálogo en una base nueva llamada `grants_demo`.
 

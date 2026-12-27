@@ -8,7 +8,7 @@ Cada ficha tiene una consulta en catalán (`ca`), euskera (`eu`), castellano (`e
 
 En el [informe regional](../benchmarks/regional/REPORT.md), cada fila de idioma repite los mismos seis objetivos de la fuente correspondiente. Un asistente de IA redactó las 48 consultas regionales antes del experimento. Las 48 consultas en castellano e inglés de la prueba de Crawlstr también se evaluaron sobre las 494 fichas.
 
-Puedes consultar y comprobar los resultados guardados desde la raíz del repositorio sin volver a visitar los portales.
+Se pueden consultar y comprobar los resultados guardados desde la raíz del repositorio sin volver a visitar los portales.
 
 ```sh
 python3 evaluation/analysis/regional/evaluate.py
@@ -19,7 +19,7 @@ python3 evaluation/analysis/regional/check.py
 
 Para reproducir la búsqueda hacen falta los mismos identificadores y resúmenes del [catálogo de evaluación](../benchmarks/regional/catalogue.jsonl).
 
-La ejecución requiere el entorno de Crawlstr, PostgreSQL, Ollama y los modelos en caché. Selecciona la base de datos con `CRAWLSTR_POSTGRES_DSN`. **La fase de metadatos sustituye los de cada fuente y los dos últimos comandos sobrescriben los resultados guardados.**
+La ejecución requiere el entorno de Crawlstr, PostgreSQL, Ollama y los modelos en caché. Se selecciona la base de datos con `CRAWLSTR_POSTGRES_DSN`. **La fase de metadatos sustituye los de cada fuente y los dos últimos comandos sobrescriben los resultados guardados.**
 
 ```sh
 export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=3

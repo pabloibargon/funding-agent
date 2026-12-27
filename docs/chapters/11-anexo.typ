@@ -1,11 +1,17 @@
 #heading(numbering: none)[Anexo A. Reproducción de los análisis] <anexo>
 
-#heading(level: 2, numbering: none)[Materiales de referencia]
+#heading(level: 2, numbering: none)[Código y materiales de referencia]
 
-Las rutas parten de la raíz del proyecto.
+El repositorio público de #link("https://github.com/pabloibargon/funding-agent")[Funding Agent] incluye #link("https://github.com/pabloibargon/crawlstr")[Crawlstr] como submódulo. Ambos proyectos toman la #link("https://peps.python.org/pep-0257/")[PEP 257] como referencia para las cadenas de documentación (_docstrings_) y usan anotaciones de tipo para los parámetros y valores de retorno.
+
+```sh
+git clone --recurse-submodules https://github.com/pabloibargon/funding-agent.git
+cd funding-agent
+```
 
 #figure(table(
-  columns: (1.13fr, 1fr),
+  columns: (0.8fr, 1.4fr),
+  inset: (x: 4pt, y: 3pt),
   table.header([Material], [Localización]),
   [Ejemplos bilingües], [`evaluation/crawlstr/benchmark/data/`],
   [Resultados por caso], [`evaluation/analysis/benchmarks/`],
