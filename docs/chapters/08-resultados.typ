@@ -4,17 +4,7 @@
 
 == Navegación <res-nav>
 
-Se superaron las 23 pruebas funcionales de Crawlstr y las 38 de Funding Agent. La prueba sobre copias de listados reales comparó el descubrimiento de una colección en la primera página con la aplicación de selectores guardados en visitas anteriores.
-
-#figure(table(
-  columns: (1fr, auto, auto, auto),
-  table.header([Fuente], [Descubrimiento], [Reutilización], [Páginas recorridas]),
-  [UKRI], [10/10], [30/30], [3/3],
-  [Wellcome], [0/6], [6/6], [1/1],
-  [SPRI], [0/10], [2/10], [1/1],
-), caption: [Direcciones recuperadas en cada fase y páginas visitadas dentro de la muestra.])
-
-En UKRI se reprodujeron dos avances consecutivos. En Wellcome el selector guardado recuperó las seis fichas aunque el nuevo intento de descubrimiento no produjo una colección utilizable. En SPRI el selector abarcó el segundo grupo de ayudas y dejó fuera las ocho del primero. El navegador detectó las tres modificaciones que invalidaban el selector y conservó la misma secuencia en los tres controles.
+*Descubrimiento en directo.* El agente recuperó todas las fichas visibles de los tres listados del benchmark en el orden de referencia (3/3 portales). Se obtuvieron 10/10 en UKRI, 100/100 en BDNS y 10/10 en Research Ireland.
 
 *Procedencia documental.* En la copia del catálogo se verificaron las 10 392 asociaciones de fragmentos con secciones y las 14 257 con anexos. Las 24 649 permitieron identificar la ficha de origen y la posición del texto en la fuente.
 

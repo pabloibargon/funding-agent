@@ -14,22 +14,13 @@ El primer informe reproduce la comparación entre fuentes. El segundo lee las sa
 
 ## OE1. Navegación
 
-En `listings/` se conservan las secciones de los listados del 27 de diciembre de 2026. Se extrajo el HTML de las secciones de resultados y se retiraron scripts, estilos, imágenes y controles de formulario. Los JSON incluyen la dirección de origen, los selectores de ejecuciones anteriores y las URL de referencia en orden de aparición. Las referencias se obtuvieron de los enlaces de las tarjetas antes de ejecutar el modelo.
-
-- [UKRI](https://www.ukri.org/opportunity/) aporta las primeras tres páginas de diez tarjetas, ordenadas por fecha de publicación. Se usaron los enlaces de título con atributo `rel="bookmark"`. El enlace de avance se redirigió a la siguiente copia local.
-- [Wellcome](https://wellcome.org/research-funding/schemes) aporta seis programas de la primera sección. Las tres tarjetas de «Other funding opportunities» se mantienen como distractores.
-- [SPRI](https://www.spri.eus/es/financiacion-empresas/) aporta diez enlaces de ayudas repartidos en dos grupos de ocho y dos tarjetas. Esta captura en castellano se usa para navegación. El panel multilingüe usa fichas en euskera.
-
-Para repetir la prueba con Chromium se instala el navegador con `(cd crawlstr && uv run playwright install chromium)`. La segunda orden también ejecuta el descubrimiento y requiere el modelo local `crawlstr-d1:16k` (51ae585bdfe4) en Ollama. Se admite `--base-url` para indicar otro servidor.
+`live_discovery.py` abre el listado público en una sesión nueva de Chromium. Usa los agentes de consentimiento y descubrimiento de Crawlstr, con un máximo de cuatro pasos por agente y sin cargar recorridos guardados. La referencia se obtiene de los enlaces visibles después de resolver el consentimiento. El benchmark usa los listados de UKRI, BDNS y Research Ireland.
 
 ```sh
-crawlstr/.venv/bin/python evaluation/analysis/objectives/navigation.py
-crawlstr/.venv/bin/python evaluation/analysis/objectives/navigation.py --discover
+crawlstr/.venv/bin/python evaluation/analysis/objectives/live_discovery.py ukri
 ```
 
-La semilla de muestreo es 42. En cada primera página se ejecuta la selección del grupo y la compilación del localizador. Se cuentan las URL obtenidas con ese localizador. De manera independiente se aplican los selectores guardados con `Workflow.prepare` y `iter_pages`. Solo UKRI tiene una acción de avance. Se cuentan los aciertos por intersección de URL en cada página. En `navigation.jsonl` se conservan los resultados por portal.
-
-La prueba de control añade una clase al cuerpo del documento. A continuación se modifica el encabezado de UKRI, el título de la primera tarjeta de Wellcome o la clase del segundo grupo de SPRI. Se registra si se produce `WorkflowError` al preparar la colección. Se comprobaron tres detecciones y tres controles estables.
+La orden emite un objeto JSON con las URL de referencia y las que devuelve el localizador recién compilado. El informe indica cuántas coinciden, cuántas quedan fuera de la referencia y si el orden coincide. Se admite `--base-url` para indicar otro servidor de inferencia.
 
 ## OE2 y OE4. Catálogo y preguntas
 

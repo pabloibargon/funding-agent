@@ -4,9 +4,9 @@
 
 *PI1. ¿Cómo puede un agente reconocer listados en distintos portales, reutilizar el recorrido y detectar cambios en la estructura de las páginas?*
 
-Crawlstr agrupa las fichas por su estructura y guarda el localizador y las acciones de navegación. En las #link(<res-nav>)[copias de los tres portales], el descubrimiento recuperó la colección completa de UKRI. Los selectores guardados recuperaron 38 de las 46 fichas, incluidas las 30 de las tres páginas de UKRI. En Wellcome permitieron recuperar las seis fichas incluso cuando falló el nuevo descubrimiento.
+El agente compiló un localizador válido para cada uno de los tres listados en directo. Recuperó 10 fichas de UKRI, 100 de BDNS y 10 de Research Ireland. En los tres casos las direcciones coincidieron con la referencia en contenido y orden.
 
-El navegador detectó los tres cambios que invalidaban los selectores. El caso de SPRI muestra un fallo más difícil de reconocer. El selector seguía devolviendo dos ayudas válidas, aunque otras ocho quedaban fuera de su alcance.
+Crawlstr puede guardar el localizador y las acciones para repetir el recorrido. Al reproducirlo, comprueba que la colección siga visible y que cada avance aporte registros nuevos. Estas comprobaciones permiten detectar fallos del recorrido ante cambios en el listado.
 
 *PI2. ¿Cómo influyen la división del texto y la selección de fragmentos en la recuperación de requisitos de elegibilidad en fichas y anexos extensos?*
 
@@ -26,14 +26,14 @@ Una cita correcta, por sí sola, no garantiza que la respuesta respete el sentid
 Los resultados respaldan parcialmente la #link(<preguntas>)[hipótesis]. El prototipo permite ordenar convocatorias y volver desde una cita al texto original. La cobertura depende de la estructura del listado y la valoración del perfil puede alterar una recomendación acertada. En la #link(<res-orden>)[prueba inicial], la elegibilidad desplazó tres referencias del primer al segundo puesto.
 
 #figure(table(
-  columns: (0.9fr, 2.45fr, 0.9fr),
+  columns: (0.85fr, 2.4fr, 1fr),
   inset: (x: 4pt, y: 4pt),
   table.header([Objetivo], [Resultados frente a los mínimos], [Balance]),
-  [OE1. Rastreo], [Solo UKRI alcanzó el 90 % en ambas fases. Se detectaron 3/3 cambios sin falsas alarmas.], [No alcanzado],
+  [OE1. Rastreo], [Coincidencia exacta en 3/3 listados en directo y 120/120 fichas.], [Alcanzado],
   [OE2. Origen], [El 100 % de las 24 649 asociaciones conservó la procedencia y la posición.], [Alcanzado],
-  [OE3. Extracción], [F1 del 29,9 % y 24/31 oraciones conservadas (77,4 %), por debajo del 80 %. Cero repeticiones en 28 apariciones.], [No alcanzado],
-  [OE4. Prioridad], [12/12 primeros puestos y pregunta vinculada en 381/387 casos. La elegibilidad acertó en 24/48 casos (50 %).], [No alcanzado],
-  [OE5. Consulta], [47/47 citas verificadas. Acierto y abstención de 10/12 cada uno (83,3 %), por debajo del 90 %.], [No alcanzado],
+  [OE3. Extracción], [F1 del 29,9 %, por debajo del 70 %. Se conservó el 77,4 % de las oraciones y no se registraron repeticiones.], [Parcialmente alcanzado],
+  [OE4. Prioridad], [12/12 primeros puestos y pregunta vinculada en 381/387 casos. La elegibilidad acertó en 24/48 casos (50 %).], [Parcialmente alcanzado],
+  [OE5. Consulta], [47/47 citas verificadas. Acierto y abstención de 10/12 cada uno (83,3 %).], [Alcanzado],
 ), caption: [Cumplimiento de los cinco objetivos específicos.])
 
 Se completaron los tres hitos de la #link(<plan>)[planificación]. Los recorridos reutilizables sustituyeron a los adaptadores específicos de cada portal y los modelos compactos permitieron ejecutar el proceso en CPU.

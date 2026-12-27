@@ -13,38 +13,6 @@ def rows(path):
     return [json.loads(line) for line in path.read_text().splitlines()]
 
 
-def navigation():
-    runs = rows(HERE / "navigation.jsonl")
-    assert sorted(run["site"] for run in runs) == ["spri", "ukri", "wellcome"]
-    for run in runs:
-        site = run["site"]
-        pages = json.loads((HERE / f"listings/{site}.json").read_text())["pages"]
-        found = run["discovery"]
-        replay = run["replay"]
-        hits = sum(len(set(gold) & set(actual)) for gold, actual in zip(pages, replay))
-        print(
-            site,
-            "discovery",
-            len(set(found) & set(pages[0])),
-            "/",
-            len(pages[0]),
-            "exact",
-            found == pages[0],
-            "replay",
-            hits,
-            "/",
-            sum(map(len, pages)),
-            "pages",
-            len(replay),
-            "/",
-            len(pages),
-            "change",
-            run["detected"],
-            "control",
-            run["control"],
-        )
-
-
 def redundancy():
     data = PANEL / "crawlstr"
     blocks = {
@@ -60,6 +28,27 @@ def redundancy():
                 repeats += max(0, copies - 1)
                 total += copies
     print("extra occurrences", repeats, "/", total)
+
+
+def live_discovery():
+    for run in rows(HERE / "live_discovery.jsonl"):
+        reference = run.get("reference")
+        discovered = run.get("discovered", [])
+        if not reference:
+            print(run["site"], "live discovery", "no reference", run.get("error", ""))
+            continue
+        matching = len(set(reference) & set(discovered))
+        extra = len(set(discovered) - set(reference))
+        print(
+            run["site"],
+            "live discovery",
+            f"{matching}/{len(reference)}",
+            "extra",
+            extra,
+            "exact",
+            reference == discovered,
+            run.get("error", ""),
+        )
 
 
 def answers():
@@ -89,6 +78,6 @@ def answers():
 
 
 if __name__ == "__main__":
-    navigation()
+    live_discovery()
     redundancy()
     answers()

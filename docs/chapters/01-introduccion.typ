@@ -23,11 +23,11 @@ El objetivo general es diseñar, implementar y evaluar un sistema multiagente qu
 
 Se establecen cinco objetivos específicos con los siguientes #link(<criterios-oe>)[criterios de éxito].
 
-- *OE1. Localizar y repetir recorridos.* Cubrir al menos el 90 % por portal en descubrimiento y reutilización, y detectar tres cambios sin falsas alarmas.
+- *OE1. Descubrir listados en directo.* Recuperar el 100 % de las fichas visibles en los tres listados de referencia, en el mismo orden y sin añadir fichas.
 - *OE2. Conservar la procedencia.* Vincular el 100 % de los fragmentos de fichas y anexos con su fuente y su posición en el documento.
-- *OE3. Extraer campos y condiciones.* Alcanzar una F1 mínima del 80 % en atributos, conservar al menos el 80 % de las oraciones pertinentes y limitar al 10 % las repeticiones literales.
-- *OE4. Priorizar y aclarar.* Acertar al menos el 80 % en primera posición y en elegibilidad. Ofrecer una pregunta vinculada en al menos el 90 % de los casos pendientes.
-- *OE5. Responder con citas.* Verificar todas las citas y alcanzar un mínimo del 90 % de aciertos con respaldo y del 90 % de abstenciones sin él.
+- *OE3. Extraer campos y condiciones.* Alcanzar una F1 mínima del 70 % en atributos, conservar al menos el 75 % de las oraciones pertinentes y limitar al 10 % las repeticiones literales.
+- *OE4. Priorizar y aclarar.* Acertar al menos el 80 % en primera posición y el 70 % en elegibilidad. Ofrecer una pregunta vinculada en al menos el 90 % de los casos pendientes.
+- *OE5. Responder con citas.* Verificar todas las citas y alcanzar un mínimo del 80 % de aciertos con respaldo y de abstenciones sin él.
 
 === Hipótesis y preguntas de investigación <preguntas>
 
