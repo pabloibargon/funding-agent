@@ -94,4 +94,8 @@ Desde la raíz del repositorio se pueden ejecutar las pruebas de citas, elegibil
 
 ## Evaluación y documentación
 
-La [evaluación de seis fuentes](evaluation/analysis/benchmarks/panel/) compara la extracción, la búsqueda y las recomendaciones en cuatro idiomas. En [Evaluación](evaluation/) se reúnen los demás experimentos. La memoria del proyecto se encuentra en [docs](docs/).
+La [evaluación de seis fuentes](evaluation/analysis/benchmarks/panel/) compara la extracción, la búsqueda y las recomendaciones en cuatro idiomas. En [Evaluación](evaluation/) se reúnen los demás experimentos. La [memoria](docs/main.typ) se compila desde la raíz con Typst.
+
+```sh
+typst compile docs/main.typ docs/main.pdf
+```

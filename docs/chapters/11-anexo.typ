@@ -23,7 +23,7 @@ cd funding-agent
   [Casos de la aplicación], [`evaluation/funding-agent/benchmark/data/`],
 ), caption: [Archivos necesarios para revisar las comparaciones de la memoria.])
 
-La ejecución del 14 de diciembre de 2026 utilizó los modelos locales `d1:2b` (`11485dc8a229`), `crawlstr-d1:16k` (`51ae585bdfe4`), `embeddinggemma` (`85462619ee72`) y `lfm3` (`b36a103fe2f8`). Se indican los primeros doce caracteres de cada huella. El modelo de entidades corresponde al punto de control `fastino/gliner2.5-multi-v1`, revisión `7b005274e82d`.
+La ejecución del 14 de diciembre de 2026 utilizó los modelos locales `d1:2b` (`11485dc8a229`), `crawlstr-d1:16k` (`51ae585bdfe4`), `embeddinggemma` (`85462619ee72`) y `lfm3` (`b36a103fe2f8`). Se indican los primeros 12 caracteres de cada huella. El modelo de entidades corresponde al punto de control `fastino/gliner2.5-multi-v1`, revisión `7b005274e82d`.
 
 #heading(level: 2, numbering: none)[Recalcular resultados guardados]
 
@@ -42,11 +42,11 @@ python3 evaluation/analysis/diagnostics.py
 ```
 
 #pagebreak(weak: true)
-La comparación de entradas y salidas utiliza la traza de validación ampliada del 12 de diciembre de 2026, iniciada a las 12:12:47 UTC. Se toman los eventos `candidate` por pertenencia a cada estrategia y los eventos `production_final` en modo `compression`. Las decisiones proceden de `arm_summary`. El repositorio conserva los resultados agregados de esta comparación histórica. Las trazas originales no se distribuyen con los bancos de evaluación.
+La comparación se basa en la traza de validación ampliada del 12 de diciembre de 2026, iniciada a las 12:12:47 UTC. Para reconstruir las entradas se agruparon los eventos `candidate` por estrategia, mientras que para las salidas se tomaron los eventos `production_final` en modo `compression` y para las decisiones se consultó `arm_summary`. El repositorio conserva los resultados agregados, aunque las trazas originales quedan fuera de los bancos de evaluación.
 
 #heading(level: 2, numbering: none)[Pruebas y nueva inferencia]
 
-Los bancos utilizan los datos congelados y los modelos locales. Para evitar competencia por la memoria se pueden ejecutar las tareas por separado mediante `--tasks` y guardar cada salida en un directorio diferente. Las pruebas funcionales de navegación requieren además Chromium.
+Los bancos utilizan los datos congelados y los modelos locales, a los que se añade Chromium para las pruebas funcionales de navegación. Si la memoria es limitada, conviene ejecutar las tareas por separado mediante `--tasks` y guardar cada salida en un directorio diferente.
 
 ```sh
 (cd crawlstr && uv run --locked poe check)
@@ -55,7 +55,7 @@ Los bancos utilizan los datos congelados y los modelos locales. Para evitar comp
 (cd funding-agent && PYTHONPATH=../evaluation/funding-agent uv run python -m benchmark.run --output /tmp/funding)
 ```
 
-El argumento `--data` permite seleccionar las entradas de cada módulo en `panel/`. Las pruebas con servicios locales indican qué dependencias faltan cuando se omite un caso. La comparación multilingüe se reconstruye sin inferencia mediante `python3 evaluation/analysis/regional/evaluate.py`. Las direcciones, consultas y órdenes de ingesta se recogen en el mismo directorio.
+Al ejecutar las pruebas con las entradas de cada módulo de `panel/`, seleccionadas mediante `--data`, los casos omitidos indican qué dependencias locales faltan. Para reconstruir la comparación multilingüe sin repetir la inferencia se utiliza `python3 evaluation/analysis/regional/evaluate.py`, cuyo directorio contiene también las direcciones, consultas y órdenes de ingesta.
 
 #heading(level: 2, numbering: none)[Ejecución del prototipo]
 
@@ -67,4 +67,4 @@ Con el submódulo Crawlstr inicializado, `docker compose up --build` inicia Post
 (cd funding-agent && uv run python -m funding app)
 ```
 
-La primera operación escribe registros y metadatos. La segunda genera y guarda el cuestionario. La tercera inicia la aplicación. La memoria puede compilarse desde la raíz con `typst compile docs/main.typ docs/main.pdf`.
+Los tres comandos permiten, por este orden, guardar los registros y sus metadatos, generar y almacenar el cuestionario e iniciar la aplicación. Para compilar la memoria desde la raíz del proyecto se utiliza `typst compile docs/main.typ docs/main.pdf`.

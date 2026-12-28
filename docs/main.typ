@@ -45,8 +45,8 @@
 #show figure.caption: it => [#strong[#it.supplement #context it.counter.display(it.numbering)] #text("-") #it.body]
 #show outline.entry: set par(justify: false)
 #[
-  #set text(size: 10.5pt)
-  #set par(leading: 0.49em, spacing: 0.69em)
+  #set text(size: 10pt)
+  #set par(leading: 0.44em, spacing: 0.69em)
   #outline(title: [Índice], depth: 2, indent: 1em)
 ]
 #[
@@ -61,11 +61,11 @@
 #include "chapters/04-rastreo.typ"
 #include "chapters/05-extraccion.typ"
 #include "chapters/06-recomendacion.typ"
-#include "chapters/06-interfaz.typ"
 #include "chapters/07-evaluacion.typ"
-#include "chapters/08-resultados.typ"
 #include "chapters/09-discusion.typ"
 #include "chapters/10-conclusiones.typ"
 #include "chapters/glosario.typ"
 #bibliography("references.bib", title: [Referencias bibliográficas], style: "ieee")
 #include "chapters/11-anexo.typ"
+#include "chapters/12-navegacion.typ"
+#include "chapters/06-interfaz.typ"

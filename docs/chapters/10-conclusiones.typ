@@ -4,48 +4,48 @@
 
 *PI1. ¿Cómo puede un agente reconocer listados en distintos portales, reutilizar el recorrido y detectar cambios en la estructura de las páginas?*
 
-El agente compiló un localizador válido para cada uno de los tres listados en directo. Recuperó 10 fichas de UKRI, 100 de BDNS y 10 de Research Ireland. En los tres casos las direcciones coincidieron con la referencia en contenido y orden.
+El agente compiló un localizador válido para cada listado en directo. Recuperó las 120 fichas visibles en el orden de referencia, sin omisiones ni añadidos (10 de UKRI, 100 de BDNS y 10 de Research Ireland).
 
-Crawlstr puede guardar el localizador y las acciones para repetir el recorrido. Al reproducirlo, comprueba que la colección siga visible y que cada avance aporte registros nuevos. Estas comprobaciones permiten detectar fallos del recorrido ante cambios en el listado.
+Aunque la prueba se limitó al descubrimiento inicial, Crawlstr también comprueba que el listado siga visible y que cada avance aporte registros nuevos al reutilizar un recorrido. Queda por medir en estos portales con qué frecuencia funciona el recorrido guardado, qué proporción de las fichas de páginas sucesivas se recupera y qué cambios estructurales detectan esas comprobaciones.
 
 *PI2. ¿Cómo influyen la división del texto y la selección de fragmentos en la recuperación de requisitos de elegibilidad en fichas y anexos extensos?*
 
-La elección de los fragmentos fue decisiva para recuperar los requisitos. En la #link(<res-localizacion>)[prueba con doce fichas], solo tres de los doce pasajes de referencia llegaron al extractor con la consulta habitual. La selección también determina qué anexos se leen, ya que el sistema sigue los enlaces de las secciones elegidas. En la #link(<res-fuentes>)[comparación documental], seguir esos enlaces permitió pasar de instrucciones generales a condiciones concretas de participación.
+En la #link(<res-localizacion>)[prueba con 12 fichas], solo 3 de los 12 pasajes de referencia llegaron al extractor con la consulta habitual. La elección de los fragmentos condicionó además la lectura de los anexos, ya que el sistema sigue los enlaces de las secciones elegidas. En la #link(<res-fuentes>)[comparación documental], esos enlaces permitieron pasar de instrucciones generales a condiciones concretas de participación.
 
-Al dividir el texto, el reto fue conservar el contexto de cada obligación sin mezclarla con otras. En la #link(<res-evidencias>)[prueba con pasajes ya seleccionados], los bloques finales conservaron las 25 oraciones pertinentes, pero algunos reunían varios requisitos. Evaluarlos juntos dificulta reconocer que el perfil cumple uno y deja otro pendiente.
+Con los pasajes de referencia ya localizados, la #link(<res-evidencias>)[extracción de evidencias] conservó las 25 oraciones pertinentes y redujo de 37 a 28 las que debía revisar el lector. La coincidencia exacta fue baja porque algunos bloques reunían varios requisitos. El lector podía consultar las condiciones completas, aunque evaluarlas por separado seguía siendo difícil.
 
 *PI3. ¿Hasta qué punto la verificación de citas evita que el sistema responda sin respaldo documental o interprete mal una condición?*
 
-El sistema se abstuvo en la mayoría de las consultas sin respaldo documental. Cuando faltaba el dato solicitado, dejó sin responder siete de las ocho preguntas del #link(<res-consulta>)[banco inicial] y diez de las doce de la #link(<panel-consulta>)[comparación entre fuentes].
+El sistema se abstuvo en la mayoría de las consultas sin respaldo documental. Cuando faltaba el dato solicitado, dejó sin responder 7 de las 8 preguntas del #link(<res-consulta>)[banco inicial] y 10 de las 12 de la #link(<panel-consulta>)[comparación entre fuentes].
 
-Una cita correcta, por sí sola, no garantiza que la respuesta respete el sentido de la condición. El verificador aceptó una respuesta que convertía un presupuesto mínimo en un máximo. El error se detectó al contrastar la respuesta con el pasaje citado durante la revisión de los resultados.
+El límite de la verificación se hizo patente al revisar una respuesta que convertía un presupuesto mínimo en un máximo. La respuesta había superado la verificación, pero al comparar la respuesta con el pasaje original se comprobó que la interpretación invertía el sentido de la condición.
 
 #pagebreak(weak: true)
 == Balance del trabajo
 
-Los resultados respaldan parcialmente la #link(<preguntas>)[hipótesis]. El prototipo permite ordenar convocatorias y volver desde una cita al texto original. La cobertura depende de la estructura del listado y la valoración del perfil puede alterar una recomendación acertada. En la #link(<res-orden>)[prueba inicial], la elegibilidad desplazó tres referencias del primer al segundo puesto.
+Los resultados respaldan parcialmente la #link(<preguntas>)[hipótesis] porque el prototipo permite ordenar convocatorias y volver desde una cita al texto original, aunque la cobertura depende de la estructura del listado. La valoración del perfil puede incluso alterar una recomendación acertada, como ocurrió en la #link(<res-orden>)[prueba inicial] cuando la elegibilidad desplazó tres referencias del primer al segundo puesto.
 
 #figure(table(
   columns: (0.85fr, 2.4fr, 1fr),
   inset: (x: 4pt, y: 4pt),
   table.header([Objetivo], [Resultados frente a los mínimos], [Balance]),
   [OE1. Rastreo], [Coincidencia exacta en 3/3 listados en directo y 120/120 fichas.], [Alcanzado],
-  [OE2. Origen], [El 100 % de las 24 649 asociaciones conservó la procedencia y la posición.], [Alcanzado],
-  [OE3. Extracción], [F1 del 29,9 %, por debajo del 70 %. Se conservó el 77,4 % de las oraciones y no se registraron repeticiones.], [Parcialmente alcanzado],
-  [OE4. Prioridad], [12/12 primeros puestos y pregunta vinculada en 381/387 casos. La elegibilidad acertó en 24/48 casos (50 %).], [Parcialmente alcanzado],
-  [OE5. Consulta], [47/47 citas verificadas. Acierto y abstención de 10/12 cada uno (83,3 %).], [Alcanzado],
+  [OE2. Origen], [En todos los fragmentos se identificaron la ficha de origen y la posición del texto.], [Alcanzado],
+  [OE3. Extracción], [Se conservaron 24/31 oraciones pertinentes (77,4 %) y hubo 0/28 repeticiones. La F1 de atributos fue del 29,9 %, por debajo del 70 %.], [Parcialmente alcanzado],
+  [OE4. Prioridad], [12/12 primeros puestos y pregunta vinculada en 381/387 casos. 50 % de acierto en elegibilidad, sin confundir cumplimiento e incumplimiento.], [Parcialmente alcanzado],
+  [OE5. Consulta], [47/47 citas literales. Se acertaron 10/12 respuestas y hubo 10/12 abstenciones correctas (83,3 % en ambos grupos).], [Alcanzado],
 ), caption: [Cumplimiento de los cinco objetivos específicos.])
 
-Se completaron los tres hitos de la #link(<plan>)[planificación]. Los recorridos reutilizables sustituyeron a los adaptadores específicos de cada portal y los modelos compactos permitieron ejecutar el proceso en CPU.
+Se completaron los tres hitos de la #link(<plan>)[planificación] con dos cambios de diseño que permitieron reutilizar los recorridos de los portales y ejecutar modelos compactos en CPU.
 
 == Trabajo futuro <futuro>
 
-*Comparación con la búsqueda manual.* Se compararía el trabajo con y sin asistencia mediante tareas equivalentes realizadas por solicitantes. Se medirían el tiempo de análisis y la calidad de la selección con una referencia común.
+*Comparación con la búsqueda manual.* Los solicitantes realizarían tareas equivalentes con y sin asistencia para comparar el tiempo de análisis y la calidad de la selección frente a una referencia común.
 
-*Comparación con modelos de lenguaje más capaces.* La arquitectura permite sustituir cada modelo por separado. Para estudiar las #link(<limites>)[limitaciones de la configuración local], se repetirían las pruebas con modelos de mayor tamaño de la misma familia, siempre que admitan las mismas tareas.
+*Comparación de modelos de lenguaje.* Para estudiar las #link(<limites>)[limitaciones de la configuración local] se sustituiría cada modelo por otro mayor de la misma familia que admita las mismas tareas.
 
-- *Elegibilidad.* Se entregarían a cada modelo los mismos perfiles y requisitos. Interesa comprobar si resuelve más casos con datos suficientes sin aumentar los rechazos incorrectos.
-- *Consulta documental.* Primero se cambiaría el generador manteniendo fijo el verificador. Después se presentarían las mismas afirmaciones y citas a distintos verificadores. Así se podría medir por separado cuántos errores se generan y cuántos se detectan.
+- *Elegibilidad.* Con los mismos perfiles y requisitos se comprobaría si el modelo resuelve más casos con datos suficientes sin aumentar los rechazos incorrectos.
+- *Consulta documental.* Para distinguir cuántos errores se generan y cuántos se detectan, se compararía primero a varios generadores con un mismo verificador y después se presentarían las mismas afirmaciones y citas a distintos verificadores.
 
 Se mediría el coste en memoria y tiempo para decidir si conviene reservar el modelo mayor para casos dudosos.
 
@@ -54,12 +54,12 @@ Se mediría el coste en memoria y tiempo para decidir si conviene reservar el mo
 
 Después se entregarían los mismos pasajes anotados a distintos modelos de decisión para comprobar qué proporción de los requisitos conserva cada uno en cada lengua.
 
-*Ajuste fino con QLoRA.* Las decisiones de elegibilidad ofrecen un punto de partida concreto para el ajuste. El conjunto de entrenamiento podría incluir pares de perfiles que difieran en un solo dato. Por ejemplo, ante un límite de gasto, un perfil declararía el importe exacto permitido, otro lo superaría y un tercero omitiría la cantidad. La respuesta esperada cambiaría con ese único dato.
+*Ajuste fino con QLoRA.* Para ajustar el modelo de elegibilidad se podrían construir grupos de perfiles que difirieran en un solo dato. Ante un límite de gasto, por ejemplo, un perfil declararía el importe exacto permitido, otro lo superaría y un tercero omitiría la cantidad. Con ese único cambio se podría enseñar al modelo a distinguir el cumplimiento del incumplimiento y de la falta de información.
 
 QLoRA mantiene cuantizados los pesos del modelo base y entrena pequeños adaptadores @dettmers2023qlora. Esta técnica reduce la memoria necesaria para el ajuste y permite explorar el entrenamiento de modelos compactos en una GPU de consumo. El experimento compararía el modelo original y el ajustado sobre convocatorias reservadas para la prueba, con especial atención a los falsos incumplimientos y a los requisitos que quedan pendientes.
 
-*Verificación de condiciones numéricas.* Para reducir los errores de interpretación se podría combinar el modelo de lenguaje con una comprobación aritmética. El modelo identificaría la cantidad, la unidad, el concepto al que se aplica y el sentido de la desigualdad. El programa comprobaría después que la respuesta conserva esa relación.
+*Verificación de condiciones numéricas.* Una forma de reducir los errores de interpretación sería combinar la lectura del modelo con una comprobación aritmética. Una vez que el modelo identificara la cantidad, la unidad, el concepto y el sentido de la desigualdad, el programa comprobaría si la respuesta conserva esa relación.
 
 Una prueba directa consistiría en mantener fija la cifra y cambiar únicamente «superior a» por «inferior a» o «al menos». El verificador debería detectar tanto el cambio de sentido como la diferencia entre incluir y excluir el valor límite.
 
-*Lectura de anexos escaneados.* El reconocimiento óptico podría activarse en las páginas que carecen de texto extraíble. Conservar la página y la posición de cada bloque permitiría abrir la imagen original desde la cita. La evaluación comprobaría si los importes, los porcentajes y sus encabezados permanecen asociados después del reconocimiento.
+*Lectura de anexos escaneados.* En las páginas que carecen de texto extraíble se podría activar el reconocimiento óptico y guardar la posición de cada bloque para que la cita permitiera abrir la imagen original. Al evaluar el resultado interesaría comprobar si los importes y porcentajes siguen asociados a sus encabezados.

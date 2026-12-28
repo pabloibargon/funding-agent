@@ -10,12 +10,12 @@ Crawlstr incorpora al registro dos tipos de información (@extraccion).
 
 == Extracción de atributos <extraccion-atributos>
 
-Cada portal puede describir sus convocatorias con campos distintos. El sistema descubre qué atributos se repiten en una muestra de resúmenes y utiliza ese esquema para extraer los valores del resto. La #link(<res-atributos>)[evaluación de atributos] compara este método con un esquema fijo.
+Como los campos varían de un portal a otro, Crawlstr identifica los atributos que se repiten en una muestra de resúmenes y utiliza el esquema resultante para extraer los valores del resto. La #link(<res-atributos>)[evaluación de atributos] compara este método con el uso de campos fijos.
 
 #pagebreak(weak: true)
 El caso de UKRI ilustra cómo Crawlstr descubre el esquema de atributos y lo aplica a una nueva convocatoria.
 
-*1. Selección de la muestra.* Crawlstr elige al azar hasta veinte fichas distintas del portal. En los extractos de UKRI se aprecia que el importe puede corresponder al máximo por ayuda o al presupuesto total de la convocatoria.
+*1. Selección de la muestra.* Crawlstr elige al azar hasta 20 fichas distintas del portal. En los extractos de UKRI se aprecia que el importe puede corresponder al máximo por ayuda o al presupuesto total de la convocatoria.
 
 #ejemplo([UKRI - extractos de la muestra de convocatorias], [
 #table(columns: (1.3fr, 1fr, 1fr), inset: 3pt, stroke: none, fill: (_, y) => if y == 0 { rgb("#15516a") },
@@ -26,7 +26,7 @@ El caso de UKRI ilustra cómo Crawlstr descubre el esquema de atributos y lo apl
 )
 ])
 
-*2. Propuesta de campos.* El generador lee por separado los diez primeros resúmenes de la muestra, o todos si hay menos de diez. Para cada campo propone una etiqueta y aporta un valor que aparece en el texto. Crawlstr normaliza las etiquetas y cuenta en cuántas fichas se ha propuesto cada una.
+*2. Propuesta de campos.* El generador lee por separado los 10 primeros resúmenes de la muestra, o todos si hay menos de 10, y propone para cada campo una etiqueta acompañada de un valor literal del texto. Una vez normalizadas las etiquetas, Crawlstr cuenta en cuántas fichas se ha propuesto cada una.
 
 #ejemplo([Ejemplo - propuesta de un campo con el formato de ADOPT], [
 #text(fill: rgb("#15516a"))[Esta petición ilustra cómo se limita la respuesta a pares de etiqueta y valor.]
@@ -51,7 +51,7 @@ Respuesta JSON:
 ])
 
 #pagebreak(weak: true)
-*3. Extracción en toda la muestra.* Cada lista distinta de etiquetas constituye un esquema provisional. GLiNER2.5 prueba cada esquema en todas las fichas de la muestra, incluso en aquellas en las que el generador omitió alguna etiqueta. Descarta las coincidencias con una puntuación inferior a 0,50. Crawlstr comprueba que las posiciones devueltas delimitan el valor extraído.
+*3. Extracción en toda la muestra.* GLiNER2.5 utiliza cada lista distinta de etiquetas como un esquema provisional que prueba en todas las fichas, incluidas aquellas en las que el generador omitió alguna etiqueta. Tras descartar las coincidencias con una puntuación inferior a 0,50, Crawlstr comprueba que las posiciones devueltas delimiten el valor extraído.
 
 *4. Selección de campos.* Crawlstr favorece las etiquetas que el generador propone con frecuencia y para las que el extractor encuentra valores en buena parte de la muestra. La @criterios-esquema recoge también dos factores que penalizan la puntuación de cada etiqueta.
 
@@ -68,9 +68,9 @@ Respuesta JSON:
 ), caption: [Criterios de conservación de etiquetas en la configuración de Crawlstr.]) <criterios-esquema>
 
 #ejemplo([UKRI - selección de la fecha de cierre], [
-Supongamos que el generador propone _closing date_ en seis de los diez resúmenes que lee. El descubrimiento es $d = 6/10 = 0.60$. Si el extractor localiza la fecha en dieciocho de las veinte fichas, el soporte alcanza $e = 18/20 = 0.90$.
+Si el generador propone _closing date_ en 6 de los 10 resúmenes que lee, el descubrimiento es $d = 6/10 = 0.60$. El soporte se calcula sobre la muestra completa, por lo que encontrar la fecha en 18 de las 20 fichas da un valor de $e = 18/20 = 0.90$.
 
-Si la fecha más frecuente aparece en nueve de esas dieciocho fichas, la constancia es $c = 9/18 = 0.50$. La fecha de cierre supera los primeros filtros y pasa a la comprobación de duplicados. En cambio, si todas las fichas muestran el estado «Open», su constancia alcanza el 100 % y Crawlstr descarta ese campo.
+Si la fecha más frecuente aparece en 9 de esas 18 fichas, la constancia es $c = 9/18 = 0.50$. La fecha de cierre supera los primeros filtros y pasa a la comprobación de duplicados. En cambio, si todas las fichas muestran el estado «Open», su constancia alcanza el 100 % y Crawlstr descarta ese campo.
 ])
 
 Para detectar duplicados, Crawlstr compara los intervalos que distintas etiquetas señalan en un mismo resumen. La *similitud de Jaccard* mide qué fracción de las posiciones que abarca la unión de dos intervalos $A$ y $B$ pertenece a ambos.
@@ -80,7 +80,7 @@ $ J(A,B) = abs(A inter B) / abs(A union B) $
 Dos intervalos coinciden si $J(A,B) >= 0.80$. La *redundancia* $r$ de una etiqueta es la proporción de sus intervalos que coinciden con al menos un intervalo de otra etiqueta.
 
 #ejemplo([UKRI - dos etiquetas para una misma fecha], [
-La fecha «16 March 2027» ocupa 13 caracteres. Si _closing date_ y _deadline_ señalan la fecha completa, tanto la intersección como la unión abarcan esos 13 caracteres. Por tanto, $J = 13/13 = 1$.
+Cuando _closing date_ y _deadline_ señalan la fecha completa «16 March 2027», tanto la intersección como la unión abarcan los mismos 13 caracteres, de modo que $J = 13/13 = 1$.
 
 Si coinciden en 12 de los 18 intervalos de _closing date_ y ninguna otra etiqueta coincide con los restantes, su redundancia es $r = 12/18 approx 0.67$. El valor supera el límite de 0,65.
 ])
@@ -108,19 +108,19 @@ Al aplicar el esquema a la ficha ADOPT, el extractor localizó los siguientes va
 )
 ])
 
-El registro almacena los distintos valores normalizados de cada campo junto con sus apariciones literales. Un intervalo $[a,b)$ incluye el carácter de posición $a$ y termina justo antes de $b$. La ausencia de valor queda representada mediante un nulo. Así se distingue una propiedad que forma parte del esquema pero falta en una ficha de otra propiedad que nunca se ha seleccionado para la fuente.
+Junto a cada valor normalizado se guardan sus apariciones literales en forma de intervalos $[a,b)$, desde el carácter de posición $a$ hasta el anterior a $b$. Cuando el campo forma parte del esquema pero falta en una ficha, se guarda un valor nulo que permite distinguirlo de los campos que nunca se seleccionaron para esa fuente.
 
 #pagebreak(weak: true)
 #set par(leading: 0.53em, spacing: 0.73em)
 == Extracción de evidencias por intervalos <intervalos>
 
-¿Puede una empresa presentarse por su cuenta? Para responder, Funding Agent necesita la condición de participación y una referencia al documento donde aparece. Crawlstr busca esa condición en la ficha y en sus anexos. El siguiente ejemplo muestra cómo una expresión breve como «collaborations only» se convierte en una evidencia que permite #link(<perfil>)[evaluar el perfil].
+¿Puede una empresa presentarse por su cuenta? Para que Funding Agent pueda responder, Crawlstr debe localizar en la ficha o en sus anexos la condición de participación y conservar la referencia al documento donde aparece. El ejemplo que sigue muestra cómo se pasa de una expresión breve como «collaborations only» a una evidencia con la que #link(<perfil>)[evaluar el perfil].
 
 #diagrama("evidencias", [Proceso de selección de fuentes y extracción de evidencias.])
 
 *1. Dividir el texto.* Una convocatoria puede dedicar varias páginas al presupuesto antes de explicar quién puede participar. Para localizar directamente esa parte, Crawlstr divide cada sección de la ficha y cada documento en fragmentos que se puedan consultar por separado.
 
-El programa agrupa párrafos y elementos de listas hasta reunir unos 1500 caracteres. Procura mantener la introducción de una lista junto a su primer elemento. Si un bloque supera los 2000 caracteres, busca un corte entre oraciones y, en último término, entre palabras. Los fragmentos son consecutivos y no se solapan.
+Para formar fragmentos consecutivos sin solapamiento, el programa reúne párrafos y elementos de listas hasta alcanzar unos 1500 caracteres, procurando que la introducción de cada lista acompañe al primer elemento. Cuando un bloque supera los 2000 caracteres, intenta dividirlo entre oraciones y solo recurre a un corte entre palabras si hace falta.
 
 #ejemplo([Un requisito entre dos páginas de un anexo], [
 *Página 6* \ «This competition is open to»
@@ -178,7 +178,7 @@ En la @seleccion-anexos, Crawlstr compara los fragmentos de las bases y la guía
   caption: [Los dos fragmentos más afines por etapa, con puntuaciones ilustrativas.],
 ) <seleccion-anexos>
 
-*3. Localizar las palabras que expresan el requisito.* El modelo recibe cada fragmento seleccionado y el nombre de la propiedad. Devuelve el texto que considera pertinente, sus posiciones dentro del fragmento y una puntuación de detección.
+*3. Localizar las palabras que expresan el requisito.* A partir del nombre de la propiedad y de cada fragmento seleccionado, el modelo devuelve el texto que considera pertinente junto con sus posiciones dentro del fragmento y una puntuación de detección.
 
 #ejemplo([Localización de la condición de participación], [
 En esta petición simplificada, el fragmento contiene una sola oración.
@@ -218,7 +218,7 @@ Si el servicio de decisión solo admite la evaluación de oraciones completas, C
 
 *5. Filtrar las evidencias.* Cuando la ficha y un anexo reproducen el mismo texto, Crawlstr conserva una copia, la puntuación de detección más alta y todas las procedencias. Mantiene separadas las formulaciones distintas porque una sola palabra puede cambiar el alcance de la condición.
 
-Una vez agrupadas las menciones idénticas, Crawlstr comprueba la puntuación de detección. Si alcanza 0,39, el modelo de decisión recibe el pasaje completo y su procedencia para valorar si aporta información sobre la propiedad buscada. Crawlstr conserva la evidencia cuando esta segunda puntuación alcanza 0,84.
+Una vez agrupadas las menciones idénticas, solo aquellas cuya puntuación de detección alcanza 0,39 pasan al modelo de decisión. Este recibe el pasaje completo y su procedencia para valorar en qué medida informa sobre la propiedad buscada, y Crawlstr conserva la evidencia si la relevancia alcanza 0,84.
 
 #ejemplo([Resultado para la consulta sobre participación individual], [
 La detección de «collaborations only» obtiene 0,90 y supera el primer filtro. Supongamos que el modelo asigna una relevancia de 0,95 a la oración «This competition is open to collaborations only.» para la propiedad _Eligibility criteria_. El registro incorpora entonces la condición junto con la referencia a las páginas 6 y 7 del anexo.

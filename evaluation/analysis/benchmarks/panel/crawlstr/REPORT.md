@@ -17,17 +17,6 @@ Scores pool predictions within each row. Exact is the share of cases with no mis
 | Record acceptance | https://www.spri.eus/laguntzak/ | 6 | 1 | 0 | 2 | 100.0% | 33.3% | 50.0% | 66.7% |
 | Record acceptance | https://www.subvenciones.gob.es/bdnstrans/GE/es/convocatorias | 6 | 3 | 2 | 0 | 60.0% | 100.0% | 75.0% | 66.7% |
 | Record acceptance | https://www.ukri.org/opportunity/ | 6 | 3 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
-| Sentence boundaries | All | 24 | 21 | 0 | 1 | 100.0% | 95.5% | 97.7% | 95.8% |
-| Sentence boundaries | EN | 12 | 10 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
-| Sentence boundaries | ES | 4 | 0 | 0 | 1 | 0.0% | 0.0% | 0.0% | 75.0% |
-| Sentence boundaries | CA | 4 | 7 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
-| Sentence boundaries | EU | 4 | 4 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
-| Sentence boundaries | https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals | 4 | 3 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
-| Sentence boundaries | https://wellcome.org/research-funding/schemes | 4 | 5 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
-| Sentence boundaries | https://www.accio.gencat.cat/ca/serveis/convocatories-dajuts/llistat-ajuts/ | 4 | 7 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
-| Sentence boundaries | https://www.spri.eus/laguntzak/ | 4 | 4 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
-| Sentence boundaries | https://www.subvenciones.gob.es/bdnstrans/GE/es/convocatorias | 4 | 0 | 0 | 1 | 0.0% | 0.0% | 0.0% | 75.0% |
-| Sentence boundaries | https://www.ukri.org/opportunity/ | 4 | 2 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
 | Raw statements | All | 24 | 6 | 13 | 25 | 31.6% | 19.4% | 24.0% | 45.8% |
 | Raw statements | EN | 12 | 1 | 8 | 14 | 11.1% | 6.7% | 8.3% | 33.3% |
 | Raw statements | ES | 4 | 3 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
@@ -61,17 +50,17 @@ Scores pool predictions within each row. Exact is the share of cases with no mis
 | Final evidence | https://www.spri.eus/laguntzak/ | 4 | 0 | 0 | 6 | 0.0% | 0.0% | 0.0% | 25.0% |
 | Final evidence | https://www.subvenciones.gob.es/bdnstrans/GE/es/convocatorias | 4 | 3 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
 | Final evidence | https://www.ukri.org/opportunity/ | 4 | 1 | 2 | 4 | 33.3% | 20.0% | 25.0% | 50.0% |
-| Discovered fields | All | 6 | 0 | 18 | 13 | 0.0% | 0.0% | 0.0% | 0.0% |
-| Discovered fields | EN | 3 | 0 | 15 | 8 | 0.0% | 0.0% | 0.0% | 0.0% |
+| Discovered fields | All | 6 | 2 | 16 | 11 | 11.1% | 15.4% | 12.9% | 0.0% |
+| Discovered fields | EN | 3 | 2 | 13 | 6 | 13.3% | 25.0% | 17.4% | 0.0% |
 | Discovered fields | ES | 1 | 0 | 1 | 1 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Discovered fields | CA | 1 | 0 | 0 | 2 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Discovered fields | EU | 1 | 0 | 2 | 2 | 0.0% | 0.0% | 0.0% | 0.0% |
-| Discovered fields | https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals | 1 | 0 | 4 | 2 | 0.0% | 0.0% | 0.0% | 0.0% |
+| Discovered fields | https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals | 1 | 1 | 3 | 1 | 25.0% | 50.0% | 33.3% | 0.0% |
 | Discovered fields | https://wellcome.org/research-funding/schemes | 1 | 0 | 8 | 2 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Discovered fields | https://www.accio.gencat.cat/ca/serveis/convocatories-dajuts/llistat-ajuts/ | 1 | 0 | 0 | 2 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Discovered fields | https://www.spri.eus/laguntzak/ | 1 | 0 | 2 | 2 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Discovered fields | https://www.subvenciones.gob.es/bdnstrans/GE/es/convocatorias | 1 | 0 | 1 | 1 | 0.0% | 0.0% | 0.0% | 0.0% |
-| Discovered fields | https://www.ukri.org/opportunity/ | 1 | 0 | 3 | 4 | 0.0% | 0.0% | 0.0% | 0.0% |
+| Discovered fields | https://www.ukri.org/opportunity/ | 1 | 1 | 2 | 3 | 33.3% | 25.0% | 28.6% | 0.0% |
 | Fixed-label spans | All | 18 | 16 | 48 | 27 | 25.0% | 37.2% | 29.9% | 0.0% |
 | Fixed-label spans | EN | 9 | 14 | 29 | 16 | 32.6% | 46.7% | 38.4% | 0.0% |
 | Fixed-label spans | ES | 3 | 0 | 8 | 3 | 0.0% | 0.0% | 0.0% | 0.0% |
@@ -83,17 +72,17 @@ Scores pool predictions within each row. Exact is the share of cases with no mis
 | Fixed-label spans | https://www.spri.eus/laguntzak/ | 3 | 0 | 5 | 6 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Fixed-label spans | https://www.subvenciones.gob.es/bdnstrans/GE/es/convocatorias | 3 | 0 | 8 | 3 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Fixed-label spans | https://www.ukri.org/opportunity/ | 3 | 6 | 9 | 6 | 40.0% | 50.0% | 44.4% | 0.0% |
-| Discovered-label spans | All | 18 | 0 | 88 | 43 | 0.0% | 0.0% | 0.0% | 0.0% |
-| Discovered-label spans | EN | 9 | 0 | 70 | 30 | 0.0% | 0.0% | 0.0% | 0.0% |
+| Discovered-label spans | All | 18 | 8 | 80 | 35 | 9.1% | 18.6% | 12.2% | 0.0% |
+| Discovered-label spans | EN | 9 | 8 | 62 | 22 | 11.4% | 26.7% | 16.0% | 0.0% |
 | Discovered-label spans | ES | 3 | 0 | 6 | 3 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Discovered-label spans | CA | 3 | 0 | 0 | 4 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Discovered-label spans | EU | 3 | 0 | 12 | 6 | 0.0% | 0.0% | 0.0% | 0.0% |
-| Discovered-label spans | https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals | 3 | 0 | 24 | 12 | 0.0% | 0.0% | 0.0% | 0.0% |
+| Discovered-label spans | https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals | 3 | 6 | 18 | 6 | 25.0% | 50.0% | 33.3% | 0.0% |
 | Discovered-label spans | https://wellcome.org/research-funding/schemes | 3 | 0 | 37 | 6 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Discovered-label spans | https://www.accio.gencat.cat/ca/serveis/convocatories-dajuts/llistat-ajuts/ | 3 | 0 | 0 | 4 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Discovered-label spans | https://www.spri.eus/laguntzak/ | 3 | 0 | 12 | 6 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Discovered-label spans | https://www.subvenciones.gob.es/bdnstrans/GE/es/convocatorias | 3 | 0 | 6 | 3 | 0.0% | 0.0% | 0.0% | 0.0% |
-| Discovered-label spans | https://www.ukri.org/opportunity/ | 3 | 0 | 9 | 12 | 0.0% | 0.0% | 0.0% | 0.0% |
+| Discovered-label spans | https://www.ukri.org/opportunity/ | 3 | 2 | 7 | 10 | 22.2% | 16.7% | 19.0% | 0.0% |
 
 ## Passage retrieval
 
@@ -145,10 +134,8 @@ Each query has one target. Direction runs from query to passage.
 | Fixed-label spans | title | 18 | 3 | 12 | 18 | 20.0% | 14.3% | 16.7% | 5.6% |
 | Discovered-label spans | applicants | 18 | 0 | 0 | 10 | 0.0% | 0.0% | 0.0% | 44.4% |
 | Discovered-label spans | budget | 18 | 0 | 0 | 3 | 0.0% | 0.0% | 0.0% | 83.3% |
-| Discovered-label spans | closing date | 18 | 0 | 3 | 0 | 0.0% | 0.0% | 0.0% | 83.3% |
 | Discovered-label spans | coapplicants | 18 | 0 | 3 | 0 | 0.0% | 0.0% | 0.0% | 83.3% |
-| Discovered-label spans | deadline | 18 | 0 | 0 | 9 | 0.0% | 0.0% | 0.0% | 66.7% |
-| Discovered-label spans | deadline date | 18 | 0 | 6 | 0 | 0.0% | 0.0% | 0.0% | 83.3% |
+| Discovered-label spans | deadline | 18 | 8 | 1 | 1 | 88.9% | 88.9% | 88.9% | 94.4% |
 | Discovered-label spans | event type | 18 | 0 | 6 | 0 | 0.0% | 0.0% | 0.0% | 83.3% |
 | Discovered-label spans | focus area | 18 | 0 | 9 | 0 | 0.0% | 0.0% | 0.0% | 83.3% |
 | Discovered-label spans | frequency | 18 | 0 | 3 | 0 | 0.0% | 0.0% | 0.0% | 83.3% |

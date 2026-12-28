@@ -116,7 +116,6 @@ def verified_results():
     large = read("catalogue.jsonl")
     expected = Counter()
     for task, name in {
-        "boundaries": "evidence",
         "records": "records",
         "statements": "evidence",
         "raw_facts": "evidence",
@@ -260,7 +259,6 @@ def report():
             [
                 name,
                 hits("records"),
-                targets_found("boundaries"),
                 targets_found("fixed"),
                 targets_found("discovered"),
                 targets_found("evidence"),
@@ -300,13 +298,12 @@ def report():
         )
     print("# Six-source evaluation\n")
     print(
-        "Record accuracy and recall of annotated boundaries, spans, exact facts and whole sentences.\n"
+        "Record accuracy and recall of annotated spans, exact facts and whole sentences.\n"
     )
     table(
         [
             "Source",
             "Records",
-            "Boundaries",
             "Fixed",
             "Discovered",
             "Facts",

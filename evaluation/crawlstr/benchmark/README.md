@@ -9,7 +9,6 @@ Los ejemplos incluyen convocatorias fáciles de confundir, como las de astronom�
 | Tarea | Muestra | Qué se compara |
 | --- | --- | --- |
 | `records` | 18 convocatorias y 18 ejemplos negativos | Si el sistema acepta las convocatorias individuales y descarta concesiones, organizaciones y textos administrativos. |
-| `boundaries` | 24 fragmentos | Dónde empieza y termina cada oración. |
 | `retrieval` | 12 resúmenes de la BDNS, 9 de UKRI y 3 de Wellcome | La posición de la ficha esperada para una consulta en inglés y otra en castellano por ficha. |
 | `evidence` | 24 fragmentos, 8 sin requisitos | Qué requisitos se identifican al principio y cuáles se conservan tras el filtrado. |
 | `fixed` | 9 resúmenes de la BDNS, 9 de UKRI y 3 de Wellcome | Las posiciones exactas de cinco campos definidos de antemano. |
@@ -34,7 +33,7 @@ El primer comando ejecuta todas las pruebas. Los otros dos son ejemplos para sel
 ```sh
 PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.run
 PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.run --tasks records evidence
-PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.run --tasks fixed boundaries
+PYTHONPATH=../evaluation/crawlstr uv run python -m benchmark.run --tasks fixed
 ```
 
 El informe y las predicciones se guardan en `../evaluation/crawlstr/benchmark/latest/`. Se puede elegir otra carpeta con `--output RUTA` y otro servidor con `--ollama URL`.

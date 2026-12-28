@@ -1,11 +1,11 @@
 #import "../assets/figuras.typ": diagrama, ejemplo
 = Recomendación y consulta <motor>
 
-Funding Agent prepara las preguntas antes de que el solicitante inicie la sesión. Durante la búsqueda utiliza el perfil para ordenar las convocatorias y, cuando el usuario elige una, recupera los pasajes necesarios para responder a sus consultas.
+Funding Agent prepara las preguntas antes de que el solicitante inicie la sesión. Durante la búsqueda utiliza el perfil para ordenar las convocatorias y, cuando el usuario elige una, recupera los pasajes necesarios para responder a sus consultas. El #link(<interfaz>)[anexo C] muestra una sesión completa.
 
 == Generación del cuestionario <cuestionario>
 
-Funding Agent parte de las condiciones de elegibilidad de todos los registros del catálogo. Como en el #link(<extraccion-atributos>)[descubrimiento de atributos del apartado 5.1], genera propuestas individuales, las compara y elimina redundancias. Aquí el objetivo es aprovechar una misma respuesta para evaluar varias condiciones.
+Para que una misma respuesta permita evaluar varias condiciones de elegibilidad, Funding Agent prepara el cuestionario a partir de todos los registros del catálogo. Al igual que en el #link(<extraccion-atributos>)[descubrimiento de atributos del apartado 5.1], genera propuestas individuales que después compara para eliminar redundancias.
 
 *1. Descubrir atributos.* El generador procesa una vez cada texto distinto y propone hasta cinco atributos por condición. En esta ejecución propuso uno por texto, ya expresado como pregunta.
 
@@ -83,23 +83,23 @@ El modelo determina que responder a A1 permite contestar también a A2 (@traza-c
 
 *4. Seleccionar las preguntas iniciales.* Funding Agent combina la generalidad que asigna el modelo con la cobertura de cada pregunta. Para optar al cuestionario inicial, una pregunta debe obtener tres puntos de generalidad y abarcar al menos dos conjuntos distintos de condiciones.
 
-La pregunta A1 cubre tres registros, pero dos comparten el mismo requisito. Al ordenar las candidatas, Funding Agent cuenta los conjuntos distintos de condiciones que cubre cada una. Así evita que la repetición de un requisito idéntico aumente su prioridad. También tiene en cuenta la calidad y penaliza el solapamiento con las preguntas ya elegidas.
+Aunque A1 cubre tres registros, dos comparten el mismo requisito. Para evitar que esa repetición le dé más peso, Funding Agent cuenta cuántos conjuntos distintos de condiciones cubre cada pregunta. Al ordenarlas tiene en cuenta también su calidad y penaliza el solapamiento con las que ya ha elegido.
 
 El sistema repite la selección tras consolidar las propuestas y conserva hasta cinco preguntas para el inicio de la sesión. Las demás quedan disponibles para el seguimiento.
 
 == Recuperación y evaluación del perfil <perfil>
 
-La recomendación es híbrida (@recomendacion). La *afinidad semántica* indica cuánto se parece el proyecto al tema de una ayuda. La *elegibilidad* depende de hechos concretos, como la ubicación o el tamaño de la entidad. Dos empresas con proyectos idénticos pueden recibir valoraciones distintas por sus características.
+Dos empresas que proponen proyectos idénticos pueden recibir recomendaciones distintas si, por ejemplo, solo una está establecida en la región que concede la ayuda. De ahí que la ordenación combine la *afinidad semántica* entre el proyecto y la convocatoria con la *elegibilidad*, que depende de características como la ubicación o el tamaño de la entidad (@recomendacion).
 
 El solicitante describe su proyecto y puede responder hasta cinco preguntas generales. La aplicación omite las respuestas vacías y sigue tres pasos.
 
-1. *Recuperación semántica.* Se codifica únicamente la descripción y se comparan su vector y los vectores de los resúmenes mediante distancia coseno. Se recuperan hasta cien candidatos. Las respuestas al cuestionario no modifican esta primera selección.
+1. *Recuperación semántica.* Para seleccionar hasta 100 candidatos, se compara el vector de la descripción del proyecto con los de los resúmenes mediante la distancia coseno. Las respuestas al cuestionario solo intervienen a partir del paso siguiente.
 2. *Evaluación de condiciones.* Para cada candidato, el modelo de decisión contrasta cada evidencia de elegibilidad con el perfil completo: la descripción y las respuestas disponibles. Las demás condiciones de la convocatoria se incluyen como contexto para considerar alternativas y excepciones.
-3. *Ordenación.* Se combinan ambas señales según la #link(<orden>)[regla de puntuación]. La interfaz oculta las convocatorias con un incumplimiento confirmado.
+3. *Ordenación.* Una vez combinadas ambas señales según la #link(<orden>)[regla de puntuación], la interfaz oculta las convocatorias con un incumplimiento confirmado.
 
 #diagrama("recomendacion", [Recuperación semántica y evaluación de elegibilidad para la ordenación de convocatorias.]) <recomendacion>
 
-La primera selección delimita el alcance de la segunda. Una ayuda que queda fuera de las cien candidatas no llega a evaluarse, aunque la entidad cumpla todos sus requisitos.
+La primera selección delimita el alcance de la segunda. Una ayuda que queda fuera de las 100 candidatas no llega a evaluarse, aunque la entidad cumpla todos sus requisitos.
 
 #pagebreak(weak: true)
 Por cada candidato se construye una tarea de decisión para cada condición. El grupo de menciones cubiertas acompaña a la evidencia representativa y las evaluaciones se distribuyen entre un máximo de ocho hilos de trabajo.
@@ -133,7 +133,7 @@ La primera regla que se cumple determina el estado y la puntuación de elegibili
 
 $ A = 1 - d/2 $
 
-La similitud del coseno varía entre $-1$ y $1$. Como la distancia se obtiene restando esa similitud a la unidad, $d$ varía entre $0$ y $2$. Dividir por dos lleva la distancia a la misma escala de cero a uno que la elegibilidad. Restar el resultado a uno invierte el sentido de la escala para que una mayor proximidad reciba una puntuación más alta. Así, una distancia de 0,20 equivale a una afinidad de 0,90.
+Como la similitud del coseno toma valores entre $-1$ y $1$, al restarla de la unidad se obtiene una distancia $d$ entre $0$ y $2$. Para expresar la afinidad en la misma escala que la elegibilidad y dar más puntos a los proyectos más próximos, se divide la distancia por dos y se resta el resultado de uno. Así, una distancia de 0,20 equivale a una afinidad de 0,90.
 
 #pagebreak(weak: true)
 *Puntuación final.* El peso $w$ determina cuánto influye la elegibilidad en el orden de las convocatorias.
@@ -152,7 +152,7 @@ Con $w=0.25$, la afinidad pesa un 75 % y la elegibilidad un 25 %. Los empates se
 
 == Preguntas de seguimiento <seguimiento>
 
-Las preguntas generales del #link(<cuestionario>)[cuestionario inicial] permiten elaborar un primer perfil del solicitante. Una vez presentada la lista de convocatorias, el usuario puede afinar las recomendaciones respondiendo a preguntas de seguimiento. Su selección depende de los requisitos que quedan por aclarar en esa búsqueda.
+Una vez que el solicitante ha completado el #link(<cuestionario>)[cuestionario inicial] y ha visto las primeras recomendaciones, puede precisar su perfil mediante preguntas de seguimiento que se eligen en función de los requisitos pendientes de aclarar en esa búsqueda.
 
 + *Identificar los requisitos pendientes.* Funding Agent revisa las convocatorias clasificadas como inciertas o preliminarmente elegibles. Para cada condición indeterminada, recupera las preguntas específicas que podrían resolverla.
 + *Priorizar las preguntas.* La aplicación muestra hasta tres por ronda. Da prioridad a las que pueden aclarar requisitos de más convocatorias de la lista. En caso de empate, favorece la pregunta con mayor cobertura en el catálogo y, por último, la de menor identificador.
@@ -163,17 +163,15 @@ Al enviar la ronda, las preguntas que el usuario deja en blanco se retiran tambi
 #pagebreak(weak: true)
 == Consulta con citas verificables <verificacion>
 
-Para responder sobre una convocatoria, el sistema conserva su resumen y recupera hasta seis pasajes por similitud. Busca en la ficha y en los anexos exclusivos de esa ayuda. Excluye los documentos compartidos porque el enlace no precisa qué disposiciones se aplican. Cada pasaje recibe un identificador de cita.
+Para responder sobre una convocatoria, el sistema utiliza su resumen y hasta seis pasajes que recupera por similitud e identifica con un código de cita. La búsqueda se limita a la ficha y sus anexos exclusivos porque los enlaces a documentos compartidos no precisan qué disposiciones se aplican.
 
 #diagrama("consulta", [Secuencia de recuperación, generación de afirmaciones, validación de citas y decisión de responder o abstenerse.]) <consulta>
 
-El generador indica si la respuesta está completa y asocia cada afirmación con un pasaje y una cita literal. Si el formato falla o ninguna afirmación supera los controles, el sistema se abstiene.
-
-Cada afirmación pasa dos controles (@consulta).
+El generador indica si la respuesta está completa y vincula cada afirmación con un pasaje y una cita literal. Si el formato falla o ninguna afirmación supera los dos controles de la @consulta, el sistema se abstiene.
 
 + *Cita literal.* Se comprueba que la afirmación y la cita tengan contenido, que exista el identificador y que el pasaje contenga la cita. Solo se admiten diferencias de espacios en blanco.
 + *Respaldo.* El modelo contrasta la afirmación con la pregunta, la cita y su contexto. El texto debe aplicarse a la convocatoria y la puntuación de respaldo debe alcanzar 0,70 y superar la de falta de respaldo.
 
-La interfaz muestra las afirmaciones que superan ambos controles y avisa si la respuesta es parcial.
+La interfaz muestra las afirmaciones verificadas y avisa si la respuesta es parcial. Cada cita abre la página del PDF o la sección HTML correspondiente y, si falta el ancla, remite a la dirección de origen.
 
-El lector puede abrir la página del PDF o la sección HTML citada. Si falta el ancla, el enlace lleva a la dirección de origen. El sistema utiliza hasta tres turnos anteriores de la misma convocatoria para aclarar la pregunta. Solo los documentos sirven de evidencia.
+Los tres turnos anteriores sobre la misma convocatoria sirven para aclarar la pregunta, aunque solo los documentos aportan evidencia.

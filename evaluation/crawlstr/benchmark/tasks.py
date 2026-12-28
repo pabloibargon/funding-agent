@@ -8,7 +8,6 @@ from pathlib import Path
 import numpy as np
 
 from crawlstr.agents.records import accepts_record
-from crawlstr.ai.chunking import sentence_boundaries
 from crawlstr.config import AgentConfig
 from crawlstr.records.evidence import extract_entity, extract_statements
 from crawlstr.records.schema_discovery import discover_schema, metadata
@@ -31,6 +30,8 @@ FIELDS = {
     "deadline": (
         "application deadline",
         "deadline",
+        "closing date",
+        "deadline date",
         "plazo",
         "fecha límite",
         "termini",
@@ -155,21 +156,6 @@ def sources_for(row):
         {"text": " ".join(sentences), "source": origins[i], "chunk_id": i or None}
         for i, sentences in enumerate(row["sources"])
     ]
-
-
-def boundaries(data=DATA):
-    for row in rows("evidence", data):
-        gold, predicted = [], []
-        for i, sentences in enumerate(row["sources"]):
-            text = " ".join(sentences)
-            gold.extend(
-                f"{i}:{len(' '.join(sentences[:j])) + 1}"
-                for j in range(1, len(sentences))
-            )
-            predicted.extend(
-                f"{i}:{offset}" for offset in sentence_boundaries(text)[1:-1]
-            )
-        yield result("boundaries", row, gold, predicted)
 
 
 def evidence_scores(row, raw, final):

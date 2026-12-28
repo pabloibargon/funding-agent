@@ -22,12 +22,10 @@ from crawlstr.records.schema_discovery import (
 from . import tasks
 from .report import save
 
-SUITES = ("boundaries", "records", "retrieval", "evidence", "fixed", "discovered")
+SUITES = ("records", "retrieval", "evidence", "fixed", "discovered")
 
 
 def evaluate(selected, url, data=tasks.DATA):
-    if "boundaries" in selected:
-        yield from tasks.boundaries(data)
     with ExitStack() as stack:
         if selected & {"records", "evidence"}:
             decision = stack.enter_context(

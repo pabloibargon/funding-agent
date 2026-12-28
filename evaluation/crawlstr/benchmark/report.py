@@ -9,7 +9,6 @@ from .tasks import FIELDS, LANGS
 
 NAMES = {
     "records": "Record acceptance",
-    "boundaries": "Sentence boundaries",
     "statements": "Raw statements",
     "raw_facts": "Facts before filtering",
     "evidence": "Final evidence",

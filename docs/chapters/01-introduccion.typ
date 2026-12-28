@@ -1,19 +1,19 @@
 #import "../assets/figuras.typ": diagrama
 = Introducción <inicio>
 
-Una cooperativa busca ayudas para ensayar un sistema de riego. Al escribir «ahorro de agua» encuentra dos convocatorias. Una financia la compra de sensores para explotaciones agrarias. La otra exige que una universidad coordine un consorcio de investigación. ¿En cuál encaja su proyecto? La respuesta depende de qué gastos pretende cubrir y de qué papel asumiría en el consorcio.
+Una cooperativa que quiere ensayar un sistema de riego escribe «ahorro de agua» en un buscador de ayudas. Entre los resultados encuentra una ayuda para comprar sensores agrícolas y otra que exige formar un consorcio de investigación coordinado por una universidad. ¿Cuál de las dos le conviene? Para decidirlo necesita saber qué gastos puede cubrir con la primera y qué papel podría desempeñar en el consorcio de la segunda.
 
-En las ayudas a la investigación, el desarrollo y la innovación (I+D+i), el título suele describir el problema que se quiere resolver. Los requisitos de participación se reparten entre la ficha, las bases y sus anexos. Quien busca financiación necesita reunir esas condiciones y averiguar cuáles afectan a su proyecto.
+En las ayudas a la investigación, el desarrollo y la innovación (I+D+i), el título suele describir el problema que se quiere resolver, mientras que las condiciones de participación se reparten entre la ficha, las bases y sus anexos. Quien busca financiación tiene que reconstruir a partir de esos documentos qué se exige a un proyecto como el suyo.
 
 == Contexto y motivación
 
-Para una entidad que estudia varias líneas de financiación, la lectura empieza en un listado. Se descartan resultados, se abren fichas y se consultan bases o programas de trabajo. Parte de ese esfuerzo se repite en cada búsqueda. Un mismo documento puede acompañar a numerosas convocatorias y una misma característica de la entidad, como su lugar de establecimiento, puede resolver varias dudas.
+Al comparar varias líneas de financiación, la entidad pasa del listado de resultados a las fichas que le interesan y, desde allí, a las bases o los programas de trabajo. A menudo vuelve a leer un documento que ya consultó para otra convocatoria o a comprobar si cumple una condición que depende de un dato conocido, como su lugar de establecimiento.
 
 El coste más difícil de percibir es el de una *oportunidad descartada antes de abrir la ficha*. Si un sistema confunde una nueva convocatoria con la resolución de una edición anterior, las fases posteriores ya no tendrán ocasión de corregir el error. En cambio, cuando falta un dato de la entidad, todavía es posible preguntárselo. Esta asimetría explica por qué el trabajo presta especial atención al momento en que se toma cada decisión y a la posibilidad de revisarla.
 
-El *coste de la inferencia* aumenta con el número de fichas y anexos. Para trabajar en CPU, el prototipo usa modelos compactos y reserva sus llamadas para las decisiones que requieren interpretar el contenido.
+Como el *coste de la inferencia* crece con el número de fichas y anexos, el prototipo recurre a modelos compactos que pueden ejecutarse en CPU y los consulta solo cuando hace falta interpretar el contenido.
 
-La unidad de trabajo elegida es la oportunidad individual de solicitar financiación. Su representación reúne la información publicada en el listado, la ficha de detalle y los documentos que esta enlaza. El solicitante aporta una descripción de su actividad y puede completar datos a medida que examina los resultados. El punto de llegada es una lista razonada de oportunidades que merece la pena estudiar y un medio para consultar su documentación.
+El sistema reúne en un único registro todo lo que el portal publica sobre cada oportunidad de financiación, desde el anuncio en el listado hasta los documentos enlazados en la ficha. A partir de una descripción de su actividad, el solicitante recibe una lista razonada de oportunidades y puede consultar las bases o completar su perfil a medida que surgen dudas.
 
 == Objetivos y preguntas de investigación
 
@@ -43,7 +43,7 @@ La hipótesis es que un sistema multiagente que combine navegación web, extracc
 
 *Sostenibilidad.* El mayor coste de procesamiento se concentra en la lectura inicial. Conservar los vectores y las evidencias permite reutilizarlos cada vez que una entidad consulta el catálogo.
 
-*Responsabilidad.* El rastreo debe respetar las reglas de acceso de cada portal @robots. Para el solicitante, una distinción es decisiva. Un dato que falta en su perfil puede motivar una pregunta, mientras que un incumplimiento confirmado puede excluir la ayuda.
+*Responsabilidad.* Además de respetar las reglas de acceso de cada portal durante el rastreo @robots, el sistema debe distinguir entre una duda que el solicitante puede resolver aportando un dato y un incumplimiento confirmado que puede excluir la ayuda.
 
 *Diversidad lingüística.* ¿Encontrará una empresa que consulta en euskera una ayuda publicada en catalán? La #link(<eval-multi>)[evaluación multilingüe] compara las consultas con las fichas originales mediante EmbeddingGemma @embeddinggemma.
 
@@ -55,7 +55,7 @@ El agente identifica la colección y el navegador verifica que puede recuperarla
 
 #diagrama("planificacion", [Cronograma previsto por semanas. El tramo central corresponde al desarrollo del prototipo.]) <cronograma>
 
-La #link(<plan>)[planificación] distribuye 300 horas en dieciséis semanas.
+La #link(<plan>)[planificación] distribuye 300 horas en 16 semanas.
 
 == Productos obtenidos
 
@@ -67,8 +67,7 @@ La #link(<plan>)[planificación] distribuye 300 horas en dieciséis semanas.
 
 - #link(<estado>)[Antecedentes] y #link(<metodo>)[metodología] explican las decisiones de diseño.
 - #link(<rastreo>)[Rastreo] y #link(<campos>)[extracción] siguen una convocatoria desde el portal hasta sus evidencias.
-- #link(<motor>)[Recomendación] e #link(<interfaz>)[interfaz] muestran cómo se utiliza el catálogo.
-- El #link(<evaluacion>)[diseño de la evaluación] y los #link(<resultados>)[resultados] permiten comparar los métodos.
+- El capítulo de #link(<motor>)[recomendación y consulta] explica cómo se utiliza el catálogo.
+- La #link(<evaluacion>)[evaluación] presenta cada prueba junto con sus resultados y compara el rendimiento entre portales.
 - La #link(<discusion>)[discusión] y las #link(<conclusiones>)[conclusiones] interpretan los hallazgos y proponen nuevas pruebas.
-
-- El #link(<anexo>)[anexo] explica cómo reproducir los análisis y ejecutar el prototipo.
+- Los anexos reúnen las #link(<anexo>)[instrucciones de reproducción], los #link(<ukri>)[ejemplos de navegación] y una #link(<interfaz>)[sesión de uso de la aplicación].

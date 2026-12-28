@@ -6,11 +6,11 @@
 #import "../assets/figuras.typ": diagrama
 = Metodología y arquitectura <metodo>
 
-El prototipo separa dos tareas con ritmos distintos. El rastreo actualiza el catálogo cuando cambian las publicaciones. La aplicación consulta ese catálogo cada vez que una entidad describe su proyecto.
+El catálogo permite separar el ritmo de publicación de los portales del ritmo de consulta de los solicitantes. Mientras el rastreo lo actualiza cuando cambian las publicaciones, la aplicación lo consulta cada vez que una entidad describe su proyecto.
 
 == Estrategia de investigación
 
-El trabajo sigue la estrategia de diseño y creación de Oates @oates2006. Cada iteración parte de un problema observable. Por ejemplo, al buscar por similitud pueden aparecer sobre todo anexos comunes a muchas ayudas. Para estudiar una alternativa se modifica la selección de fuentes y se comparan las salidas sobre las mismas fichas.
+Siguiendo la estrategia de diseño y creación de Oates @oates2006, cada iteración parte de un problema observado al utilizar el prototipo. Por ejemplo, cuando la búsqueda por similitud devuelve sobre todo anexos comunes a muchas ayudas, se modifica la forma de seleccionar las fuentes y se comparan los resultados sobre las mismas fichas.
 
 Para contrastar la #link(<preguntas>)[hipótesis] se examinan por separado la identificación de convocatorias, su ordenación según el proyecto y los requisitos, y el respaldo documental de las respuestas. Se utilizan tres tipos de evidencia.
 
@@ -37,9 +37,9 @@ La @horas detalla la dedicación prevista para cada actividad del cronograma de 
   [*Total previsto*], [*1–16*], [*300*], [*12 créditos ECTS*],
 ), caption: [Distribución de horas estimada en la planificación inicial.]) <horas>
 
-El plan inicial contemplaba adaptadores para el portal europeo, el CDTI y SPRI. En su lugar, Crawlstr recibe una definición de convocatoria y sus exclusiones, descubre el recorrido de cada fuente y lo guarda. El CAPTCHA impidió incorporar el CDTI. Para ACCIÓ y SPRI se partió de las direcciones de las fichas.
+Aunque el plan inicial preveía adaptadores para el portal europeo, el CDTI y SPRI, se optó por que Crawlstr descubriera y guardara el recorrido de cada fuente a partir de una definición de convocatoria y sus exclusiones. El CAPTCHA impidió incorporar el CDTI, mientras que en ACCIÓ y SPRI se pudo trabajar a partir de las direcciones de las fichas.
 
-El formulario de campos fijos y pesos ajustables dio paso a un #link(<cuestionario>)[cuestionario generado a partir de las condiciones]. Así, una misma respuesta puede resolver dudas comunes a varias ayudas. Los pesos se fijan en la configuración.
+Para que una misma respuesta pudiera resolver dudas comunes a varias ayudas, se sustituyó el formulario de campos fijos por un #link(<cuestionario>)[cuestionario generado a partir de las condiciones]. Los pesos que se iban a ajustar en el formulario se fijan en la configuración.
 
 === Coste del prototipo
 
@@ -68,7 +68,7 @@ El #link(<datos>)[esquema de datos] vincula los registros de Crawlstr con las pr
 
 === Modelos
 
-El sistema distingue cuatro operaciones. El cliente de decisión elige entre alternativas, el generador produce texto estructurado, el codificador representa los textos como vectores y el extractor localiza valores en el resumen. La @modelos identifica el modelo utilizado en cada caso.
+La @modelos identifica el modelo que se utiliza en cada una de las cuatro operaciones del sistema. Mientras el cliente de decisión elige entre alternativas y el generador produce texto estructurado, el codificador representa los textos como vectores y el extractor localiza valores en el resumen.
 
 #figure(table(
   columns: (1.5fr, 0.62fr, 2.45fr),
@@ -84,7 +84,7 @@ El sistema distingue cuatro operaciones. El cliente de decisión elige entre alt
 
 Un *modelo de decisión* recibe una descripción del estado actual, una pregunta y las alternativas disponibles. Asigna una probabilidad a cada opción según el criterio indicado en la pregunta. Las alternativas pueden cambiar en cada consulta, de modo que el mismo modelo puede elegir entre dos botones en un portal y entre varios grupos de enlaces en otro. Este enfoque ganó visibilidad en 2026 con la aparición de Jev, de TypeSafe AI, y la incorporación de una interfaz específica para modelos de decisión en Hugging Face @decision2026.
 
-La navegación de Crawlstr se basa en este tipo de modelos. El prototipo utiliza *d1-2B*, que calcula las probabilidades en una sola pasada por la red @liquidd1. Un modelo generativo que redacta una instrucción para el navegador debe producirla token a token. Al elegir directamente entre los controles disponibles se evita ese coste de generación en cada paso. Esta diferencia cobra especial importancia cuando el agente se ejecuta en CPU y encadena varias decisiones antes de llegar al listado.
+Para navegar, Crawlstr utiliza *d1-2B*, que calcula las probabilidades de todas las opciones en una sola pasada por la red @liquidd1. Al elegir directamente entre los controles disponibles se ahorra el tiempo que un modelo generativo dedicaría a redactar una instrucción token a token. Ese ahorro se acumula cuando el agente trabaja en CPU y encadena varias decisiones antes de llegar al listado.
 
 Crawlstr reduce además el número de consultas al modelo en dos momentos del rastreo.
 

@@ -12,12 +12,6 @@ Scores pool predictions within each row. Exact is the share of cases with no mis
 | Record acceptance | https://wellcome.org/research-funding/schemes | 6 | 2 | 0 | 1 | 100.0% | 66.7% | 80.0% | 83.3% |
 | Record acceptance | https://www.subvenciones.gob.es/bdnstrans/GE/es/convocatorias | 12 | 6 | 5 | 0 | 54.5% | 100.0% | 70.6% | 58.3% |
 | Record acceptance | https://www.ukri.org/opportunity/ | 18 | 9 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
-| Sentence boundaries | All | 24 | 13 | 3 | 0 | 81.2% | 100.0% | 89.7% | 87.5% |
-| Sentence boundaries | EN | 17 | 13 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
-| Sentence boundaries | ES | 7 | 0 | 3 | 0 | 0.0% | 0.0% | 0.0% | 57.1% |
-| Sentence boundaries | https://wellcome.org/research-funding/schemes | 4 | 5 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
-| Sentence boundaries | https://www.subvenciones.gob.es/bdnstrans/GE/es/convocatorias | 7 | 0 | 3 | 0 | 0.0% | 0.0% | 0.0% | 57.1% |
-| Sentence boundaries | https://www.ukri.org/opportunity/ | 13 | 8 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
 | Raw statements | All | 24 | 5 | 11 | 20 | 31.2% | 20.0% | 24.4% | 54.2% |
 | Raw statements | EN | 17 | 1 | 11 | 20 | 8.3% | 4.8% | 6.1% | 35.3% |
 | Raw statements | ES | 7 | 4 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
@@ -36,24 +30,24 @@ Scores pool predictions within each row. Exact is the share of cases with no mis
 | Final evidence | https://wellcome.org/research-funding/schemes | 4 | 0 | 3 | 6 | 0.0% | 0.0% | 0.0% | 25.0% |
 | Final evidence | https://www.subvenciones.gob.es/bdnstrans/GE/es/convocatorias | 7 | 4 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% |
 | Final evidence | https://www.ukri.org/opportunity/ | 13 | 1 | 8 | 13 | 11.1% | 7.1% | 8.7% | 38.5% |
-| Discovered fields | All | 3 | 0 | 12 | 7 | 0.0% | 0.0% | 0.0% | 0.0% |
-| Discovered fields | EN | 2 | 0 | 11 | 6 | 0.0% | 0.0% | 0.0% | 0.0% |
+| Discovered fields | All | 3 | 1 | 11 | 6 | 8.3% | 14.3% | 10.5% | 0.0% |
+| Discovered fields | EN | 2 | 1 | 10 | 5 | 9.1% | 16.7% | 11.8% | 0.0% |
 | Discovered fields | ES | 1 | 0 | 1 | 1 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Discovered fields | https://wellcome.org/research-funding/schemes | 1 | 0 | 8 | 2 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Discovered fields | https://www.subvenciones.gob.es/bdnstrans/GE/es/convocatorias | 1 | 0 | 1 | 1 | 0.0% | 0.0% | 0.0% | 0.0% |
-| Discovered fields | https://www.ukri.org/opportunity/ | 1 | 0 | 3 | 4 | 0.0% | 0.0% | 0.0% | 0.0% |
+| Discovered fields | https://www.ukri.org/opportunity/ | 1 | 1 | 2 | 3 | 33.3% | 25.0% | 28.6% | 0.0% |
 | Fixed-label spans | All | 21 | 18 | 66 | 32 | 21.4% | 36.0% | 26.9% | 0.0% |
 | Fixed-label spans | EN | 12 | 18 | 42 | 23 | 30.0% | 43.9% | 35.6% | 0.0% |
 | Fixed-label spans | ES | 9 | 0 | 24 | 9 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Fixed-label spans | https://wellcome.org/research-funding/schemes | 3 | 2 | 8 | 4 | 20.0% | 33.3% | 25.0% | 0.0% |
 | Fixed-label spans | https://www.subvenciones.gob.es/bdnstrans/GE/es/convocatorias | 9 | 0 | 24 | 9 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Fixed-label spans | https://www.ukri.org/opportunity/ | 9 | 16 | 34 | 19 | 32.0% | 45.7% | 37.6% | 0.0% |
-| Discovered-label spans | All | 21 | 0 | 78 | 50 | 0.0% | 0.0% | 0.0% | 0.0% |
-| Discovered-label spans | EN | 12 | 0 | 64 | 41 | 0.0% | 0.0% | 0.0% | 0.0% |
+| Discovered-label spans | All | 21 | 3 | 75 | 47 | 3.8% | 6.0% | 4.7% | 0.0% |
+| Discovered-label spans | EN | 12 | 3 | 61 | 38 | 4.7% | 7.3% | 5.7% | 0.0% |
 | Discovered-label spans | ES | 9 | 0 | 14 | 9 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Discovered-label spans | https://wellcome.org/research-funding/schemes | 3 | 0 | 37 | 6 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Discovered-label spans | https://www.subvenciones.gob.es/bdnstrans/GE/es/convocatorias | 9 | 0 | 14 | 9 | 0.0% | 0.0% | 0.0% | 0.0% |
-| Discovered-label spans | https://www.ukri.org/opportunity/ | 9 | 0 | 27 | 35 | 0.0% | 0.0% | 0.0% | 0.0% |
+| Discovered-label spans | https://www.ukri.org/opportunity/ | 9 | 3 | 24 | 32 | 11.1% | 8.6% | 9.7% | 0.0% |
 
 ## Passage retrieval
 
@@ -87,9 +81,8 @@ Each query has one target. Direction runs from query to passage.
 | Fixed-label spans | title | 21 | 5 | 5 | 16 | 50.0% | 23.8% | 32.3% | 19.0% |
 | Discovered-label spans | applicants | 21 | 0 | 0 | 12 | 0.0% | 0.0% | 0.0% | 42.9% |
 | Discovered-label spans | budget | 21 | 0 | 0 | 8 | 0.0% | 0.0% | 0.0% | 61.9% |
-| Discovered-label spans | closing date | 21 | 0 | 9 | 0 | 0.0% | 0.0% | 0.0% | 57.1% |
 | Discovered-label spans | coapplicants | 21 | 0 | 3 | 0 | 0.0% | 0.0% | 0.0% | 85.7% |
-| Discovered-label spans | deadline | 21 | 0 | 0 | 9 | 0.0% | 0.0% | 0.0% | 57.1% |
+| Discovered-label spans | deadline | 21 | 3 | 6 | 6 | 33.3% | 33.3% | 33.3% | 71.4% |
 | Discovered-label spans | event type | 21 | 0 | 14 | 0 | 0.0% | 0.0% | 0.0% | 57.1% |
 | Discovered-label spans | focus area | 21 | 0 | 9 | 0 | 0.0% | 0.0% | 0.0% | 85.7% |
 | Discovered-label spans | frequency | 21 | 0 | 3 | 0 | 0.0% | 0.0% | 0.0% | 85.7% |

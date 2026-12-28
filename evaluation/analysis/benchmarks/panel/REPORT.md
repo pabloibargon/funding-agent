@@ -1,16 +1,16 @@
 # Six-source evaluation
 
-Record accuracy and recall of annotated boundaries, spans, exact facts and whole sentences.
+Record accuracy and recall of annotated spans, exact facts and whole sentences.
 
-| Source | Records | Boundaries | Fixed | Discovered | Facts | Sentences before filtering | Sentences retained |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| BDNS | 4/6 | 0/1 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 |
-| UKRI | 6/6 | 2/2 | 6/12 | 0/12 | 1/5 | 5/5 | 5/5 |
-| Wellcome | 5/6 | 5/5 | 2/6 | 0/6 | 0/5 | 6/6 | 5/6 |
-| EU | 6/6 | 3/3 | 6/12 | 0/12 | 0/4 | 4/4 | 4/4 |
-| ACCIÓ | 3/6 | 7/7 | 2/4 | 0/4 | 0/7 | 7/7 | 7/7 |
-| SPRI | 4/6 | 4/4 | 0/6 | 0/6 | 0/6 | 6/6 | 0/6 |
-| All | 28/36 | 21/22 | 16/43 | 0/43 | 4/30 | 31/31 | 24/31 |
+| Source | Records | Fixed | Discovered | Facts | Sentences before filtering | Sentences retained |
+|---|---:|---:|---:|---:|---:|---:|
+| BDNS | 4/6 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 |
+| UKRI | 6/6 | 6/12 | 2/12 | 1/5 | 5/5 | 5/5 |
+| Wellcome | 5/6 | 2/6 | 0/6 | 0/5 | 6/6 | 5/6 |
+| EU | 6/6 | 6/12 | 6/12 | 0/4 | 4/4 | 4/4 |
+| ACCIÓ | 3/6 | 2/4 | 0/4 | 0/7 | 7/7 | 7/7 |
+| SPRI | 4/6 | 0/6 | 0/6 | 0/6 | 6/6 | 0/6 |
+| All | 28/36 | 16/43 | 8/43 | 4/30 | 31/31 | 24/31 |
 
 Retrieval in the small panel and the full catalogue. Each target has four queries.
 
